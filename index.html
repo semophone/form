@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.9</title>
+<title>세모폰 전자서류 v5.33.10</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2113,7 +2113,7 @@ var RS_FREE='«복구에 실패하면» «비용은 0원이에요.»',RS_CHIP='�
 function rsWon(v){v=String(v||'').trim();return /^\d[\d,]*$/.test(v)?won(digits(v))+'원':v;}
 function isIphoneName(n){return /아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(n||''));} /* v5.33.5 직접 쓴 이름(아이폰 12 미니·iPhone 15·i15)도 */
 var RS_APW='«복원이 끝나면» «비밀번호 변경을» «권장합니다.»'; /* v5.33.6 손님 화면은 Apple 빼고 ID */
-var RS_ICWHY='<b>'+nwc(esc('«계정을 모르면» «데이터 복원이 불가능합니다.»'))+'</b><br>'+nwc(esc('«App Store에서 앱을 받을 때» «쓰는 아이디와 비밀번호입니다.»')); /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
+var RS_ICWHY='<b>'+nwc(esc('«계정을 모르면» «데이터 복원이 불가능합니다.»'))+'</b><br>'+nwc(esc('«App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호입니다.»')); /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
 /* v5.28.2 복원 매체 — 다른 폰(아이폰/안드로이드). 원래 폰 OS는 모델명으로: 아이폰·iPhone·i15 같은 이름 = iOS, 나머지 = 안드로이드 */
 function rsMedLbl(v){return v==='타 휴대폰'?'다른 폰':v;}
 function rsOsDiff(model,med){var tg=med==='다른 폰(아이폰)'?'i':med==='다른 폰(안드로이드)'?'a':'';if(!tg)return false;var src=/아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(model||''))?'i':'a';return src!==tg;}
