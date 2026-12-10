@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.13</title>
+<title>세모폰 전자서류 v5.33.14</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1800,8 +1800,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     </div>
     <div class="wst hide" id="wHold">
       <div class="whold"><div class="wdots"><i></i><i></i><i></i></div>
-        <b><span class="nw">직원이 서류를</span> <span class="nw">준비하고 있습니다</span></b>
-        <p id="wHoldP"><span class="nw">잠시만 기다려 주세요.</span><br><span class="nw">준비가 끝나면</span> <span class="nw">이 화면에 바로 표시됩니다.</span></p></div>
+        <b><span class="nw">직원이 서류를</span> <span class="nw">준비하고 있어요</span></b>
+        <p id="wHoldP"><span class="nw">잠시만 기다려 주세요.</span><br><span class="nw">준비가 끝나면</span> <span class="nw">이 화면에 바로 표시돼요.</span></p></div>
       <button class="btn gray wback" id="wBack2" type="button">◀ 이전으로</button>
     </div>
     <div class="mode hide" id="cMode" style="margin-top:8px"></div>
@@ -2692,7 +2692,7 @@ function saleDueHTML(D,c,it){var k=D.k,many=it.length>1,bat=saleBatD(D,it);
   /* v5.33.3 '손님 동의' 줄(체크·태블릿에서 동의 / 전화 주문 동의 미수령) 서류 이미지에서 뺌 — 태블릿 ② 안내·동의 체크와 기록(agSAt)은 그대로 */
   return H+'</table></div></div>';}
 function renderReceipt(){var el=$('rcBox');if(!el)return;
-  if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">구매 내역을 기다리고 있습니다</b><br>직원이 PC에서 보내면<br>이 화면에 구매 내역서가 표시됩니다.</div>';return;}
+  if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">구매 내역을 기다리고 있어요</b><br>직원이 PC에서 보내면<br>이 화면에 구매 내역서가 표시돼요.</div>';return;}
   var it=saleItems(D),d=parseYmd(D.d),tot=0,dcs=0,many=it.length>1;it.forEach(function(x){tot+=x.pr;dcs+=x.dc;});
   var H='<div class="rcp"><div class="rch"><b>구매 내역서</b><span><span class="nw">'+dateKo(d)+'</span>'+(C&&C.name?' · <span class="nw">'+esc(C.name)+' 님</span>':'')+'</span></div>';
   H+='<div class="psum"><div class="ph">구매하신 제품'+(many?' '+it.length+'대':'')+'</div>';
@@ -4461,7 +4461,7 @@ var pvT=null;
 function renderPreview(){if(secOf(step)==='receipt'||secOf(step)==='sagree'){clearTimeout(pvT);renderReceipt();return;}clearTimeout(pvT);pvT=setTimeout(function(){var sec=secOf(step);
   var buy=!isMv(KIND)&&!isRestore(KIND);
   if(buy&&sec==='preview'){renderSum();return;}
-  if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(isMv(KIND)?'개통 정보를':'기기 정보를')+' 기다리고 있습니다</b><br>직원이 '+(isMv(KIND)?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>이 화면에 서류가 자동으로 표시됩니다.</div>':'';return;}
+  if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(isMv(KIND)?'개통 정보를':'기기 정보를')+' 기다리고 있어요</b><br>직원이 '+(isMv(KIND)?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>이 화면에 서류가 자동으로 표시돼요.</div>':'';return;}
   if(sec==='preview')renderSum();
   if(sec==='preview'&&isRestore(KIND))return; /* v5.33.12 */
   var pv=sec==='preview'?$('pv2'):(sec==='sign'?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
@@ -4509,7 +4509,7 @@ function holderTag(c){if(isMinorC(c)){var g=c.g||{};var r=g.rel?relTxt(g.rel,g.r
 function renderSum(){var el=$('pvSum');if(!el)return;
   if(isMv(KIND)){el.innerHTML='';return;}
   if(isRestore(KIND)){if(D)renderRsSum(el);else el.innerHTML='';return;}
-  if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">기기 정보를 기다리고 있습니다</b><br>직원이 기기 확인을 마치고 보내면<br>이 화면에 판매 내용이 표시됩니다.</div>';return;}
+  if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">기기 정보를 기다리고 있어요</b><br>직원이 기기 확인을 마치고 보내면<br>이 화면에 판매 내용이 표시돼요.</div>';return;}
   var ps=(D.p||[]).filter(function(r){return r&&r[1]!==NOPROD;}),many=ps.length>1;
   var H='<div class="psum"><div class="ph">판매하실 기기'+(many?' '+ps.length+'대':'')+'</div>';
   ps.forEach(function(r){var x=petSplit(r[1],r[5]),m=[];
