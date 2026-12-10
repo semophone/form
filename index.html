@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.8</title>
+<title>세모폰 전자서류 v5.33.9</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1299,8 +1299,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 #cust .agb .agl li{text-wrap-style:pretty}
 #cust .agb .agfin{text-wrap-style:pretty}
 @media (max-width:420px){#cust .agb .agl{padding-left:1em}#cust .agr{gap:10px}}
-/* 360px 폰: 위 단계 표시줄이 화면보다 넓어 전체가 작게 축소되던 문제 */
-@media (max-width:400px){#cust .top{padding-left:10px;padding-right:10px}#cust .top .stw{min-width:0;white-space:normal!important}#stepTxt{font-size:15px!important;white-space:nowrap}#cust .top{grid-template-columns:1fr auto!important}#cust .top .stw{grid-column:1/3!important}#cust .top .prog{display:none!important}
+/* 폰(360~440px, 아이폰 16·17 Pro 402px 포함): 단계 동그라미는 숨기고 '3/6 · 단계명'만 — 위 표시줄이 화면보다 넓어지던 문제 */
+@media (max-width:480px){#cust .top{padding-left:10px;padding-right:10px}#cust .top .stw{min-width:0;white-space:normal!important}#stepTxt{font-size:15px!important;white-space:nowrap}#cust .top{grid-template-columns:1fr auto!important}#cust .top .stw{grid-column:1/3!important}#cust .top .prog{display:none!important}
   #cust .top .prog{gap:4px}#cust .top .prog i{width:22px;height:22px;font-size:12px}}
 </style>
 </head>
@@ -1646,9 +1646,9 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div id="icBox" class="hide">
         <div class="h3">계정(ID) <small class="icsm">아이폰 계정</small></div>
         <div class="icwhy" id="icWhy"></div>
-        <div class="fld" id="f_icid"><div class="q"><span class="req">*</span> ID <small>이메일 또는 전화번호</small></div>
+        <div class="fld" id="f_icid"><div class="q"><span class="req">*</span> ID</div>
           <input class="big" id="lIcId" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div class="err"></div></div>
-        <div class="fld" id="f_icpw"><div class="q"><span class="req">*</span> ID 비밀번호 <small>계정 비밀번호</small></div>
+        <div class="fld" id="f_icpw"><div class="q"><span class="req">*</span> 비밀번호</div>
           <input class="big" id="lIcPw" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60"><div class="err"></div></div>
         <div class="rsapw" id="rsApw"></div>
       </div>
@@ -2112,8 +2112,8 @@ function rsClean(o){if(!o||typeof o!=='object')return null;var r={};
 var RS_FREE='«복구에 실패하면» «비용은 0원이에요.»',RS_CHIP='«레벨4 복구는 착수금이 있으며,» «성공 시 성공보수가 추가 청구됩니다.»'; /* v5.33.5 레벨4 체크 때만 (안 체크면 레벨4 문구 없음) */
 function rsWon(v){v=String(v||'').trim();return /^\d[\d,]*$/.test(v)?won(digits(v))+'원':v;}
 function isIphoneName(n){return /아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(n||''));} /* v5.33.5 직접 쓴 이름(아이폰 12 미니·iPhone 15·i15)도 */
-var RS_APW='«복원이 끝나면» «ID 비밀번호를» «변경해 주세요.» «(보안을 위해 권장)»'; /* v5.33.6 손님 화면은 Apple 빼고 ID */
-var RS_ICWHY='<b>'+nwc(esc('«계정을 모르면» «데이터 복원이 불가능합니다.»'))+'</b><br>'+nwc(esc('«App Store에서 앱을 받을 때» «쓰는 아이디·비밀번호예요.»')); /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
+var RS_APW='«복원이 끝나면» «비밀번호 변경을» «권장합니다.»'; /* v5.33.6 손님 화면은 Apple 빼고 ID */
+var RS_ICWHY='<b>'+nwc(esc('«계정을 모르면» «데이터 복원이 불가능합니다.»'))+'</b><br>'+nwc(esc('«App Store에서 앱을 받을 때» «쓰는 아이디와 비밀번호입니다.»')); /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
 /* v5.28.2 복원 매체 — 다른 폰(아이폰/안드로이드). 원래 폰 OS는 모델명으로: 아이폰·iPhone·i15 같은 이름 = iOS, 나머지 = 안드로이드 */
 function rsMedLbl(v){return v==='타 휴대폰'?'다른 폰':v;}
 function rsOsDiff(model,med){var tg=med==='다른 폰(아이폰)'?'i':med==='다른 폰(안드로이드)'?'a':'';if(!tg)return false;var src=/아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(model||''))?'i':'a';return src!==tg;}
@@ -4317,7 +4317,7 @@ var FLD={
   lpat:{s:'lock',vis:function(){return LOCK.k==='pat';},chk:function(){var n=LOCK.pat.replace(/\D/g,'').length;return !n?'패턴을 그리거나 번호로 적어 주세요':(n<4?'!점 4개 이상 이어 주세요':'');}},
   lpin:{s:'lock',vis:function(){return LOCK.k==='pin';},chk:function(){return LOCK.pin?'':'화면 잠금 비밀번호를 적어 주세요';}},
   icid:{s:'lock',vis:rsIphone,chk:function(){return LOCK.id?'':'ID를 적어 주세요';}},
-  icpw:{s:'lock',vis:rsIphone,chk:function(){return LOCK.pw?'':'ID 비밀번호를 적어 주세요';}},
+  icpw:{s:'lock',vis:rsIphone,chk:function(){return LOCK.pw?'':'비밀번호를 적어 주세요';}},
   agR1:{s:'ragree',chk:function(){return C.agR1?'':'동의에 체크해 주세요';}},
   agR2:{s:'ragree',chk:function(){return C.agR2?'':'동의에 체크해 주세요';}},
   /* v5.31 구매 내역서 손님 확인 */
