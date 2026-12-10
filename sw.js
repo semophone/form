@@ -1,4 +1,4 @@
-/* 세모폰 전자서류 서비스워커 v5.33.12 (v5.17 기준, form.phonebuyphone.com 루트) — 캐시하지 않음(항상 최신 페이지). 앱 설치 + 새 서류 알림 클릭 처리만 */
+/* 세모폰 전자서류 서비스워커 v5.33.13 (v5.17 기준, form.phonebuyphone.com 루트) — 캐시하지 않음(항상 최신 페이지). 앱 설치 + 새 서류 알림 클릭 처리만 */
 self.addEventListener('install',function(){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
 self.addEventListener('fetch',function(e){ /* 네트워크 그대로 (오프라인 저장 없음) */
