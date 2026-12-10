@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.11</title>
+<title>세모폰 전자서류 v5.33.12</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1721,7 +1721,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="zbar" id="zbar5"><span>계약서 크게 보기</span><button type="button" class="zb" data-z="-1" aria-label="축소">－</button><b id="zv5">100%</b><button type="button" class="zb" data-z="1" aria-label="확대">＋</button></div>
       <div class="pv" id="pv5"><div class="sc"></div></div>
       <div class="f">
-        <p class="lead sglead2">위 계약서 내용을 확인하셨으면<br>아래 칸에 서명해 주세요.</p>
+        <p class="lead sglead2"><span style="white-space:nowrap">계약서 내용을 확인하신 후</span> <span style="white-space:nowrap">아래 서명해 주세요.</span></p>
         <div class="fld" id="f_sig"><div class="q"><span class="req">*</span> 서명 <small id="sigTip"></small></div>
           <div class="sigw"><canvas id="sig"></canvas><div class="sigph" id="sigph">여기에 서명</div></div>
           <div class="err"></div>
@@ -2755,7 +2755,7 @@ function contractRestore(D,c,sig,stamp){
    '<tr><td class="k">복구 항목</td><td class="ck">'+rsCk(RS_IT,rs.it||[])+'</td></tr>'+
    '<tr><td class="k">복원 매체</td><td class="ck">'+(rs.med==='타 휴대폰'?rsCk(['다른 폰'].concat(RS_MED.slice(2)),'다른 폰'):rsCk(RS_MED,rs.med||''))+(rsOsDiff(dv.name,rs.med)?'<br><b class="nw" style="color:#111">'+esc(RS_OS_NOTE)+'</b>':'')+'</td></tr>'+ /* v5.28.2: 칸이 넘치지 않게 2줄 */
    '<tr><td class="k">기존 단말<br>처리 방법</td><td class="ck">'+rsCk(RS_OLD,rs.old||'')+'</td></tr>'+
-   '<tr><td class="k">예상 비용</td><td class="v2"><b>'+esc(rsWon(rs.cost))+'</b>'+(rs.cost?' &nbsp;':'')+(rs.chip?'<b style="color:#9a4a0b">'+nwc(esc(RS_CHIP))+'</b>':'<span class="gray">'+nwc(esc(RS_FREE))+'</span>')+'</td></tr>'+
+   '<tr><td class="k">예상 비용</td><td class="v2"><b>'+(rs.cost?esc(rsWon(rs.cost)):'진단 후 안내 예정')+'</b>'+' &nbsp;'+(rs.chip?'<b style="color:#9a4a0b">'+nwc(esc(RS_CHIP))+'</b>':'<span class="gray">'+nwc(esc(RS_FREE))+'</span>')+'</td></tr>'+
    (D.r?'<tr><td class="k">비고</td><td class="v2">'+segNw(D.r,16)+'</td></tr>':'')+
    '</table></div></div>';
   RS_NT_D=D;try{H+=noticeHTML(c,'필수<br>안내<br>사항',stamp);}finally{RS_NT_D=null;}
@@ -2784,7 +2784,7 @@ function renderRsSum(el){var rs=rsView(D,C),dv=rsDev(D),m=[];
   if(rs.med)m.push(['복원 매체','<span class="nw">'+esc(rsMedLbl(rs.med))+'</span>'+(rsOsDiff(dv.name,rs.med)?'<br><span class="nw" style="color:#c2410c">'+esc(RS_OS_NOTE)+'</span>':'')]);
   if(rs.old)m.push(['기존 단말<br class="p"> 처리 방법','<span class="nw">'+esc(rs.old)+'</span>']);
   var H='<div class="psum"><div class="ph">복원 신청 내용</div><div class="pi"><div class="pn">'+esc(dv.short||'(모델명 없음)')+'</div>'+(m.length?'<div class="pm">'+m.map(function(v){return '<b>'+v[0]+'</b><span>'+v[1]+'</span>';}).join('')+'</div>':'')+'</div>'+
-    '<div class="pt"><span>예상 비용</span><em>'+(rs.cost?esc(rsWon(rs.cost)):'<small style="font-size:.7em;color:#777">직원이 안내해요</small>')+'</em></div>'+
+    '<div class="pt"><span>예상 비용</span><em>'+(rs.cost?esc(rsWon(rs.cost)):'<small style="font-size:.72em;color:#333">진단 후 안내 예정</small>')+'</em></div>'+
     (rs.chip?'<div class="rsfree rschipon">'+nwc(esc(RS_CHIP))+'</div></div>':'<div class="rsfree">'+nwc(esc(RS_FREE))+'</div></div>');
   el.innerHTML=H;}
 
@@ -4463,9 +4463,9 @@ function renderPreview(){if(secOf(step)==='receipt'||secOf(step)==='sagree'){cle
   if(buy&&sec==='preview'){renderSum();return;}
   if(!D){var p2=$('pv2').querySelector('.sc');p2.style.transform='';p2.style.width='';p2.style.height='';p2.innerHTML=sec==='preview'?'<div style="padding:60px 20px;text-align:center;font-size:20px;line-height:1.6;color:#555"><b style="color:var(--o)">'+(isMv(KIND)?'개통 정보를':'기기 정보를')+' 기다리는 중이에요</b><br>직원이 '+(isMv(KIND)?'요금제를 고르고':'기기 확인을 마치고')+' 보내면<br>여기에 서류가 자동으로 떠요.</div>':'';return;}
   if(sec==='preview')renderSum();
+  if(sec==='preview'&&isRestore(KIND))return; /* v5.33.12 */
   var pv=sec==='preview'?$('pv2'):(sec==='sign'?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,cWithHw(),SIG.has()?SIG.data():null,null);
-  if(sec==='preview'&&isRestore(KIND))[].forEach.call(sc.querySelectorAll('.agrrow'),function(e){e.remove();}); /* v5.33.11 4/6 확인 화면엔 동의 칸 안 보임(동의는 5단계, 서류 이미지엔 ● 동의함으로 남음) */
   applyZoom(pv);},secOf(step)==='sign'?350:100);}
 /* v3.2: 계약서 확대·축소 (버튼 + 두 손가락) */
 var PVZ=1;
@@ -4542,11 +4542,11 @@ function setKind(k){KIND=KSTEPS[k]?k:'used';
   [].forEach.call(document.querySelectorAll('.stp .sh .tl'),function(e){var sec=e.closest('.stp').getAttribute('data-sec');e.textContent=secName(KIND,sec);});
   $('ckLead').innerHTML=(isMv(KIND)?'개통 전에 꼭 읽어 주세요.':(isRestore(KIND)?'복원 신청 전에 꼭 읽어 주세요.':'거래 전에 꼭 읽어 주세요.'))+'\n다 읽으셨으면 <span class="nw">맨 아래에서</span> <span class="nw">한 번에 확인할 수 있어요.</span>';
   var rsK=isRestore(KIND);[].forEach.call(document.querySelectorAll('#zbar2>span,#zbar5>span'),function(e){e.textContent=rsK?'신청서 크게 보기':'계약서 크게 보기';});
-  var sl2=document.querySelector('.sglead2');if(sl2)sl2.innerHTML=rsK?'위 신청서 내용을 확인하셨으면<br>아래 칸에 서명해 주세요.':'위 계약서 내용을 확인하셨으면<br>아래 칸에 서명해 주세요.';
+  var sl2=document.querySelector('.sglead2');if(sl2)sl2.innerHTML=rsK?'<span style="white-space:nowrap">신청서 내용을 확인하신 후</span> <span style="white-space:nowrap">아래 서명해 주세요.</span>':'<span style="white-space:nowrap">계약서 내용을 확인하신 후</span> <span style="white-space:nowrap">아래 서명해 주세요.</span>'; /* v5.33.12 */
   $('f_agR2').classList.toggle('hide',!rsK);
-  $('pvLead').textContent=rsK?'신청 내용이 맞는지 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.';
+  $('pvLead').textContent=rsK?'신청 내용이 맞는지 확인하고\n개인정보 수집·이용에 동의해 주세요.':isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.';
   $('sgLead').textContent=rsK?'신청서를 확인하시고 맨 아래에 서명해 주세요.':isMv(KIND)?'서류를 확인하시고 맨 아래에 서명해 주세요.':'계약서를 확인하시고 맨 아래에 서명해 주세요.';
-  var buy=!isMv(KIND)&&!rsK;show('zbar2',!buy);show('pv2',!buy);$('bPvOk').textContent=buy?'맞아요 ▶':'다음 ▶';
+  var buy=!isMv(KIND)&&!rsK;show('zbar2',!buy&&!rsK);show('pv2',!buy&&!rsK); /* v5.33.12 복원 4단계엔 신청서 안 보여 줌(5단계 서명에서 보여 줌) */$('bPvOk').textContent=buy?'맞아요 ▶':'다음 ▶';
   $('ag2Items').innerHTML=nwc(nwDotT(ag2Items(KIND).replace(/\u00a0/g,' ').replace('휴대폰번호, ','휴대폰번호,» «').replace(' (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))','»\n(해당 시 «휴대폰 사용자·예금주 정보,» «법정대리인 이름·연락처·관계,» «신분증 사본(주민번호 뒷자리 가림))»').replace(/^(?=.)/,'«'))).replace('\n','<br>');$('ag2Purp').innerHTML=nwc(esc(ag2Purp(KIND,0)).replace(' 계약 이행·거래 이력 관리, 민원 처리, 계약 서류 발송',' «계약 이행·거래 이력 관리,» «민원 처리,» «계약 서류 발송»'));$('ag2Deny').innerHTML=nwc(esc(ag2Deny(KIND)).replace(/^(.*?), (거부 시 \S+ 서비스를) (이용할 수 없습니다\.)$/,'«$1,» «$2» «$3»'));}
 
 var NT_CHIP=null; /* v5.33.5 필수 안내를 만든 때의 레벨4 상태 — 직원이 바꿔 보내면 다시 만들고 그 카드 확인은 풀어요 */
