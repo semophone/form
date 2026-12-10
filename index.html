@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.14</title>
+<title>세모폰 전자서류 v5.33.15</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1582,7 +1582,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="fld hide" id="f_buy"><div class="q"><span class="req">*</span> 구매처</div><div class="chips c2" id="cBuy"></div><div class="err"></div></div>
 
       <div class="h3">휴대폰 사용자</div>
-      <div class="fld" id="f_us"><div class="q"><span class="req">*</span> 이 휴대폰을 쓰던 분의 정보가 <span class="nw">판매자 정보와 같나요?</span></div>
+      <div class="fld" id="f_us"><div class="q"><span class="req">*</span> 이 휴대폰을 사용하던 분의 정보가 <span class="nw">판매자 정보와 같나요?</span></div>
         <div class="chips c2" id="usSel"></div><div class="err"></div></div>
       <div id="userBox" class="subbox hide">
         <p class="hint">판매자와 다른 것만 적어 주세요. 같으면 비워 두세요.</p>
@@ -1603,7 +1603,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <input class="big" id="cAcct" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="20" placeholder="숫자만 입력"><div class="err"></div></div>
       <div class="fld" id="f_dep"><div class="q"><span class="req">*</span> 입금 확인하고 가시겠어요? <small>보통 10분 안에 입금돼요.</small></div><div class="chips c2" id="cDep"></div><div class="err"></div></div>
       <div class="fld" id="f_holder"><div class="q">예금주</div><div class="rob" id="holderShow"></div><div class="err"></div>
-        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700"><span class="nw">미성년자 매입 대금은</span> <span class="nw">법정대리인 계좌로만 지급합니다.</span><br><span class="nw">법정대리인 명의 계좌를</span> <span class="nw">적어 주세요.</span></div></div>
+        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700"><span class="nw">미성년자 매입 대금은</span> <span class="nw">법정대리인 계좌로만 지급해요.</span><br><span class="nw">법정대리인 명의 계좌를</span> <span class="nw">적어 주세요.</span></div></div>
       <label class="tog" id="hdTog"><input type="checkbox" id="hd"> 예금주가 판매자와 달라요</label>
       <div id="holderBox" class="subbox hide">
         <div class="fld" id="f_hname"><div class="q"><span class="req">*</span> 예금주 이름</div><input class="big" id="hName" autocomplete="off" maxlength="20"><div class="err"></div></div>
@@ -1625,7 +1625,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="fld" id="f_rphone"><div class="q"><span class="req">*</span> 연락처 <small>복원이 끝나면 연락드려요</small></div>
         <input class="big" id="rPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-1234-5678"><div class="err"></div></div>
       <!-- v5.28.1 신청 내용 — 손님이 고름 (직원이 미리 고른 건 골라진 채로 보이고 바꿀 수 있어요) -->
-      <div class="h3 rsch">신청 내용 <small id="rsPreTip" class="hide">직원이 미리 골라 둔 것도 바꿀 수 있어요</small></div>
+      <div class="h3 rsch">신청 내용 <small id="rsPreTip" class="hide">직원이 미리 선택한 항목도 바꿀 수 있어요</small></div>
       <div class="fld" id="f_rit"><div class="q"><span class="req">*</span> 복구 항목 <small>여러 개 고를 수 있어요</small></div><div class="chips rsc" id="cRsIt"></div><div class="err"></div></div>
       <div class="fld" id="f_rmed"><div class="q">복원 매체 <span class="nw">(이메일 발송 불가)</span></div><div class="chips rsc" id="cRsMed"></div><div class="rsos hide" id="rsOsTip"><span class="nw">운영체제가 다르면</span> <span class="nw">작업 시간이 길어져</span><br class="p"> <span class="nw"><b>추가 비용 5만 원</b>이 발생해요.</span></div></div>
       <div class="fld" id="f_rold"><div class="q">기존 단말 처리 방법</div><div class="chips rsc" id="cRsOld"></div></div>
@@ -1646,9 +1646,9 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div id="icBox" class="hide">
         <div class="h3">계정(ID) <small class="icsm">아이폰 계정</small></div>
         <div class="icwhy" id="icWhy"></div>
-        <div class="fld" id="f_icid"><div class="q"><span class="req">*</span> ID</div>
+        <div class="fld" id="f_icid"><div class="q"><span class="req">*</span> ID <small>이메일 주소</small></div>
           <input class="big" id="lIcId" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div class="err"></div></div>
-        <div class="fld" id="f_icpw"><div class="q"><span class="req">*</span> 비밀번호</div>
+        <div class="fld" id="f_icpw"><div class="q"><span class="req">*</span> 비밀번호 <small>대문자 한 개는 꼭 포함되어야 해요.</small></div>
           <input class="big" id="lIcPw" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60"><div class="err"></div></div>
         <div class="rsapw" id="rsApw"></div>
       </div>
@@ -1757,8 +1757,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   </div>
   <div id="cDone" class="done hide">
     <h2 style="color:var(--o);margin:4px 0 10px">작성이 끝났어요</h2>
-    <div class="rdone" id="tDone"><div class="rd1">수고하셨습니다.</div><div class="rd2" id="tDone2">10분 내로 입금 예정입니다.</div><div class="rd3" id="tDone3">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div></div>
-    <div class="rdone hide" id="rDone"><div class="rd1">수고하셨습니다.</div><div class="rd2">10분 내로 입금 예정입니다.</div><div class="rd3">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div><div class="rd3">작성하신 계약서는<br>카톡이나 문자로 보내 드릴게요.</div><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
+    <div class="rdone" id="tDone"><div class="rd1">수고하셨습니다.</div><div class="rd2" id="tDone2">10분 안에 입금될 예정이에요.</div><div class="rd3" id="tDone3">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div></div>
+    <div class="rdone hide" id="rDone"><div class="rd1">수고하셨습니다.</div><div class="rd2">10분 안에 입금될 예정이에요.</div><div class="rd3">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div><div class="rd3">작성하신 계약서는<br>카톡이나 문자로 보내 드릴게요.</div><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
     <div class="hide" id="paidBox" style="margin:14px 0 4px;padding:14px;border:2px solid var(--o);border-radius:14px;background:#fff7f1;text-align:center">
       <div style="font-size:15px;color:#555;margin-bottom:8px">손님이 <b>문자로 입금 안내</b>를 원하셨어요</div>
       <a class="btn" id="bPaid" href="#" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;font-size:20px;text-decoration:none">입금 완료 문자 보내기</a>
@@ -1895,7 +1895,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn gray hide" id="lgN" type="button">닫기</button><button class="btn" id="lgY" type="button">로그인</button></div>
 </div></div>
 <div class="modal hide" id="tmo"><div class="box" style="max-width:480px">
-  <div style="font-size:24px;font-weight:800;color:var(--red);margin:6px 0 8px">1분 뒤 초기화됩니다</div>
+  <div style="font-size:24px;font-weight:800;color:var(--red);margin:6px 0 8px">1분 뒤 초기화돼요</div>
   <div style="font-size:18px;color:#444;margin-bottom:16px">작성 시간이 거의 끝났어요. 계속 작성하시려면 아래 버튼을 눌러 주세요. (<b id="tmoS">60</b>초)</div>
   <button class="btn" id="tmoK" style="width:100%;min-height:70px;font-size:24px">계속 작성</button>
 </div></div>
@@ -1904,7 +1904,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div id="idEd">
   <div class="q" style="margin-top:4px">신분증 종류</div>
   <div class="chips c2" id="idKind"></div>
-  <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>뒷자리 첫 숫자(성별)는 보이게 두세요.<br>오른쪽 아래 동그라미를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 와요.<br>운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
+  <p class="hint idg">검은 상자를 주민번호 뒷자리 위로 옮겨 주세요.<br>뒷자리 첫 숫자(성별)는 보이게 두세요.<br>오른쪽 아래 동그라미를 끌면 크기가 바뀌어요.<br><small>빈 곳을 누르면 상자가 그 자리로 옮겨져요.<br>운전면허증은 면허번호 뒷부분도 가려 주세요.</small></p>
   <div class="idstage" id="idStage"><div class="idlay" id="idLay"><canvas id="idCv"></canvas><div id="idBoxes"></div></div></div>
   <div class="idtools"><button class="btn gray" type="button" id="idZout">－</button><button class="btn gray" type="button" id="idZin">＋</button><button class="btn gray" type="button" id="idFit">전체 보기</button></div>
   <div class="idtools"><button class="btn sub hide" type="button" id="idAdd">＋ 가리기 추가</button><button class="btn gray" type="button" id="idUndo" disabled>되돌리기</button><button class="btn gray" type="button" id="idReset">처음부터</button></div>
@@ -1921,8 +1921,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 <div class="modal hide" id="camm"><div class="box" style="max-width:720px">
   <div class="idh" id="camHd">신분증 촬영</div>
   <div class="chips c2" id="camKind" aria-label="신분증 종류"></div>
-  <p class="hint idg" id="camTxt">신분증을 <span style="white-space:nowrap">주황 틀에 맞춰 주세요.</span><br><small><span style="white-space:nowrap">한 뼘 정도</span> <span style="white-space:nowrap">떨어뜨리면 선명해요.</span></small></p>
-  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리면 글자 부분을 톡 눌러 주세요</div><div class="camlv hide" id="camLv" aria-hidden="true"><i></i></div><div class="camlv hide" id="camLv2" aria-hidden="true"><i></i><b>수평 OK</b></div></div>
+  <p class="hint idg" id="camTxt">신분증을 <span style="white-space:nowrap">주황 틀에 맞춰 주세요.</span><br><small><span style="white-space:nowrap">한 뼘 정도</span> <span style="white-space:nowrap">떨어져서 찍으면 선명해요.</span></small></p>
+  <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip">흐리게 보이면 글자 부분을 눌러 주세요</div><div class="camlv hide" id="camLv" aria-hidden="true"><i></i></div><div class="camlv hide" id="camLv2" aria-hidden="true"><i></i><b>수평 OK</b></div></div>
   <div class="err" id="camErr"></div>
   <div class="camacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick">사진첩에서 고르기</button><button class="btn sub" type="button" id="camNat">기본 카메라로 찍기</button><button class="btn" type="button" id="camShot" disabled>촬영</button></div>
 </div></div>
@@ -2067,7 +2067,7 @@ NOTICES.used=[
   {r:1,t:EV_REMOTE}];
 var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
   N_NOCANCEL={r:1,t:'판매 후 취소는 절대 불가해요. 신중한 결정 부탁드려요.'},
-  N_LOSS={r:1,t:'판매 후 정지, 분실 등으로 기기를 못 쓰게 되면 거래액과 추가 발생 비용(배송비, 배상금 등)을 부담하셔야 해요.'},
+  N_LOSS={r:1,t:'판매 후 정지, 분실 등으로 기기를 사용할 수 없게 되면 거래액과 추가 발생 비용(배송비, 배상금 등)을 부담하셔야 해요.'},
   N_INS={r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스\u00a0등)은\n직접\u00a0해지해 주세요.'},
   N_UNBOX={r:1,t:'미개봉 제품은 개봉 시 가치가 떨어져 검수가 불가해요. 외관과 일련번호만 확인하고 매입해요.'},
   N_RET={r:1,t:'거래 취소로 기기를 돌려드릴 때는, 그동안 기기 상태가 달라졌을 수 있는 점 양해해 주세요.'},
@@ -2075,7 +2075,7 @@ var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해�
   /* v5.2 미해지·가개통 핵심 특약 3개 (맨 위) */
   N_K1={r:1,t:'«판매 후 언제라도» «분실·정지·미납으로 인해»\n«기기를 사용할 수 없게 되면» «매입이 취소돼요.»'},
   N_K2={r:1,t:'«매입이 취소되면» «판매 금액을 돌려주시고,»\n«운송비·수수료·배상금 등» «모든 비용도 부담하셔야 해요.»'},
-  N_K3={r:1,t:'«이때 기기는 이미» «다른 분께 판매돼» «쓰이고 있을 수 있어요.»\n«그래서 흠집·파손 등» «사용된 상태 그대로 돌려드려요.»'};
+  N_K3={r:1,t:'«이때 기기는 이미» «다른 분께 판매되어» «사용 중일 수 있어요.»\n«그래서 흠집·파손 등» «사용된 상태 그대로 돌려드려요.»'};
 /* v4.0: 자급제 미개봉(초기화 ✕·미개봉 검수 불가 ○·침수 환불 ✕), 가개통(초기화 ✕·미개봉 ○·침수 ○), 미해지폰(초기화 ○·미개봉 ✕·침수 ○) */
 NOTICES.unopened=[N_NOCANCEL,N_INS,N_UNBOX,{r:1,t:EV_USED},{r:1,t:EV_REMOTE}];
 NOTICES.preact=[N_K1,N_K2,N_K3,N_NOCANCEL,N_INS,N_UNBOX,{r:1,t:EV_USED},{r:1,t:EV_REMOTE}];
@@ -2528,8 +2528,8 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
     var sdt=D.sd&&D.sd.length===8?D.sd.slice(0,4)+'년 '+(+D.sd.slice(4,6))+'월 '+(+D.sd.slice(6,8))+'일':'20&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일';
     var sam=D.sa!==undefined&&D.sa!==''?'<b style="color:var(--o);font-size:13.5px">'+won(D.sa)+'</b>':'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
     H+='<div class="sec"><div class="lb">유심<br>기변<br>안내</div><div class="bd"><table class="kv"><colgroup><col style="width:124px"><col></colgroup>'+
-     '<tr><td class="k">유심기변 단말기란?</td><td class="v2">유심만 꽂으면 바로 쓸 수 있지만, 통신사 전산에는 아직 판매자분 명의의 기기로 등록되어있는 단말기에요.</td></tr>'+
-     '<tr><td class="k">확정기변 처리 방법</td><td class="v2">실물 신분증과 기기변경할 기기를 들고 사용중인 통신사 대리점에 가셔서 <br>"확정기변 해주세요" 라고 하시면 돼요. 비용없이 처리 할 수 있어요. (정지회선 불가)</td></tr>'+
+     '<tr><td class="k">유심기변 단말기란?</td><td class="v2">유심만 장착하면 바로 사용할 수 있지만, 통신사 전산에는 아직 판매자분 명의의 기기로 등록되어 있는 단말기예요.</td></tr>'+
+     '<tr><td class="k">확정기변 처리 방법</td><td class="v2">실물 신분증과 기기변경할 기기를 지참하고 사용 중인 통신사 대리점에 방문해 <br>"확정기변 해 주세요"라고 요청하시면 돼요. 비용 없이 처리할 수 있어요. (정지회선 불가)</td></tr>'+
      (F.diff?'<tr><td class="k">차액 송금</td><td class="v2" style="font-size:12.5px">'+sdt+'까지 확정기변 처리 시 차액 '+sam+'원을 송금해 드릴 예정입니다.</td></tr>':'')+
      '</table></div></div>';}
   // 매입 단말 (전부 한 표에)
@@ -4349,7 +4349,7 @@ function rsChipsSync(){if(!isRestore(KIND)||!$('cRsIt'))return;var r=rsC();
 function rsIphone(){return isRestore(KIND)&&!!D&&isIphoneName(rsDev(D).name);}
 /* v5.33.1 단계 이름·안내를 기기에 맞게 — 아이폰: 진입 비밀번호·Apple ID / 그 밖: 진입 비밀번호 */
 function rsAcUi(){if(!$('lkSafe'))return;var ip=rsIphone(),t=document.querySelector('.stp[data-sec="lock"] .sh .tl');if(t)t.textContent=secName('restore','lock');
-  $('lkSafe').innerHTML='🔒 '+nwc(esc('«비밀번호는 저장되지 않고,» «복원 완료 시 폐기됩니다.»'));} /* v5.33.5 아이폰·갤럭시 같은 문장 */
+  $('lkSafe').innerHTML='🔒 '+nwc(esc('«비밀번호는 저장되지 않고,» «복원 완료 시 폐기돼요.»'));} /* v5.33.5 아이폰·갤럭시 같은 문장 */
 /* 3×3 패턴 입력 — 끌어서 그리기 + 점 하나씩 누르기, 건너뛴 가운데 점은 자동 포함(안드로이드 규칙) */
 var LP=(function(){var seq=[],el=null,svg=null,live=null,drag=false,pid=null,got=0,cb=null;
   function P(i){return {x:(i%3)*100+50,y:Math.floor(i/3)*100+50};}
@@ -4391,7 +4391,7 @@ function updSum(s){var el=stepEl(s);if(!el)return;var sum=el.querySelector('.esu
   var bad=[].filter.call(el.querySelectorAll('.fld.bad'),function(w){return w.offsetParent!==null||!w.closest('.hide');});
   if(!bad.length){sum.textContent='';return;}
   var empty=bad.every(function(w){var k=w.id.slice(2);var m=FLD[k]&&FLD[k].chk();return m&&m.charAt(0)!=='!';});
-  sum.textContent=bad.length+'개 항목이 '+(empty?'비어 있어요':'비어 있거나 잘못 적혔어요');}
+  sum.textContent=bad.length+'개 항목이 '+(empty?'비어 있어요':'비어 있거나 잘못 입력됐어요');}
 function validateStep(s,silent){
   var bad=[],sec=secOf(s);
   Object.keys(FLD).forEach(function(k){var f=FLD[k];if(f.s!==sec)return;
@@ -4435,13 +4435,13 @@ function refreshDyn(){
   var hs=$('holderShow');
   if(minor)hs.innerHTML=(C.g.name?esc(C.g.name):'<span style="color:#999;font-weight:400">법정대리인 성함</span>')+'<small>법정대리인 (변경 불가)</small>';
   else if(hdOnC(C))hs.innerHTML=(C.h.name?esc(C.h.name):'<span style="color:#999;font-weight:400">아래에 예금주 이름을 적어 주세요</span>')+'<small>판매자와 다른 예금주</small>';
-  else hs.innerHTML=(C.name?esc(C.name):'<span style="color:#999;font-weight:400">판매자 성함</span>')+'<small>판매자 이름이 자동으로 들어가요</small>';
+  else hs.innerHTML=(C.name?esc(C.name):'<span style="color:#999;font-weight:400">판매자 성함</span>')+'<small>판매자 성함이 자동으로 기재돼요</small>';
   show('cBankEtc',C.bank===ETC);show('hRelEtc',C.h.rel===ETC);show('hWhyEtc',C.h.why===ETC2);show('gRelEtc',C.g.rel===ETC);show('gStaffEtc',C.g.staff===ETC2&&!isRemote);show('f_ghow',!isRemote);show('f_gstaff',!isRemote);
   $('gTimeT').textContent=C.g.time||'확인 방법을 고르면 자동 기록돼요';
   show('f_agU',otherOwnerC(C));show('f_agH',hdOnC(C));show('f_hok',hdOnC(C)&&!isRemote);
   var big=needId();show('f_idok',big&&!isRemote);show('f_idph',big);show('f_agID',big);show('staffChk',isRemote?big:(hdOnC(C)||big));
   var ip=C.idPhoto;$('idphBox').classList.toggle('dn',!!ip);$('bIdCam').textContent=ip?(isRemote?'다시 올리기':'다시 촬영'):(isRemote?'신분증 사진 올리기':'신분증 촬영');
-  $('idphTxt').innerHTML=nwc(esc(isRemote?(ip?'✔ 올렸어요 · '+ip.kind+'\n주민번호 뒷자리를 가린 사본만 매장으로 보내요.':(isVisit?'본인 확인을 위해 신분증이 필요해요.\n':'비대면 거래는 본인 확인을 위해 신분증이 필요해요.\n')+'신분증을 찍거나 사진을 골라 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장으로 보내요.'):(ip?'✔ 촬영 완료 — '+ip.kind+' · 가림 처리 후 첨부함 ('+ip.time+')':'신분증을 찍고 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 직원 PC로 보내요.')).replace('사진을 골라 주민번호','사진을 골라 «주민번호').replace('뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장','뒷자리를 가려 주세요.»\n가린 사본만 암호화해서 매장').replace(' · 가림 처리 후 첨부함 (',' · «가림 처리 후 첨부함 (').replace(/(\(\d+:\d+\))$/,'$1»').replace('신분증이 필요해요.','«신분증이 필요해요.»'));
+  $('idphTxt').innerHTML=nwc(esc(isRemote?(ip?'✔ 첨부했어요 · '+ip.kind+'\n주민번호 뒷자리를 가린 사본만 매장으로 전송돼요.':(isVisit?'본인 확인을 위해 신분증이 필요해요.\n':'비대면 거래는 본인 확인을 위해 신분증이 필요해요.\n')+'신분증을 찍거나 사진을 골라 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장으로 전송돼요.'):(ip?'✔ 촬영 완료 — '+ip.kind+' · 가림 처리 후 첨부함 ('+ip.time+')':'신분증을 찍고 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 직원 PC로 보내요.')).replace('사진을 골라 주민번호','사진을 골라 «주민번호').replace('뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장','뒷자리를 가려 주세요.»\n가린 사본만 암호화해서 매장').replace(' · 가림 처리 후 첨부함 (',' · «가림 처리 후 첨부함 (').replace(/(\(\d+:\d+\))$/,'$1»').replace('신분증이 필요해요.','«신분증이 필요해요.»'));
   $('sigTip').textContent=minor&&!isMv(KIND)?'판매자(미성년자) 본인이 직접 서명해 주세요':'';
   // v3.0 서류 종류별 칸
   var sl=isSK(),ow=isOwnK();show('f_addr',ow);show('f_why',sl);show('f_buy',ow);show('f_agT',sl);
@@ -4544,7 +4544,7 @@ function setKind(k){KIND=KSTEPS[k]?k:'used';
   var rsK=isRestore(KIND);[].forEach.call(document.querySelectorAll('#zbar2>span,#zbar5>span'),function(e){e.textContent=rsK?'신청서 크게 보기':'계약서 크게 보기';});
   var sl2=document.querySelector('.sglead2');if(sl2)sl2.innerHTML=rsK?'<span style="white-space:nowrap">신청서 내용을 확인하신 후</span> <span style="white-space:nowrap">아래 서명해 주세요.</span>':'<span style="white-space:nowrap">계약서 내용을 확인하신 후</span> <span style="white-space:nowrap">아래 서명해 주세요.</span>'; /* v5.33.12 */
   $('f_agR2').classList.toggle('hide',!rsK);
-  $('pvLead').textContent=rsK?'신청 내용이 맞는지 확인하고\n개인정보 수집·이용에 동의해 주세요.':isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.';
+  $('pvLead').textContent=rsK?'신청 내용이 맞는지 확인하고\n개인정보 수집·이용에 동의해 주세요.':isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤하거나 확대·축소해서 볼 수 있어요.':'판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.';
   $('sgLead').textContent=rsK?'신청서를 확인하시고 맨 아래에 서명해 주세요.':isMv(KIND)?'서류를 확인하시고 맨 아래에 서명해 주세요.':'계약서를 확인하시고 맨 아래에 서명해 주세요.';
   var buy=!isMv(KIND)&&!rsK;show('zbar2',!buy&&!rsK);show('pv2',!buy&&!rsK); /* v5.33.12 복원 4단계엔 신청서 안 보여 줌(5단계 서명에서 보여 줌) */$('bPvOk').textContent=buy?'맞아요 ▶':'다음 ▶';
   $('ag2Items').innerHTML=nwc(nwDotT(ag2Items(KIND).replace(/\u00a0/g,' ').replace('휴대폰번호, ','휴대폰번호,» «').replace(' (해당 시 휴대폰 사용자·예금주 정보, 법정대리인 이름·연락처·관계, 신분증 사본(주민번호 뒷자리 가림))','»\n(해당 시 «휴대폰 사용자·예금주 정보,» «법정대리인 이름·연락처·관계,» «신분증 사본(주민번호 뒷자리 가림))»').replace(/^(?=.)/,'«'))).replace('\n','<br>');$('ag2Purp').innerHTML=nwc(esc(ag2Purp(KIND,0)).replace(' 계약 이행·거래 이력 관리, 민원 처리, 계약 서류 발송',' «계약 이행·거래 이력 관리,» «민원 처리,» «계약 서류 발송»'));$('ag2Deny').innerHTML=nwc(esc(ag2Deny(KIND)).replace(/^(.*?), (거부 시 \S+ 서비스를) (이용할 수 없습니다\.)$/,'«$1,» «$2» «$3»'));}
@@ -4570,7 +4570,7 @@ function custInit(){
   try{[].forEach.call(document.querySelectorAll('#cust label.agr>span'),function(e){e.innerHTML=nwDot('>'+e.innerHTML+'<').slice(1,-1);});}catch(e){}
   buildNotice();
   /* v5.2: 모든 단계에 '어려우면 직원이 대신' 안내 */
-  [].forEach.call(document.querySelectorAll('#cForm .stp .nav'),function(n){var d=document.createElement('div');d.innerHTML='<div class="helpme"><span class="h-tab">작성이 어렵거나 번거로우시면 <b>직원을 불러 주세요.</b><br>대신 입력해 드릴게요. 서명만 부탁드려요.</span><span class="h-rem">작성이 어렵거나 번거로우시면 <span style="white-space:nowrap"><a href="tel:01048375447">📞&nbsp;010-4837-5447</a>로</span> 연락&nbsp;주세요.<br>직원이 대신 입력해 드릴 거예요. 서명만 부탁드려요.</span></div>';n.parentNode.insertBefore(d.firstChild,n.nextSibling);
+  [].forEach.call(document.querySelectorAll('#cForm .stp .nav'),function(n){var d=document.createElement('div');d.innerHTML='<div class="helpme"><span class="h-tab">작성이 어렵거나 번거로우시면 <b>직원을 불러 주세요.</b><br>대신 입력해 드릴게요. 서명만 부탁드려요.</span><span class="h-rem">작성이 어렵거나 번거로우시면 <span style="white-space:nowrap"><a href="tel:01048375447">📞&nbsp;010-4837-5447</a>로</span> 연락&nbsp;주세요.<br>직원이 대신 입력해 드려요. 서명만 부탁드려요.</span></div>';n.parentNode.insertBefore(d.firstChild,n.nextSibling);
     var sc=n.closest('.stp').getAttribute('data-sec'),tf=null;
     if(sc==='info'||sc==='hand'||sc==='rinfo'||sc==='lock'){tf=document.createElement('div');tf.className='tfill';tf.innerHTML='<button type="button" data-tfill>🧪 테스트: 전부 채우기</button><button type="button" data-tauto>🧪 끝까지 자동</button>';}
     else if(sc==='sign'){tf=document.createElement('div');tf.className='tfill';tf.innerHTML='<button type="button" data-tsig>🧪 예시 서명</button>';}
@@ -4585,7 +4585,7 @@ function custInit(){
   $('bIdTest').onclick=function(){if(!C.agID){setBad('agID',isRemote?'먼저 위의 신분증 사본 수집·이용 동의에 체크해 주세요':'먼저 신분증 사본 수집·이용 동의에 체크해 주세요');return;}
     tIdBlob(function(b){IdEd.preKind('주민등록증');IdEd.open(b);toast('🧪 예시 신분증을 가리기 화면에 넣었어요',3000);});};
   chips($('cCar'),CARRIERS,function(v){C.carrier=v;onAny(['car']);});
-  chips($('usSel'),['모두 같아요','다른 게 있어요'],function(v){C.us=v?(v==='모두 같아요'?'same':'diff'):'';onAny(['us','uany','urel']);});
+  chips($('usSel'),['모두 같아요','다른 항목이 있어요'],function(v){C.us=v?(v==='모두 같아요'?'same':'diff'):'';onAny(['us','uany','urel']);});
   chips($('uRel'),REL_U,function(v){C.u.rel=v;C.relAuto=false;onAny(['urel']);});
   chips($('cBank'),BANKS,function(v){C.bank=v;onAny(['bank']);});
   chips($('cBuy'),BUY,function(v){C.buy=v;onAny(['buy']);});
@@ -4751,7 +4751,7 @@ function tAuto(){if(tAutoRun)return;tAutoRun=true;tEnsureD();tFill();
     setTimeout(function(){if(step===s0){tAutoRun=false;var idw=secOf(step)==='agree'&&tVis('f_idph')&&!C.idPhoto;
         toast(idw?'🧪 신분증 단계에서 멈췄어요. 촬영하거나 예시 이미지를 넣어 주세요':'🧪 이 단계에서 멈췄어요. 빠진 곳을 확인해 주세요',5000);return;}loop();},350);},350);})();}
 function next(){
-  if(step>=idxOf('preview')&&step<=NSTEP&&!D){toast(isMv(KIND)?'직원이 PC에서 개통 정보를 보내면 넘어갈 수 있어요':'직원이 PC에서 기기 정보를 보내면 넘어갈 수 있어요',4000);return;}
+  if(step>=idxOf('preview')&&step<=NSTEP&&!D){toast(isMv(KIND)?'직원이 PC에서 개통 정보를 보내면 다음 단계로 진행할 수 있어요':'직원이 PC에서 기기 정보를 보내면 다음 단계로 진행할 수 있어요',4000);return;}
   if(preSell&&secOf(step)==='info'){if(!validateStep(step))return;preSellDone();return;}
   if(step>=1&&step<NSTEP){if(!validateStep(step))return;
     /* v5.27: 첫 화면에서 판매자 정보를 다 적었으면 ② 정보는 건너뛰고(뒤로 가면 볼 수 있음) ③으로, 빠진 칸이 있으면 ②의 그 칸으로 */
@@ -4957,8 +4957,8 @@ var Cam=(function(){ /* v5.25.1: 기본은 주황 틀 라이브 카메라(찍는
     c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,W,H);var kk=kind;$('camShot').disabled=true;last={vw:vw,vh:vh,W:W,H:H};
     c.toBlob(function(b){c.width=c.height=1;close();if(!b){toast('촬영 실패 — 다시 찍어 주세요');return;}
       IdEd.preKind(kk);IdEd.open(b);
-      if(W<MINW)toast('사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본\u00a0카메라로\u00a0찍기]를 써 주세요',5000);
-      else toast('주민번호 뒷자리 자리에 검은 상자를 놓았어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
+      if(W<MINW)toast('사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본\u00a0카메라로\u00a0찍기]를 이용해 주세요',5000);
+      else toast('주민번호 뒷자리 위치에 검은 상자를 배치했어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
   var last=null;
   return {open:open,close:close,test:{lvOn:function(){return Lv.isOn();},lvSrc:function(){return Lv.src();},kind:function(){return kind;},last:function(){return last;},
     geo:function(){var s=$('camSt').getBoundingClientRect(),f=$('camFr').getBoundingClientRect(),v=$('camV');return {sw:s.width,sh:s.height,fw:f.width,fh:f.height,vw:v.videoWidth,vh:v.videoHeight};}}};
@@ -5028,13 +5028,13 @@ var Crop=(function(){ /* v5.25.0: 사진에서 신분증 테두리만 잘라냄(
     c.width=W;c.height=H;var x=c.getContext('2d');x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high';}catch(e){}
     x.drawImage(wk,fr.x,fr.y,fr.w,sh,0,0,W,H);$('crOk').disabled=true;
     c.toBlob(function(b){$('crOk').disabled=false;c.width=c.height=1;if(!b){$('crErr').textContent='자르기에 실패했어요. 다시 눌러 주세요';return;}
-      close();IdEd.open(b);toast('주민번호 뒷자리 자리에 검은 상자를 놓았어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
+      close();IdEd.open(b);toast('주민번호 뒷자리 위치에 검은 상자를 배치했어요. 확인해 주세요',3500);},'image/jpeg',0.92);}
   function init(){if(ready)return;ready=true;var st=$('crStage');
     st.addEventListener('pointerdown',down);st.addEventListener('pointermove',move);st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
     st.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
     st.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
     st.addEventListener('wheel',function(e){if(!fr)return;e.preventDefault();fr=around(fr.x+fr.w/2,fr.y+fr.w/R/2,fr.w*(e.deltaY<0?1.08:1/1.08));draw();},{passive:false});
-    $('crRot').onclick=rotate;$('crOk').onclick=ok;$('crCancel').onclick=function(){close();toast('사진을 버렸어요');};
+    $('crRot').onclick=rotate;$('crOk').onclick=ok;$('crCancel').onclick=function(){close();toast('사진을 삭제했어요');};
     $('crRetake').onclick=function(){close();Cam.open();};
     window.addEventListener('resize',function(){if(wk&&!$('cropm').classList.contains('hide'))layout();});}
   function open(file){init();release();if(!file)return;
@@ -5166,7 +5166,7 @@ var IdEd=(function(){
       try{$('idPv').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},'image/jpeg',isRemote?0.85:0.9);}
   function commit(){var blob=outBlob;if(!blob)return;
     var nm=((C&&C.name)||'').replace(/[\\\/:*?"<>|\s]/g,'')||'미상',fname='신분증_'+nm+'_'+stampF()+'.jpg',k=kind;
-    if(isRemote){remoteIdBlob=blob;outBlob=null;close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);toast('신분증 사진을 올렸어요 (주민번호 뒷자리 가림)',3000);return;}
+    if(isRemote){remoteIdBlob=blob;outBlob=null;close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);toast('신분증 사진을 첨부했어요 (주민번호 뒷자리 가림)',3000);return;}
     faceIdBlob=blob;if(rot===0&&boxes.length)memSet(k,boxes); /* 태블릿: 직원이 맞춘 위치를 다음 기본값으로 */
     /* v5.14: 태블릿에는 저장하지 않음 — 직원 목록 업로드 후 PC 자동 저장 폴더로 */
     close();C.idPhoto={kind:k,time:hm(new Date()).slice(11),file:fname};onAny(['idph']);
@@ -5187,7 +5187,7 @@ var IdEd=(function(){
     $('idReset').onclick=function(){snap();rot=img&&img.naturalHeight>img.naturalWidth*1.15?90:0;boxes=preset();sel=0;Z={z:1,px:0,py:0};layout();};
     $('idSave').onclick=preview;$('idOk').onclick=commit;
     $('idBackEd').onclick=function(){clearOut();showEd(true);layout();};
-    $('idCancel').onclick=function(){close();toast('사진을 버렸어요');};
+    $('idCancel').onclick=function(){close();toast('사진을 삭제했어요');};
     $('idRetake').onclick=function(){close();Cam.open();};
     ['idFile','idFileG'].forEach(function(id){$(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(f)Crop.open(f);});}); /* v5.25.0: 카메라·사진첩 사진은 먼저 테두리 자르기 */
     $('bIdCam').onclick=function(){
@@ -5203,14 +5203,14 @@ var IdEd=(function(){
 /* v5.31.1 유심 이동 안내 — 판매 서류(sale_used·sale_new)를 폰 처리함에서 카톡·MMS로 보낼 때 두 번째 이미지로 같이 보내요.
    문구 = 디자인 캔버스 '유심 이동 안내' 보드, 모양 = 구매 내역서와 같은 .pg(머리·주황 칸·명판·바닥줄). 앱 안에서 담당자별로 한 번 그려 메모리에 둠 */
 var USIM_G=[
-  {s:'옮기는<br>순서',it:[{h:'«유심은» «*기기의 전원이 완전히 꺼진 상태에서*» «옮겨 주세요»',d:['«① 두 폰 모두» «*전원이 완전히 꺼진 뒤*» «유심을 옮겨 주세요.» «꺼지는 도중에 빼면 안 됩니다.»','«② 새 폰을» «*껐다 켰다 2~3회*» «반복해 주세요.»','«순서가 바뀌면» «통신사에서 부정사용 단말로 판정해» «유심이 잠길 수 있습니다.»','«유심이 잠긴 경우» «*통신사 고객센터* 또는 *대리점*에서» «해제할 수 있습니다.»']}]},
+  {s:'옮기는<br>순서',it:[{h:'«유심은» «*기기의 전원이 완전히 꺼진 상태에서*» «옮겨 주세요»',d:['«① 두 폰 모두» «*전원이 완전히 꺼진 뒤*» «유심을 옮겨 주세요.» «꺼지는 도중에 빼면 안 돼요.»','«② 새 폰을» «*껐다 켰다 2~3회*» «반복해 주세요.»','«순서가 바뀌면» «통신사에서 부정사용 단말로 판정해» «유심이 잠길 수 있어요.»','«유심이 잠긴 경우» «*통신사 고객센터* 또는 *대리점*에서» «해제할 수 있어요.»']}]},
   {s:'안 될 때<br>확인',it:[
-    {h:'«*유심보호서비스*를» «해제해 주세요»',d:['«가입되어 있으면» «다른 폰에서 유심이 작동하지 않습니다.» «*SKT 고객은 대부분 가입*되어 있어요.»','«통신사 앱이나 고객센터에서» «*무료*로 해제할 수 있어요.» «새 폰에서 작동하면» «다시 가입하세요.»']},
-    {h:'«*듀얼심 단말 이용 등록*» «문자가 오면»',d:['«문자 속 링크에서» «*본인인증 후 동의*해 주세요.» «*동의하지 않으면 발신이 정지*됩니다.»','«오래된 회선을 듀얼심 폰에 옮길 때 오는» «정상 절차입니다.»']},
-    {h:'«*회선 정지*·충전 기간을» «확인해 주세요»',d:['«요금 미납·일시정지·분실신고 상태인 회선은» «폰을 바꿔도 사용할 수 없습니다.»','«선불폰은» «*충전 기간이 지났는지*» «확인해 주세요.»']},
-    {h:'«유심 비밀번호(PIN)를» «*물어보면*»',d:['«예전 폰에서 SIM 비밀번호를 걸어둔 경우입니다.» «설정한 번호를 입력해 주세요.»','«*3회 틀리면 잠기니*» «모르시면» «통신사 고객센터에 문의해 주세요.»']},
-    {h:'«통화는 되는데» «*데이터만 안 되면*»',d:['«*APN 설정*이 필요할 수 있습니다.» «통신사 홈페이지나 고객센터에서» «안내받으세요.»']}]},
-  {s:'eSIM',it:[{h:'«*eSIM*은» «옮길 수 없어요»',d:['«실물 유심이 아닌 eSIM은» «새 폰에서» «*통신사 앱이나 고객센터에서 재발급*받아야 합니다.»']}]}];
+    {h:'«*유심보호서비스*를» «해제해 주세요»',d:['«가입되어 있으면» «다른 폰에서 유심이 작동하지 않아요.» «*SKT 고객은 대부분 가입*되어 있어요.»','«통신사 앱이나 고객센터에서» «*무료*로 해제할 수 있어요.» «새 폰에서 작동하면» «다시 가입해 주세요.»']},
+    {h:'«*듀얼심 단말 이용 등록*» «문자가 오면»',d:['«문자 속 링크에서» «*본인인증 후 동의*해 주세요.» «*동의하지 않으면 발신이 정지*돼요.»','«오래된 회선을 듀얼심 폰에 옮길 때 오는» «정상 절차예요.»']},
+    {h:'«*회선 정지*·충전 기간을» «확인해 주세요»',d:['«요금 미납·일시정지·분실신고 상태인 회선은» «폰을 바꿔도 사용할 수 없어요.»','«선불폰은» «*충전 기간이 지났는지*» «확인해 주세요.»']},
+    {h:'«유심 비밀번호(PIN)를» «*물어보면*»',d:['«예전 폰에서 SIM 비밀번호를 설정해 둔 경우예요.» «설정한 번호를 입력해 주세요.»','«*3회 틀리면 잠기니*» «모르시면» «통신사 고객센터에 문의해 주세요.»']},
+    {h:'«통화는 되는데» «*데이터만 안 되면*»',d:['«*APN 설정*이 필요할 수 있어요.» «통신사 홈페이지나 고객센터에서» «안내받아 주세요.»']}]},
+  {s:'eSIM',it:[{h:'«*eSIM*은» «옮길 수 없어요»',d:['«실물 유심이 아닌 eSIM은» «새 폰에서» «*통신사 앱이나 고객센터에서 재발급*받아야 해요.»']}]}];
 function usimHTML(m){
   var H='<div class="pg slp usg">'+headHTML('유심 이동 안내','x','유심이 안 될 때 확인해 주세요').replace(/<div class="ts">[^<]*<\/div>/,'<div class="ts"></div>');
   USIM_G.forEach(function(g){H+='<div class="sec"><div class="lb">'+g.s+'</div><div class="bd slg">'+g.it.map(function(x){
@@ -5262,7 +5262,7 @@ function invSave(t,so){var rec=remoteRec[t],i=remoteInfo[t];if(!rec||!i||!i.s)re
 function stampNow(){var n=new Date();return {txt:hm(n),file:n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate())+'_'+pad(n.getHours())+pad(n.getMinutes())};}
 function waitImgs(el){return Promise.all([].map.call(el.querySelectorAll('img'),function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r;});}));}
 function finish(){
-  for(var s=1;s<NSTEP;s++){if(!validateStep(s,true)){go(s);validateStep(s);toast('빠진 곳이 있어요');return;}}
+  for(var s=1;s<NSTEP;s++){if(!validateStep(s,true)){go(s);validateStep(s);toast('입력하지 않은 항목이 있어요');return;}}
   if(!validateStep(NSTEP))return;
   var b=isSale(KIND)?$('bSDone'):$('bDone'),bT=b.textContent;b.disabled=true;b.textContent='만드는 중…'; /* v5.31 판매는 ② 동의사항의 [동의 완료] */
   if(isRemote){if(D.r0===undefined)D.r0=D.r||'';var fl=[];if(hdOnC(C))fl.push('예금주');if(isMinorC(C))fl.push('보호자 유선');D.r=D.r0+(fl.length?' / 직원 확인 필요('+fl.join('·')+')':'');}
@@ -5276,7 +5276,7 @@ function finish(){
     outName=({used:'매매계약서_',unopened:'미개봉자급제매매계약서_',preact:'가개통매매계약서_',sealed:'미해지폰매매계약서_',mvno:'알뜰폰후불개통서류_',prepaid:'알뜰폰선불개통서류_',sale_used:'판매계약서_',sale_new:'판매계약서_',restore:'복원신청서_'})[KIND]+(C.name||'').replace(/[\\\/:*?"<>|\s]/g,'')+'_'+st.file+(blob.type==='image/jpeg'?'.jpg':'.png');
     var sl=isSale(KIND),r1=document.querySelector('#tDone .rd1'),h2=document.querySelector('#cDone>h2');
     if(r1)r1.textContent=sl?'구매해 주셔서 감사합니다.':'수고하셨습니다.';if(h2&&!isRemote)h2.textContent=sl?'확인이 끝났어요':'작성이 끝났어요';
-    $('tDone2').textContent=sl?'계약서는 카톡이나 문자로 보내 드릴게요.':(isMv(KIND)?'개통 서류를 보내 드릴게요.':(isRestore(KIND)?'복원이 끝나면 연락드릴게요.':'10분 내로 입금 예정입니다.'));
+    $('tDone2').textContent=sl?'계약서는 카톡이나 문자로 보내 드릴게요.':(isMv(KIND)?'개통 서류를 보내 드릴게요.':(isRestore(KIND)?'복원이 끝나면 연락드릴게요.':'10분 안에 입금될 예정이에요.'));
     if($('tDone3'))$('tDone3').classList.toggle('hide',isMv(KIND)||KIND==='unopened'||sl||isRestore(KIND));
     if(!isRemote)$('bBack').classList.toggle('hide',sl); /* v5.26: 구매 내역서는 고칠 단계가 없어요 (PC에서 고쳐 다시 보내기) */
     $('outImg').src=outUrl;$('outName').textContent=outName;$('outPhone').textContent=C.phone;$('outVcf').textContent=vcfName();paidRefresh();
@@ -5481,7 +5481,7 @@ function syncUI(){
     hName:C.h.name,hRelEtc:C.h.relEtc,hWhyEtc:C.h.whyEtc,gRelEtc:C.g.relEtc,gName:C.g.name,gPhone:C.g.phone,gStaffEtc:C.g.staffEtc,
     cAddr:C.addr,mvNameT:C.name,mvPhoneT:C.phone,rName:C.name,rPhone:C.phone,lPin:LOCK.pin,lIcId:LOCK.id,lIcPw:LOCK.pw,lPatT:LOCK.pat};
   Object.keys(m).forEach(function(id){$(id).value=m[id]||'';});
-  setChip($('cCar'),C.carrier);setChip($('usSel'),C.us==='same'?'모두 같아요':(C.us==='diff'?'다른 게 있어요':''));setChip($('uRel'),C.u.rel);
+  setChip($('cCar'),C.carrier);setChip($('usSel'),C.us==='same'?'모두 같아요':(C.us==='diff'?'다른 항목이 있어요':''));setChip($('uRel'),C.u.rel);
   setChip($('cBank'),C.bank);setChip($('cDep'),C.dep==='sms'?'아니요, 문자 주세요':(C.dep==='wait'?'네, 기다릴게요':''));
   setChip($('cBuy'),C.buy);setChip($('hRel'),C.h.rel);setChip($('hWhy'),C.h.why);setChip($('gRel'),C.g.rel);setChip($('gHow'),C.g.how);setChip($('gStaff'),C.g.staff);
   $('hd').checked=!!C.hd;
@@ -5603,7 +5603,7 @@ function attach(v,r,resend){
   applyPre(r.pre,!isSale(KIND));if(isMv(KIND))C.mvNeed=!C.name||!C.phone; /* v5.26: 판매는 PC에서 넣은 이름·번호가 이김 */
   var bm=[];if(sw)bm.push('직원이 「'+KN[vk]+'」 서류로 보냈어요. 서류 종류가 바뀌어 처음부터 다시 확인해 주세요.');if(r.msg)bm.push(r.msg);banner(bm.join(' '));
   refreshDyn();renderPreview();TEST.ui();if(!tInt)timerStart();
-  toast(sw?'서류가 「'+KN[vk]+'」(으)로 바뀌었어요':(resend?'직원이 서류를 고쳐서 다시 보냈어요':(secOf(step)==='preview'?(isMv(KIND)?'정보가 왔어요. 서류를 확인해 주세요':'정보가 왔어요. 판매 내용을 확인해 주세요'):'직원이 정보를 보냈어요')),sw?5000:2600);}
+  toast(sw?'서류가 「'+KN[vk]+'」(으)로 바뀌었어요':(resend?'직원이 서류를 고쳐서 다시 보냈어요':(secOf(step)==='preview'?(isMv(KIND)?'정보가 도착했어요. 서류를 확인해 주세요':'정보가 도착했어요. 판매 내용을 확인해 주세요'):'직원이 정보를 보냈어요')),sw?5000:2600);}
 var opening=false,doneIds={},sess=0;
 var efShown='';
 function onPending(v){
@@ -5615,7 +5615,7 @@ function onPending(v){
   if(v&&(v.st||doneIds[v.id]))return; // 완료·시간초과된 서류
   if(v&&!D&&v.ts&&Date.now()-v.ts>TMO.total){doneIds[v.id]=1;Transport.clear().catch(function(){});return;} // 20분 지난 미완료 서류는 열지 않고 지움 (v2.2)
   if(!v||opening)return;
-  if(step===0||preSell){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0&&!preSell)return;openCustomer(v,r.pre,r.msg,keepSnap());toast('새 서류가 왔어요 ('+KN[v.k||'used']+')');},function(){opening=false;});return;}
+  if(step===0||preSell){opening=true;loadPre(v).then(function(r){opening=false;if(step!==0&&!preSell)return;openCustomer(v,r.pre,r.msg,keepSnap());toast('새 서류가 도착했어요 ('+KN[v.k||'used']+')');},function(){opening=false;});return;}
   if(step<1||step>NSTEP)return; // 완료 화면: [새 서류]를 누르면 열려요
   if(!D){opening=true;loadPre(v).then(function(r){opening=false;if(D||step<1||step>NSTEP)return;attach(v,r,false);},function(){opening=false;});return;}
   if(v.id!==curId){opening=true;loadPre(v).then(function(r){opening=false;if(step<1||step>NSTEP)return;attach(v,r,true);},function(){opening=false;});}
@@ -5639,7 +5639,7 @@ function routeRemote(){
     isVisit=!!o.vis;document.body.classList.toggle('rvisit',isVisit);
     openCustomer(v,o.pre||null,'');
     $('rFoot').style.display='';
-    var mb=document.querySelector('#minorBox .minor');if(mb)mb.innerHTML=nwc('«만 19세 미만은» «보호자(법정대리인) 동의가» «있어야 판매할 수 있어요.»<br>«보호자 동의를 받으셨다면» «아래 버튼을 누르고» «보호자 정보를 적어 주세요.»<br>«매장에서 보호자께» «전화로 확인드려요.»');
+    var mb=document.querySelector('#minorBox .minor');if(mb)mb.innerHTML=nwc('«만 19세 미만은» «보호자(법정대리인) 동의가» «있어야 판매할 수 있어요.»<br>«보호자 동의를 받으셨다면» «아래 버튼을 누르고» «보호자 정보를 적어 주세요.»<br>«매장에서 보호자께» «전화로 확인해요.»');
     $('bGuard').textContent='보호자 동의 받고 진행';
     var sh=document.querySelector('#guardBox .sth');if(sh)sh.textContent='법정대리인(보호자) 정보';
     var sq=document.querySelector('#staffChk>.q');if(sq)sq.textContent='신분증 확인';
