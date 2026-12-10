@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.2</title>
+<title>세모폰 전자서류 v5.33.3</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -759,7 +759,10 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .psum .rci .asb{font-size:clamp(13px,3.6vw,15px);padding:1px 7px;border-radius:6px;vertical-align:3px;margin-left:2px}
 .psum .rci .rcm{font-size:clamp(14px,3.9vw,16px);color:#444;margin-top:5px;line-height:1.5}
 .psum .rci .rcpr{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-top:6px}
-.psum .rci .rcq{font-size:clamp(14px,3.9vw,16px);white-space:nowrap}.psum .rci .rcq s{color:#8a8a8a}.psum .rci .rcq b{color:#c62828;font-weight:800;margin-left:4px}
+.psum .rci .rcq{font-size:clamp(14px,3.9vw,16px)}.psum .rci .rcq s{color:#8a8a8a}.psum .rci .rcq b{color:#c62828;font-weight:800;margin-left:4px}
+.psum .rci .rcq i,.psum .rci .rcf i,.rcsum i{font-style:normal;font-size:.82em;color:#888;font-weight:700;margin-right:2px}.psum .rci .rcq .nw+.nw{margin-left:10px}.psum .rci .rcd,.rcsum .rcd{color:#c62828;font-weight:800}
+.psum .rci .rcf{margin-left:auto;white-space:nowrap}
+.rcsum{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;padding:8px 14px 0;font-size:clamp(14px,3.9vw,16px);color:#444;border-top:1px dashed #eadfd7} /* v5.33.3 */
 .psum .rci .rcpr em{font-style:normal;font-size:clamp(21px,6vw,26px);font-weight:900;color:var(--o);white-space:nowrap;margin-left:auto}
 .rcpay.rcacct{flex-wrap:nowrap}.rcpay.rcacct span{min-width:0}.rcpay.rcacct span b.acno{font-weight:900;color:#222;letter-spacing:.2px}
 .rcp .pp2.rcls em{color:#8a8a8a;font-size:clamp(17px,4.6vw,20px);font-weight:700;text-decoration:line-through}
@@ -833,6 +836,15 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .pt.slc td.pr{padding:4px 10px 4px 4px;line-height:1.3;height:auto}
 .pt.slc td.pr .sp01{font-size:10.5px;font-weight:400}.pt.slc td.pr .sp01 s{color:#8a8a8a}.pt.slc td.pr .sp01 b{color:#c62828;font-weight:700}
 .pt.slc td.pr .sp2{font-size:14.5px}
+/* v5.33.3 판매가 칸: 작은 이름표(출고가·할인·최종 판매가) + 금액 */
+.pt.slc td.pr .spl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap;font-size:11px;color:#555}
+.pt.slc td.pr .spl i{font-style:normal;font-size:10px;color:#888}
+.pt.slc td.pr .spl.sdc span{color:#c62828;font-weight:700}
+.pt.slc td.pr .spl.sfin b{font-size:14.5px;color:var(--o);font-weight:800}.pt.slc td.pr .spl.sfin i{color:#555;font-weight:700}
+.pt.slc tr.stot td{height:auto;padding-top:4px;padding-bottom:4px}
+.pt.slc tr.stot .stsum{float:right;font-size:11px;font-weight:400;color:#555}.pt.slc tr.stot .stsum .nw{margin-left:10px}.pt.slc tr.stot .stsum i,.pt.slc tr.stot td.big2 i{font-style:normal;font-size:10px;color:#888;font-weight:700}
+.pt.slc tr.stot .stsum .sdc{color:#c62828;font-weight:700}
+.pt.slc tr.stot td.big2 .spl{display:block;text-align:right;line-height:1.2}.pt.slc tr.stot td.big2 .sp2{font-size:15px;line-height:1.25}
 .pt.slc tr.tot td.stl{text-align:left;padding-left:10px;font-weight:400}.pt.slc tr.tot td.stl b{font-weight:800}
 .pt.slc tr.tot td.big2{text-align:right;padding-right:10px}
 .sdt{font-style:normal;padding:0 6px 0 5px;color:#999}
@@ -2616,16 +2628,17 @@ function contractSale(D,c,stamp){
   H+='<div class="sec"><div class="lb">구매<br>정보</div><div class="bd"><table class="kv"><colgroup><col style="width:92px"><col style="width:236px"><col style="width:92px"><col></colgroup>'+
    '<tr><td class="k">구입일</td><td class="v">'+dateKo(d)+'</td><td class="k">고객명</td><td class="v">'+(c.name?esc(c.name)+' <small class="nm2">님</small>':'')+'</td></tr>'+
    '<tr><td class="k">결제 방법</td><td class="v">'+esc(payTxt(D.pay)||'-')+'</td><td class="k">연락처</td><td class="v">'+esc(maskPh(c.phone))+'</td></tr>'+
-   (payAcct(D)?'<tr><td class="k">결제 계좌</td><td colspan="3" class="v sacct">'+shopAcctHTML()+'</td></tr>':'')+ /* v5.33 */
+   /* v5.33.3 결제 계좌 줄은 서류에서 뺌 — 계좌는 업무폰 [계좌 보내기]로 */
    (D.so&&D.so.tel?'<tr><td class="k">주문 방식</td><td colspan="3" class="v">'+soHTML(D.so)+'</td></tr>':'')+ /* v5.29 전화 주문 */
    (D.r?'<tr><td class="k">메모</td><td colspan="3" class="v2">'+segNw(D.r,16)+'</td></tr>':'')+
    '</table></div></div>';
-  /* v5.33 기기 줄 압축: 1줄 모델명+A/S 배지 · 2줄 용량·색상·등급·상태·IMEI · 오른쪽 가격(정가·할인·판매가) */
-  H+='<div class="sec"><div class="lb">구매<br>제품</div><div class="bd"><table class="pt slt slc"><colgroup><col><col style="width:150px"></colgroup>'+
+  /* v5.33 기기 줄 압축: 1줄 모델명 (v5.33.3 A/S 배지 뺌) · 2줄 용량·색상·등급·상태·IMEI · 오른쪽 가격(정가·할인·판매가) */
+  H+='<div class="sec"><div class="lb">구매<br>제품</div><div class="bd"><table class="pt slt slc"><colgroup><col><col style="width:176px"></colgroup>'+
    '<tr><th>제품 정보</th><th>판매가</th></tr>'+
-   it.map(function(x){return '<tr><td class="sdev"><div class="sd1"><b class="snm">'+esc(x.name)+'</b> '+asBadge(x,D.k)+'</div>'+(saleMeta(x)?'<div class="sd2">'+saleMeta(x)+'</div>':'')+'</td>'+
-     '<td class="pr">'+(x.dc?'<div class="sp01"><s>'+won(x.ls)+'원</s> <b>'+wonS(x.dc)+'</b></div>':'')+'<div class="sp2">'+won(x.pr)+'원</div></td></tr>';}).join('')+
-   '<tr class="tot"><td class="stl"><b>합계</b> &nbsp;<span class="nw">수량 '+it.length+'대</span>'+(dcs?' <span class="nw">· 할인 '+wonS(dcs)+'</span>':'')+'</td><td class="big2">'+won(tot)+'원</td></tr>'+
+   it.map(function(x){return '<tr><td class="sdev"><div class="sd1"><b class="snm">'+esc(x.name)+'</b></div>'+(saleMeta(x)?'<div class="sd2">'+saleMeta(x)+'</div>':'')+'</td>'+
+     '<td class="pr">'+salePrHTML(x)+'</td></tr>';}).join('')+
+   (dcs?'<tr class="tot stot"><td class="stl"><b>합계</b> &nbsp;<span class="nw">수량 '+it.length+'대</span><span class="stsum"><span class="nw"><i>출고가 합계</i> '+won(tot-dcs)+'원</span> <span class="nw sdc"><i>할인 합계</i> '+wonS(dcs)+'</span></span></td><td class="big2"><div class="spl sfin"><i>최종 판매가 합계</i></div><div class="sp2">'+won(tot)+'원</div></td></tr>'
+     :'<tr class="tot"><td class="stl"><b>합계</b> &nbsp;<span class="nw">수량 '+it.length+'대</span></td><td class="big2">'+won(tot)+'원</td></tr>')+
    '</table></div></div>';
   H+=saleDueHTML(D,c,it); /* v5.31 교환·환불·A/S 기한(날짜) + 손님 확인 */
   H+='<div class="sec"><div class="lb">구입<br>안내</div><div class="bd slg">'+saleGuideHTML(D.k)+'</div></div>'; /* v5.29 */
@@ -2648,31 +2661,31 @@ function saleMeta(x){var m=[];if(x.cap)m.push(esc(x.cap));if(x.color)m.push(esc(
   return m.map(function(v,i){return '<span class="nw">'+v+(i<m.length-1?'<i class="sdt">·</i>':'')+'</span>';}).join('<wbr>');} /* 가운뎃점은 앞 항목에 붙이고 그 뒤에서만 줄바꿈 (간격은 CSS — 이미지에서도 같게) */
 var SALE_TITLE={sale_used:'중고폰 매매계약서(판매)',sale_new:'새 휴대폰 매매계약서(판매)'};
 function sck(on){return '<span class="sck'+(on?' on':'')+'">'+(on?'✓':'')+'</span>';}
-function saleDueHTML(D,c,it){var k=D.k,many=it.length>1,bat=saleBatD(D,it),tel=!!(D.so&&D.so.tel);
+/* v5.33.3 판매가 칸 — UPM 판매가→출고가 · 할인→할인 · 실판매가→최종 판매가 (할인 없으면 최종 판매가만) */
+function salePrHTML(x){return (x.dc?'<div class="spl"><i>출고가</i><span>'+won(x.ls)+'원</span></div><div class="spl sdc"><i>할인</i><span>'+wonS(x.dc)+'</span></div>':'')+
+  '<div class="spl sfin"><i>최종 판매가</i><b>'+won(x.pr)+'원</b></div>';}
+function saleDueHTML(D,c,it){var k=D.k,many=it.length>1,bat=saleBatD(D,it);
   var as=it.map(function(x){return '<div class="sdl">'+(many?'<span class="sdn">'+esc(x.name)+(x.cap?' '+esc(x.cap):'')+'</span>':'')+'<span class="sdv">'+sgTx(asTxt(x,k,1))+'</span></div>';}).join('');
   var H='<div class="sec sld"><div class="lb">기한<br>안내</div><div class="bd"><table class="kv"><colgroup><col style="width:92px"><col></colgroup>'+
-    '<tr><td class="k">교환·환불</td><td class="v3"><span class="sdv">'+sgTx(rfTxt(D))+'</span>'+(k==='sale_new'?'':' <span class="sdx nw">(제품 불량 시 · 단순 변심은 대당 15,000원)</span>')+'</td></tr>'+
+    '<tr><td class="k">교환·환불</td><td class="v3"><span class="sdv">'+sgTx(rfTxt(D))+'</span></td></tr>'+ /* v5.33.3 불량·단순 변심 설명은 아래 구입 안내에 있어 뺌 — 날짜만 */
     '<tr><td class="k">'+(k==='sale_new'?'보증 수리':'무상 A/S')+'</td><td class="v3">'+as+'</td></tr>'+
     (bat?'<tr><td class="k">소모품</td><td class="v3"><span class="sdv">'+sgTx('«배터리·S펜 등 1개월» → «*'+dateKoW(bat)+'까지*»')+'</span></td></tr>':'');
-  if(tel)H+='<tr><td class="k">손님 동의</td><td class="v3"><span class="sdv"><span class="nw"><b>전화 주문 — 안내 발송</b></span> <span class="nw">(동의 미수령)</span> <span class="sdx nw">· 태블릿 동의 없이 이 계약서로 기한·안내를 보내 드림</span></span></td></tr>';
-  else{var SG=c&&c.agSAt&&c.agS4==null&&c.agS3?SAG_OLD:SAG,all=SG.every(function(a){return c&&c[a[0]];});
-    var lb=k==='sale_new'?{agS1:'교환·환불 불가'}:{};
-    H+='<tr><td class="k">손님 동의</td><td class="v3 sdok">'+SG.map(function(a){return '<span class="nw">'+sck(c&&c[a[0]])+' '+(lb[a[0]]||a[1])+'</span>';}).join(' ')+
-      (all?' <span class="nw sdt">· '+esc((c&&c.agSAt)||'')+' 태블릿에서 동의</span>':' <span class="nw sdt">· 동의 안 됨</span>')+'</td></tr>';}
+  /* v5.33.3 '손님 동의' 줄(체크·태블릿에서 동의 / 전화 주문 동의 미수령) 서류 이미지에서 뺌 — 태블릿 ② 안내·동의 체크와 기록(agSAt)은 그대로 */
   return H+'</table></div></div>';}
 function renderReceipt(){var el=$('rcBox');if(!el)return;
   if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">구매 내역을 기다리는 중이에요</b><br>직원이 PC에서 보내면<br>여기에 구매 내역서가 떠요.</div>';return;}
-  var it=saleItems(D),d=parseYmd(D.d),tot=0,many=it.length>1;it.forEach(function(x){tot+=x.pr;});
+  var it=saleItems(D),d=parseYmd(D.d),tot=0,dcs=0,many=it.length>1;it.forEach(function(x){tot+=x.pr;dcs+=x.dc;});
   var H='<div class="rcp"><div class="rch"><b>구매 내역서</b><span><span class="nw">'+dateKo(d)+'</span>'+(C&&C.name?' · <span class="nw">'+esc(C.name)+' 님</span>':'')+'</span></div>';
   H+='<div class="psum"><div class="ph">구매하신 제품'+(many?' '+it.length+'대':'')+'</div>';
-  /* v5.33 기기 줄 압축 — 1줄 모델명+A/S 배지 · 2줄 용량·색상·등급·상태·IMEI · 가격 한 줄(정가·할인 작게 + 판매가) / 기기별 A/S 날짜 전체는 ② 안내·동의 카드에 */
+  /* v5.33 기기 줄 압축 — 1줄 모델명 (v5.33.3 A/S 배지 뺌) · 2줄 용량·색상·등급·상태·IMEI · 가격 한 줄(정가·할인 작게 + 판매가) / 기기별 A/S 날짜 전체는 ② 안내·동의 카드에 */
   it.forEach(function(x){var mt=saleMeta(x);
-    H+='<div class="pi rci"><div class="pn"><span class="rcn">'+esc(x.name||'(모델명 없음)')+'</span> '+asBadge(x,D.k)+'</div>'+(mt?'<div class="rcm">'+mt+'</div>':'');
-    if(many||x.dc)H+='<div class="rcpr">'+(x.dc?'<span class="rcq"><s>'+won(x.ls)+'원</s> <b>'+wonS(x.dc)+'</b></span>':'<span></span>')+'<em>'+won(x.pr)+'원</em></div>';
+    H+='<div class="pi rci"><div class="pn"><span class="rcn">'+esc(x.name||'(모델명 없음)')+'</span></div>'+(mt?'<div class="rcm">'+mt+'</div>':'');
+    if(many||x.dc)H+='<div class="rcpr">'+(x.dc?'<span class="rcq"><span class="nw"><i>출고가</i> '+won(x.ls)+'원</span> <span class="nw rcd"><i>할인</i> '+wonS(x.dc)+'</span></span>':'<span></span>')+'<span class="rcf"><i>최종 판매가</i> <em>'+won(x.pr)+'원</em></span></div>'; /* v5.33.3 출고가 / 할인 / 최종 판매가 */
     H+='</div>';});
-  H+='<div class="pt"><span>'+(many?'합계 '+it.length+'대':'판매 금액')+'</span><em>'+won(tot)+'원</em></div></div>';
+  if(dcs)H+='<div class="rcsum"><span class="nw"><i>출고가 합계</i> '+won(tot-dcs)+'원</span> <span class="nw rcd"><i>할인 합계</i> '+wonS(dcs)+'</span></div>'; /* v5.33.3 */
+  H+='<div class="pt"><span>'+(dcs?'최종 판매가'+(many?' 합계':''):(many?'합계 '+it.length+'대':'판매 금액'))+'</span><em>'+won(tot)+'원</em></div></div>';
   H+='<div class="rcpay"><b>결제 방법</b><span>'+esc(payTxt(D.pay)||'-')+'</span></div>';
-  if(payAcct(D))H+='<div class="rcpay rcacct"><b>결제 계좌</b><span>'+shopAcctHTML()+'</span></div>'; /* v5.33 */
+  /* v5.33.3 결제 계좌·A/S 배지는 ① 구매 내역에서 뺌 (A/S 날짜는 ② 안내·동의 카드에) */
   if(D.so&&D.so.tel)H+='<div class="rcpay"><b>주문 방식</b><span>'+soHTML(D.so)+'</span></div>'; /* v5.31.2 교환·환불·소모품 날짜와 구입 안내는 ② 안내·동의 카드로 */
   el.innerHTML=H+'</div>';
   saleAgreeUi(D,it);
