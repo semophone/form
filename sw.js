@@ -1,8 +1,8 @@
-/* 세모폰 전자서류 서비스워커 v5.33.0 (v5.17 기준, form.phonebuyphone.com 루트) — 캐시하지 않음(항상 최신 페이지). 앱 설치 + 새 서류 알림 클릭 처리만 */
+/* 세모폰 전자서류 서비스워커 v5.33.6 (v5.17 기준, form.phonebuyphone.com 루트) — 캐시하지 않음(항상 최신 페이지). 앱 설치 + 새 서류 알림 클릭 처리만 */
 self.addEventListener('install',function(){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
 self.addEventListener('fetch',function(e){ /* 네트워크 그대로 (오프라인 저장 없음) */
-  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(function(){return new Response('<meta charset="utf-8"><p style="font:18px sans-serif;padding:24px">인터넷 연결을 확인해 주세요.</p>',{headers:{'Content-Type':'text/html; charset=utf-8'}});}));}
+  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).catch( /* v5.33.6 브라우저 HTTP 캐시도 건너뛰고 서버에 확인 → 새 버전이 새로고침 한 번에 */function(){return new Response('<meta charset="utf-8"><p style="font:18px sans-serif;padding:24px">인터넷 연결을 확인해 주세요.</p>',{headers:{'Content-Type':'text/html; charset=utf-8'}});}));}
 });
 self.addEventListener('notificationclick',function(e){e.notification.close();
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(L){
