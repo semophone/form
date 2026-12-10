@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.10</title>
+<title>세모폰 전자서류 v5.33.11</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1636,12 +1636,12 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- v5.28 복원 신청서: 진입 비밀번호(·Apple ID) (v5.33.1 이름 바꿈, 옛 '잠금 정보') — 휴대폰 진입 비밀번호 + 아이폰은 Apple ID. 서류 이미지·완료 기록에 안 남고, 매장 비밀번호로 암호화해 직원 처리함으로만 -->
     <section class="stp hide" data-sec="lock"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">진입 비밀번호</span></h2>
-      <div class="fld" id="f_lkind"><div class="q"><span class="req">*</span> 휴대폰 진입 비밀번호 <small>화면 잠금 방식</small></div><div class="chips c3" id="lKind"></div><div class="err"></div></div>
+      <div class="fld" id="f_lkind"><div class="q"><span class="req">*</span> 휴대폰 잠금 방식</div><div class="chips c3" id="lKind"></div><div class="err"></div></div>
       <div class="fld hide" id="f_lpat"><div class="q"><span class="req">*</span> 패턴 <small>점을 순서대로 이어 주세요</small></div>
         <div class="lpw"><div class="lpad" id="lPad" role="img" aria-label="패턴 입력"></div>
           <div class="lpside"><div class="lpno">패턴 번호</div><input class="big" id="lPatT" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="예) 1-4-7-8-9"><button class="btn gray" type="button" id="bPatClr">다시 그리기</button></div></div>
         <div class="err"></div></div>
-      <div class="fld hide" id="f_lpin"><div class="q"><span class="req">*</span> 화면 잠금 비밀번호 <small>PIN·Password</small></div>
+      <div class="fld hide" id="f_lpin"><div class="q"><span class="req">*</span> 휴대폰 진입 비밀번호 <small>PIN·Password</small></div>
         <input class="big" id="lPin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"><div class="err"></div></div>
       <div id="icBox" class="hide">
         <div class="h3">계정(ID) <small class="icsm">아이폰 계정</small></div>
@@ -1663,6 +1663,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <h2 class="sh"><span class="no"></span> <span class="tl">판매 내용 확인</span></h2>
         <p class="lead" id="pvLead">판매하실 기기와 금액, 입금 계좌가
 맞는지 확인해 주세요.</p>
+      <!-- v5.33.11 복원: 개인정보 동의는 4단계 맨 위 (필수 안내사항은 1단계 확인으로 갈음, 5단계 동의 없앰) -->
+      <div class="fld hide" id="f_agR2" style="margin-top:14px"><label class="agr"><input type="checkbox" id="agR2"><span class="agb"><b class="agh">[필수] 개인정보 수집·이용 동의</b><span class="agd"><b>수집·이용 목적</b><span id="agR2P"></span></span><span class="agd"><b>수집 항목</b><span id="agR2I"></span></span><span class="agd"><b>보유·이용 기간</b><span id="agR2K"></span></span><span class="agd"><b>동의 거부 권리</b><span id="agR2D"></span></span></span></label><div class="err"></div></div>
         <div id="pvSum"></div>
       </div>
       <div class="zbar" id="zbar2"><span>계약서 크게 보기</span><button type="button" class="zb" data-z="-1" aria-label="축소">－</button><b id="zv2">100%</b><button type="button" class="zb" data-z="1" aria-label="확대">＋</button></div>
@@ -1694,7 +1696,6 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <section class="stp hide" data-sec="ragree"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">필수 동의</span></h2>
       <div class="fld" id="f_agR1"><label class="agr"><input type="checkbox" id="agR1"><span class="agb"><b class="agh">[필수] 필수 안내사항 동의</b><span id="agR1T"></span></span></label><div class="err"></div></div>
-      <div class="fld" id="f_agR2"><label class="agr"><input type="checkbox" id="agR2"><span class="agb"><b class="agh">[필수] 개인정보 수집·이용 동의</b><span class="agd"><b>수집·이용 목적</b><span id="agR2P"></span></span><span class="agd"><b>수집 항목</b><span id="agR2I"></span></span><span class="agd"><b>보유·이용 기간</b><span id="agR2K"></span></span><span class="agd"><b>동의 거부 권리</b><span id="agR2D"></span></span></span></label><div class="err"></div></div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev>◀ 이전</button><button class="btn" data-next>다음 ▶</button></div>
     </div></section>
@@ -1997,7 +1998,7 @@ var CTITLE={used:'중고폰 매매계약서',unopened:'자급제 미개봉 매�
 var FEAT={used:{S:0,own:0,usim:0,diff:0,grade:1},unopened:{S:1,own:0,usim:0,diff:0,grade:0},preact:{S:1,own:1,usim:1,diff:0,grade:0},sealed:{S:1,own:1,usim:1,diff:1,grade:1}};
 function FT(k){return FEAT[k]||FEAT.used;}
 function isBuy(k){return !!FEAT[k];}
-var KSTEPS={used:['notice','info','preview','agree','sign'],unopened:['notice','info','preview','agree','sign'],preact:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign'],prepaid:['notice','hand','preview','sign'],sale_used:['receipt','sagree'],sale_new:['receipt','sagree'],restore:['notice','rinfo','lock','preview','ragree','sign']};
+var KSTEPS={used:['notice','info','preview','agree','sign'],unopened:['notice','info','preview','agree','sign'],preact:['notice','info','preview','agree','sign'],sealed:['notice','info','preview','agree','sign'],mvno:['notice','hand','preview','sign'],prepaid:['notice','hand','preview','sign'],sale_used:['receipt','sagree'],sale_new:['receipt','sagree'],restore:['notice','rinfo','lock','preview','sign']};
 var SECNAME={notice:'고객 필수 안내사항',info:'정보 입력',preview:'판매 내용 확인',agree:'개인정보 필수 동의',sign:'서명',hand:'자필 기재',receipt:'구매 내역',sagree:'안내·동의',rinfo:'정보 입력',lock:'진입 비밀번호',ragree:'필수 동의'};
 var SECNAME_M={notice:'참고사항 확인',preview:'서류 확인'},SECNAME_R={notice:'필수 안내사항',preview:'신청 내용 확인'};
 function secName(k,sec){if(sec==='lock'&&isRestore(k))return rsIphone()?'진입 비밀번호·ID':'진입 비밀번호'; /* v5.33.1 아이폰만 Apple ID */
@@ -2740,6 +2741,7 @@ var RS_AG2='귀하는 위와 같은 목적으로 귀하의 개인정보를 수�
 function rsDev(D){var p=realP((D&&D.p)||[])[0]||[];var x=petSplit(p[1]||'',p[5]||'');return {name:String(p[1]||'').trim(),short:x.name||String(p[1]||''),color:String(p[5]||''),sn:String(p[2]||p[3]||'')};}
 function rsCk(all,sel){sel=sel==null?'':sel;var multi=typeof sel!=='string';return all.map(function(x){var on=multi?sel.indexOf(x)>=0:sel===x;return '<span class="nw"'+(on?' style="font-weight:700;color:#111"':'')+'>'+ck(on)+' '+esc(rsItTxt(x))+'</span>';}).join('&nbsp;&nbsp;&nbsp; ');}
 function rsItTxt(x){return String(x).replace(/\s*\(비용 ?추가\)$/,'');} /* v5.33.5 요약·서류 이미지엔 '보안폴더'만 (비용 추가는 고르는 칩에만) */
+function rsNtOk(){try{return Object.keys(FLD).every(function(k){var f=FLD[k];return f.s!=='notice'||!vis(k)||!f.chk();});}catch(e){return false;}} /* v5.33.11 필수 안내사항 동의 = 1단계 확인 완료 */
 function contractRestore(D,c,sig,stamp){
   var d=parseYmd(D.d),rs=rsView(D,c),dv=rsDev(D),ip=isIphoneName(dv.name); /* v5.28.1: 신청 내용은 손님이 고른 값 */
   var H='<div class="pg rsp">'+headHTML('데이터 복원 신청서',stamp);
@@ -2762,7 +2764,7 @@ function contractRestore(D,c,sig,stamp){
    '<tr><td class="k">수집 항목</td><td class="v2">'+RS_ITEMS.map(function(x){return '· '+esc(x);}).join('<br>')+'</td></tr>'+
    '<tr><td class="k">보유·이용 기간</td><td class="v2">'+RS_KEEP.map(function(x){var i=x.indexOf(': ');return '<span class="nw">'+esc(x.slice(0,i+1))+'</span> <span class="nw">'+esc(x.slice(i+2))+'</span>';}).join('<br>')+'</td></tr>'+
    '<tr><td class="k">동의 거부 권리</td><td class="v2">'+esc(RS_DENY)+'</td></tr></table></div></div>';
-  H+='<div class="agrrow"><div class="lb">필수 안내사항<br>동의</div><div class="tx txc"><span>'+esc(RS_AG1).replace('(복원','<br>(복원')+'</span></div><div class="ag"><em>필수</em> '+ck(c.agR1)+' 동의함</div></div>';
+  H+='<div class="agrrow"><div class="lb">필수 안내사항<br>동의</div><div class="tx txc"><span>'+esc(RS_AG1).replace('(복원','<br>(복원')+'</span></div><div class="ag"><em>필수</em> '+ck(c.agR1||rsNtOk())+' 동의함</div></div>';
   H+='<div class="agrrow"><div class="lb">개인정보<br>수집·이용 동의</div><div class="tx txc"><span>'+esc(RS_AG2)+'</span></div><div class="ag"><em>필수</em> '+ck(c.agR2)+' 동의함</div></div>';
   H+='<div class="sec"><div class="lb">신청<br>고객</div><div class="bd"><table class="kv"><colgroup><col style="width:96px"><col style="width:250px"><col style="width:86px"><col></colgroup>'+
    '<tr><td class="k"><s>*</s> 고객명</td><td class="v">'+esc(c.name||'')+'</td><td class="k"><s>*</s> 연락처</td><td class="v">'+(c.phone?esc(c.phone):'010-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-')+'</td></tr></table></div></div>';
@@ -4313,13 +4315,13 @@ var FLD={
   rname:{s:'rinfo',chk:function(){return C.name?'':'성함을 적어 주세요';}},
   rphone:{s:'rinfo',chk:function(){return !C.phone?'휴대폰 번호를 적어 주세요':(vMobile(C.phone)?'':'!휴대폰 번호를 끝까지 적어 주세요');}},
   rit:{s:'rinfo',chk:function(){return rsC().it.length?'':'복구 항목을 하나 이상 골라 주세요';}}, /* v5.28.1 */
-  lkind:{s:'lock',chk:function(){return LOCK.k?'':'휴대폰 비밀번호 방식을 골라 주세요';}},
+  lkind:{s:'lock',chk:function(){return LOCK.k?'':'휴대폰 잠금 방식을 골라 주세요';}},
   lpat:{s:'lock',vis:function(){return LOCK.k==='pat';},chk:function(){var n=LOCK.pat.replace(/\D/g,'').length;return !n?'패턴을 그리거나 번호로 적어 주세요':(n<4?'!점 4개 이상 이어 주세요':'');}},
-  lpin:{s:'lock',vis:function(){return LOCK.k==='pin';},chk:function(){return LOCK.pin?'':'화면 잠금 비밀번호를 적어 주세요';}},
+  lpin:{s:'lock',vis:function(){return LOCK.k==='pin';},chk:function(){return LOCK.pin?'':'휴대폰 진입 비밀번호를 적어 주세요';}},
   icid:{s:'lock',vis:rsIphone,chk:function(){return LOCK.id?'':'ID를 적어 주세요';}},
   icpw:{s:'lock',vis:rsIphone,chk:function(){return LOCK.pw?'':'비밀번호를 적어 주세요';}},
   agR1:{s:'ragree',chk:function(){return C.agR1?'':'동의에 체크해 주세요';}},
-  agR2:{s:'ragree',chk:function(){return C.agR2?'':'동의에 체크해 주세요';}},
+  agR2:{s:'preview',vis:function(){return isRestore(KIND);},chk:function(){return C.agR2?'':'동의에 체크해 주세요';}},
   /* v5.31 구매 내역서 손님 확인 */
   agS1:{s:'sagree',chk:function(){return C.agS1?'':'확인했으면 체크해 주세요';}},
   agS2:{s:'sagree',chk:function(){return C.agS2?'':'확인했으면 체크해 주세요';}},
@@ -4463,6 +4465,7 @@ function renderPreview(){if(secOf(step)==='receipt'||secOf(step)==='sagree'){cle
   if(sec==='preview')renderSum();
   var pv=sec==='preview'?$('pv2'):(sec==='sign'?$('pv5'):null);if(!pv)return;var sc=pv.querySelector('.sc');
   sc.innerHTML=contractHTML(D,cWithHw(),SIG.has()?SIG.data():null,null);
+  if(sec==='preview'&&isRestore(KIND))[].forEach.call(sc.querySelectorAll('.agrrow'),function(e){e.remove();}); /* v5.33.11 4/6 확인 화면엔 동의 칸 안 보임(동의는 5단계, 서류 이미지엔 ● 동의함으로 남음) */
   applyZoom(pv);},secOf(step)==='sign'?350:100);}
 /* v3.2: 계약서 확대·축소 (버튼 + 두 손가락) */
 var PVZ=1;
@@ -4540,6 +4543,7 @@ function setKind(k){KIND=KSTEPS[k]?k:'used';
   $('ckLead').innerHTML=(isMv(KIND)?'개통 전에 꼭 읽어 주세요.':(isRestore(KIND)?'복원 신청 전에 꼭 읽어 주세요.':'거래 전에 꼭 읽어 주세요.'))+'\n다 읽으셨으면 <span class="nw">맨 아래에서</span> <span class="nw">한 번에 확인할 수 있어요.</span>';
   var rsK=isRestore(KIND);[].forEach.call(document.querySelectorAll('#zbar2>span,#zbar5>span'),function(e){e.textContent=rsK?'신청서 크게 보기':'계약서 크게 보기';});
   var sl2=document.querySelector('.sglead2');if(sl2)sl2.innerHTML=rsK?'위 신청서 내용을 확인하셨으면<br>아래 칸에 서명해 주세요.':'위 계약서 내용을 확인하셨으면<br>아래 칸에 서명해 주세요.';
+  $('f_agR2').classList.toggle('hide',!rsK);
   $('pvLead').textContent=rsK?'신청 내용이 맞는지 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':isMv(KIND)?'요금제·해지 가능일과 자필로\u00a0쓰신\u00a0내용을 확인해 주세요.\n서류는 스크롤 및 확대·축소가 가능합니다.':'판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.';
   $('sgLead').textContent=rsK?'신청서를 확인하시고 맨 아래에 서명해 주세요.':isMv(KIND)?'서류를 확인하시고 맨 아래에 서명해 주세요.':'계약서를 확인하시고 맨 아래에 서명해 주세요.';
   var buy=!isMv(KIND)&&!rsK;show('zbar2',!buy);show('pv2',!buy);$('bPvOk').textContent=buy?'맞아요 ▶':'다음 ▶';
@@ -4743,7 +4747,7 @@ function tFill(){if(isRemote)tEnsureD();var a=$('ckAll');if(a&&!a.classList.cont
 var tAutoRun=false;
 function tAuto(){if(tAutoRun)return;tAutoRun=true;tEnsureD();tFill();
   (function loop(){setTimeout(function(){if(step<1||step>=NSTEP){tAutoRun=false;if(step===NSTEP)toast('🧪 서명 화면이에요. 직접 서명하거나 [예시 서명]을 눌러 주세요',4000);return;}
-    if(secOf(step)==='agree'||secOf(step)==='ragree')tAgree();if(secOf(step)==='lock'||secOf(step)==='rinfo')tFill();var s0=step;next();
+    if(secOf(step)==='agree'||secOf(step)==='ragree'||(secOf(step)==='preview'&&isRestore(KIND)))tAgree();if(secOf(step)==='lock'||secOf(step)==='rinfo')tFill();var s0=step;next();
     setTimeout(function(){if(step===s0){tAutoRun=false;var idw=secOf(step)==='agree'&&tVis('f_idph')&&!C.idPhoto;
         toast(idw?'🧪 신분증 단계에서 멈췄어요. 촬영하거나 예시 이미지를 넣어 주세요':'🧪 이 단계에서 멈췄어요. 빠진 곳을 확인해 주세요',5000);return;}loop();},350);},350);})();}
 function next(){
