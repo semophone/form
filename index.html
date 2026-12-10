@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.33.1</title>
+<title>세모폰 전자서류 v5.33.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2644,7 +2644,7 @@ function shopAcctHTML(){return '<span class="nw">'+esc(SHOP_ACCT.bank)+' <b clas
 function asBadge(x,k){var t=x.as?'A/S '+asName(x.as)+' ~'+x.asEnd.getFullYear()+'. '+(x.asEnd.getMonth()+1)+'. '+x.asEnd.getDate()+'.':(k==='sale_new'?'제조사 보증':'A/S 없음');return '<span class="asb'+(x.as?'':' asb0')+'">'+esc(t)+'</span>';}
 function saleMeta(x){var m=[];if(x.cap)m.push(esc(x.cap));if(x.color)m.push(esc(x.color));
   String(x.note||'').split(/\s*·\s*/).forEach(function(n){n=n.trim();if(n)m.push(esc(n));});
-  if(x.imei)m.push('IMEI '+esc(x.imei)+(x.imei2?' / '+esc(x.imei2):''));
+  var im=x.imei||x.imei2;if(im)m.push('IMEI '+esc(im)); /* v5.33.2 판매 서류엔 IMEI1만 (없으면 IMEI2) — IMEI2는 저장 데이터·UPM 복사에 그대로 */
   return m.map(function(v,i){return '<span class="nw">'+v+(i<m.length-1?'<i class="sdt">·</i>':'')+'</span>';}).join('<wbr>');} /* 가운뎃점은 앞 항목에 붙이고 그 뒤에서만 줄바꿈 (간격은 CSS — 이미지에서도 같게) */
 var SALE_TITLE={sale_used:'중고폰 매매계약서(판매)',sale_new:'새 휴대폰 매매계약서(판매)'};
 function sck(on){return '<span class="sck'+(on?' on':'')+'">'+(on?'✓':'')+'</span>';}
