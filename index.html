@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.36.1</title>
+<title>세모폰 전자서류 v5.36.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2621,7 +2621,7 @@ var Transport=(function(){
    링크 = 주소#r=<토큰>.<열쇠K>. 열쇠는 주소 # 뒤에만 있어 Firebase로는 가지 않아요.
    Firebase: _remote/<토큰> = {ts, ex(만료), st:'open'|'done', k(서류 종류), x(K로 암호화한 서류 정보), kw(예전 서류만 — v5.18부터는 _rkey/<토큰>={kw,ts}, 직원 전용), s?(K로 암호화한 완료 요약), dt?}
              _rfile/<토큰>  = {ts, img(K로 암호화한 계약서), id?(K로 암호화한 신분증 사본)} — 무거운 파일은 따로 두어 목록을 가볍게 */
-var REMOTE_DAYS=2,REMOTE_KEEP=30,IMG_KEEP=7,IMG_UNSAVED=30,KEEP5Y=5*365*864e5,TRASH_DAYS=30; /* v5.30: 휴지통(del=넣은 시각)은 30일 뒤 직원 화면이 열려 있을 때 완전 삭제 */ /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
+var REMOTE_DAYS=2,REMOTE_KEEP=30,IMG_KEEP=7,TEST_KEEP=1,IMG_UNSAVED=30,KEEP5Y=5*365*864e5,TRASH_DAYS=30; /* v5.30: 휴지통(del=넣은 시각)은 30일 뒤 직원 화면이 열려 있을 때 완전 삭제 */ /* v5.8: 작성 완료 서류는 이미지(계약서·신분증)만 7일 뒤 지우고 목록은 계속 남김 */
 var KC=(function(){
   function b64(buf){var u=new Uint8Array(buf),s='',i,ch=0x8000;for(i=0;i<u.length;i+=ch)s+=String.fromCharCode.apply(null,u.subarray(i,i+ch));return btoa(s);}
   function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -3867,6 +3867,9 @@ function rRefresh(){if(!isStaffAcct())return;if(rBusy){rAgain=true;return;}rBusy
     rTrash.forEach(function(o){if(o.r.st==='done')remoteSeen[o.t]=1;});
     remoteSeen.__init=1;rRows=rows;rRender();try{GC.run(rows);}catch(e){}
     rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&rIsT(o)&&o.r.img!==0&&!rDtBad(o.r)&&Date.now()-rBaseT(o.r)>IMG_KEEP*864e5){RT.dropImg(o.t).catch(function(){});o.r.img=0;}});
+    /* v5.36.2 테스트 서류 자동 정리 — 작성 완료 뒤 하루가 지나면 휴지통으로 (휴지통 규칙대로 30일 뒤 완전 삭제) */
+    try{(function(){var L=rows.filter(function(o){return o.r.st==='done'&&!o.r.del&&!o.err&&rIsT(o)&&!rTstGc[o.t]&&Date.now()-rBaseT(o.r)>TEST_KEEP*864e5;});if(!L.length)return;L.forEach(function(o){rTstGc[o.t]=1;});
+      Promise.all(L.map(function(o){return rTrashIn(o.t,1);})).then(function(rs){var n=rs.filter(function(x){return x==='';}).length;if(n){try{aLog('trash','테스트 서류 자동 정리','하루 지난 테스트 서류 '+n+'건을 휴지통으로 옮겼어요');}catch(e){}rRefresh();}});})();}catch(e){}
     rows.forEach(function(o){if(o.r.st==='done'&&!o.err&&!rIsT(o)&&o.r.img!==0)AS.save(o.t,o.r,(o.i&&o.i.s)||{});});
     try{asWarnUpdate();}catch(e){}})
   .catch(function(e){$('rMsgL').textContent='서류 목록을 못 불러왔어요: '+(e&&e.message||e)+' (로그인·Firebase 규칙 확인)';})
@@ -4030,6 +4033,7 @@ function pTrashCard(o){var r=o.r,i=o.i||{},s=i.s||{},x=i.x||{},nm=cleanName(s.na
   return '<div class="pcard ptr">'+head+'<div class="pacts">'+rTrBtns(o.t)+'</div></div>';}
 function rRulesErr(e){return /HTTP 40[013]|Permission denied|권한/.test(String(e&&e.message||e));}
 function rLocalPatch(t,o){var rec=remoteRec[t];if(rec)Object.keys(o).forEach(function(k){if(o[k]===null)delete rec[k];else rec[k]=o[k];});try{if(RS._all())RS.apply('/'+t,o,true);}catch(e){}}
+var rTstGc={}; /* v5.36.2 */
 function rTrashIn(t,q){var r=remoteRec[t];if(!r)return q?Promise.resolve('없는 서류'):undefined;var cu=rCu(t),now=Date.now(),o={del:now};
   if(r.st==='open')o.ex=Math.min(+r.ts||now,now)-864e5; /* 고객 링크 바로 닫기 (되살리면 ts+48시간으로) */
   return RT.patch(t,o).then(function(){rLocalPatch(t,o);delete rLockOpen[t];
