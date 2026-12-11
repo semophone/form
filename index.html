@@ -6271,6 +6271,7 @@ function wmPvLayout(){var W=$('wmPv').clientWidth-4;if(W<100)return;var warn=[];
   WM.fr.forEach(function(fr,i){var f=fr.f,s=i<2?Math.min(1,(W-12)/(WM_FR[0].w+WM_FR[1].w)):Math.min(1,W/f.w);
     var v=fr.w.querySelector('.wmfv'),wl=fr.w.querySelector('.wmfw');fr.w.style.width=Math.floor(f.w*s)+'px';
     if(!fr.doc||!fr.t){return;}
+    if(!fr.t.getClientRects().length){fr.ifr.style.height='40px';fr.ifr.style.transform='scale('+s+')';v.style.height=Math.ceil(40*s)+'px';wl.textContent=i<2?'고객 폰(비대면)에는 안 나오는 문구예요':'이 화면에는 안 나오는 문구예요';wl.style.color='#888';return;} wl.style.color=''; /* v5.37.0 */
     var de=fr.doc.documentElement,h=Math.max(40,Math.min(900,fr.doc.body.scrollHeight));fr.ifr.style.height=h+'px';fr.ifr.style.transform='scale('+s+')';v.style.height=Math.ceil(h*s)+'px';
     var r=wmLines(fr),msgs=[];
     if(r.over)msgs.push('칸 폭을 넘쳐요');
