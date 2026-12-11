@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.0</title>
+<title>세모폰 전자서류 v5.34.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1611,7 +1611,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="fld" id="f_car"><div class="q" id="carQ">통신사 <small>선택</small></div><div class="chips" id="cCar"></div><div class="err"></div></div>
       <div class="fld hide" id="f_addr"><div class="q"><span class="req">*</span><span data-t="i_addr"> 주소</span></div>
         <input class="big" id="cAddr" autocomplete="off" maxlength="80" placeholder="예: 인천 부평구 체육관로 18"><div class="err"></div></div>
-      <div class="fld hide" id="f_why"><div class="q"><span class="req">*</span><span data-t="i_why"> 매도 사유 </span><small data-t="i_why_s">판매하시는 이유를 직접 적어 주세요</small></div>
+      <div class="fld hide" id="f_why"><div class="q"><span class="req">*</span><span data-t="i_why"> 매도 사유 </span><small data-t="i_why_s">판매하시는 이유를 직접 작성해 주세요</small></div>
         <div class="sigw wy"><canvas id="whyc"></canvas></div><div class="err"></div>
         <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gray" type="button" id="bWhyClr" style="min-height:44px;font-size:16px">다시 쓰기</button></div></div>
       <div class="fld hide" id="f_buy"><div class="q"><span class="req">*</span><span data-t="i_buy"> 구매처</span></div><div class="chips c2" id="cBuy"></div><div class="err"></div></div>
@@ -1620,7 +1620,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="fld" id="f_us"><div class="q"><span class="req">*</span><span data-t="i_us"> 이 휴대폰을 사용하던 분의 정보가 <span class="nw">판매자 정보와 같나요?</span></span></div>
         <div class="chips c2" id="usSel"></div><div class="err"></div></div>
       <div id="userBox" class="subbox hide">
-        <p class="hint" data-t="i_u_hint">판매자와 다른 것만 적어 주세요. 같으면 비워 두세요.</p>
+        <p class="hint" data-t="i_u_hint">판매자와 다른 것만 작성해 주세요. 같으면 비워 두세요.</p>
         <div class="fld grp" id="f_uany">
           <div class="q" data-t="i_uname">사용자 이름</div><input class="big" id="uName" autocomplete="off" maxlength="20">
           <div class="q"><span data-t="i_ubirth">사용자 생년월일 </span><small data-t="i_ubirth_s">6자리 또는 8자리</small></div><input class="big" id="uBirth" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
@@ -1638,7 +1638,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <input class="big" id="cAcct" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="20" placeholder="숫자만 입력"><div class="err"></div></div>
       <div class="fld" id="f_dep"><div class="q"><span class="req">*</span><span data-t="i_dep"> 입금 확인하고 가시겠어요? </span><small data-t="i_dep_s">보통 10분 안에 입금돼요.</small></div><div class="chips c2" id="cDep"></div><div class="err"></div></div>
       <div class="fld" id="f_holder"><div class="q" data-t="i_holder">예금주</div><div class="rob" id="holderShow"></div><div class="err"></div>
-        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700" data-t="i_minor_pay"><span class="nw">미성년자 매입 대금은</span> <span class="nw">법정대리인 계좌로만 지급해요.</span><br><span class="nw">법정대리인 명의 계좌를</span> <span class="nw">적어 주세요.</span></div></div>
+        <div class="hint hide" id="minorPay" style="color:#b71c1c;font-weight:700" data-t="i_minor_pay"><span class="nw">미성년자 매입 대금은</span> <span class="nw">법정대리인 계좌로만 지급해요.</span><br><span class="nw">법정대리인 명의 계좌를</span> <span class="nw">작성해 주세요.</span></div></div>
       <label class="tog" id="hdTog"><input type="checkbox" id="hd"><span data-t="i_hd_tog"> 예금주가 판매자와 달라요</span></label>
       <div id="holderBox" class="subbox hide">
         <div class="fld" id="f_hname"><div class="q"><span class="req">*</span><span data-t="i_hname"> 예금주 이름</span></div><input class="big" id="hName" autocomplete="off" maxlength="20"><div class="err"></div></div>
@@ -2164,18 +2164,18 @@ var TXT_DEF=(function(){var D={};
     ['cr_tip','테두리 맞추기 안내'],['cr_rot','돌리기 버튼',null,{max:8}],['id_h_r','가리기 제목(손님 폰)','신분증 사진 가리기',m(P,{max:16,sel:'#idHd'})],['id_g1','가리기 안내'],['id_pv_q','저장 미리보기 제목'],
     ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 올리기 버튼(손님 폰)','이대로 올리기',m(P,{max:10,sel:'#idOk'})],
     ['id_btn_r','신분증 올리기 버튼(손님 폰)','신분증 사진 올리기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 올리기 버튼(손님 폰)','다시 올리기',m(P,{max:12,sel:'#bIdCam'})]]);
-  a('err',[['e_name','성함 비었음','성함을 적어 주세요',ER],['e_birth','생년월일 비었음','생년월일을 적어 주세요',ER],['e_birth_fmt','생년월일 잘못','6자리(예: 900101) 또는 8자리로 바르게 적어 주세요',ER],
-    ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','휴대폰 번호 비었음','휴대폰 번호를 적어 주세요',ER],['e_phone_fmt','휴대폰 번호 덜 적음','휴대폰 번호를 끝까지 적어 주세요',ER],
-    ['e_us','사용자 같나요 안 고름','둘 중 하나를 골라 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 적어 주세요 (모두 같으면 위에서 [모두 같아요])',ER],
-    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 6자리 또는 8자리로 적어 주세요',ER],['e_uphone','사용자 연락처 덜 적음','사용자 연락처를 끝까지 적어 주세요',ER],
-    ['e_urel','사용자 관계 안 고름','판매자와의 관계를 골라 주세요',ER],['e_bank','은행 안 고름','은행을 골라 주세요',ER],['e_dep','입금 확인 안 고름','입금 확인하고 가실지 골라 주세요',ER],
-    ['e_acct','계좌번호 비었음','계좌번호를 적어 주세요',ER],['e_acct_fmt','계좌번호 덜 적음','계좌번호를 끝까지 적어 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 적어 주세요',ER],
-    ['e_rel','관계 안 고름(예금주·보호자)','관계를 골라 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 골라 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
-    ['e_idph_r','신분증 안 올림(손님 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 골라 주세요',ER],
-    ['e_addr','주소 비었음','주소를 적어 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 적어 주세요',ER],['e_buy','구매처 안 고름','구매처를 골라 주세요',ER],
-    ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 써 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 골라 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 골라 주세요',ER],
-    ['e_lpat','패턴 없음','패턴을 그리거나 번호로 적어 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 적어 주세요',ER],
-    ['e_icid','iCloud ID 비었음','ID를 적어 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','비밀번호를 적어 주세요',ER],['e_ack','판매 안내 체크 안 함','확인했으면 체크해 주세요',ER],
+  a('err',[['e_name','성함 비었음','성함을 작성해 주세요',ER],['e_birth','생년월일 비었음','생년월일을 작성해 주세요',ER],['e_birth_fmt','생년월일 잘못','6자리(예: 900101) 또는 8자리로 바르게 작성해 주세요',ER],
+    ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','휴대폰 번호 비었음','휴대폰 번호를 작성해 주세요',ER],['e_phone_fmt','휴대폰 번호 덜 적음','휴대폰 번호를 끝까지 작성해 주세요',ER],
+    ['e_us','사용자 같나요 안 고름','둘 중 하나를 선택해 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 작성해 주세요 (모두 같으면 위에서 [모두 같아요])',ER],
+    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 6자리 또는 8자리로 작성해 주세요',ER],['e_uphone','사용자 연락처 덜 적음','사용자 연락처를 끝까지 작성해 주세요',ER],
+    ['e_urel','사용자 관계 안 고름','판매자와의 관계를 선택해 주세요',ER],['e_bank','은행 안 고름','은행을 선택해 주세요',ER],['e_dep','입금 확인 안 고름','입금 확인하고 가실지 선택해 주세요',ER],
+    ['e_acct','계좌번호 비었음','계좌번호를 작성해 주세요',ER],['e_acct_fmt','계좌번호 덜 적음','계좌번호를 끝까지 작성해 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 작성해 주세요',ER],
+    ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
+    ['e_idph_r','신분증 안 올림(손님 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
+    ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
+    ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 써 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
+    ['e_lpat','패턴 없음','패턴을 그리거나 번호로 작성해 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 작성해 주세요',ER],
+    ['e_icid','iCloud ID 비었음','ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 체크 안 함','확인했으면 체크해 주세요',ER],
     ['esum_empty','아래 빨간 줄 — 빈 칸 ({n}=개수)','{n}개 항목이 비어 있어요',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력 ({n}=개수)','{n}개 항목이 비어 있거나 잘못 입력됐어요',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
   a('toast',[['t_first','첫 단계에서 이전','첫 단계예요',TS],['t_missing','빈 항목 남음','입력하지 않은 항목이 있어요',TS],['t_timeout','시간 초과로 지움','시간이 지나 입력한 내용을 모두 지웠어요',TS],
     ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영 실패 — 다시 찍어 주세요',TS],
@@ -2770,7 +2770,7 @@ function contractMvno(D,c,sig,stamp){
    '<tr><td class="k">본인인증 방법</td><td class="v2">① 본인인증 화면에서 \'알뜰폰\' 선택 &nbsp;→&nbsp; ② 아래 ● 표시된 통신망 선택'+mvNets(D.mc,i.net)+'</td></tr>'+
    '</table></div></div>';
   H+='<div class="sec"><div class="lb">자필<br>기재<br>사항</div><div class="bd"><table class="ht"><colgroup><col style="width:30px"><col style="width:96px"><col><col style="width:38px"><col style="width:120px"></colgroup>'+
-   '<tr><td colspan="5" style="font-size:11px;color:#555;height:20px">각 항목을 읽고 오른쪽 칸에 \'확인\'이라고 직접 적어 주세요.</td></tr>'+
+   '<tr><td colspan="5" style="font-size:11px;color:#555;height:20px">각 항목을 읽고 오른쪽 칸에 \'확인\'이라고 직접 작성해 주세요.</td></tr>'+
    hwIdx(D.k||KIND).map(function(k,n){var it=HW_ITEMS[k];return '<tr><td class="no">'+(n+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[k]?'<img src="'+hw[k]+'" alt="">':'')+'</td></tr>';}).join('')+
    '</table></div></div>';
   H+='<div class="signrow"><div class="dt"><div class="k">작성일</div><div class="v">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</div></div>'+
@@ -3432,14 +3432,14 @@ function staffInit(){
     testDev();
     if(Transport.fb&&(!Crypt.ok()||!Crypt.pw())){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 기기 정보도 매장 비밀번호로 암호화해서 보내요.';return;}
     if(isMv(SK)){
-      if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 골라 주세요.';return;}
-      var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 적어 주세요.';return;}
+      if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 선택해 주세요.';return;}
+      var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요.';return;}
       doSend();return;}
     if(isRestore(SK)){
       if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 손님 이름·번호를 암호화해서 보내요.';return;}
       if(!$('rsModel').value.trim()){$('smsg').textContent='복원할 기기 모델명을 넣어 주세요.';try{$('rsModel').focus();}catch(e){}return;}
       /* v5.28.1: 고장 원인·복구 항목은 선택 — 복구 항목·매체·기존 단말은 손님이 태블릿에서 골라요 */
-      var rph=$('rsPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 적어 주세요. (모르면 비워 두면 손님이 태블릿에서 적어요)';return;}
+      var rph=$('rsPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요. (모르면 비워 두면 손님이 태블릿에서 적어요)';return;}
       doSend();return;}
     if(isSale(SK)){var sr=realP(P);
       if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 손님 이름·번호를 암호화해서 보내요.';return;}
@@ -3449,8 +3449,8 @@ function staffInit(){
       var ib3=imeiBadRows(sr);if(ib3.length){$('smsg').textContent='IMEI 숫자가 맞지 않아요 ('+ib3.join(', ')+') — 한 자리가 틀렸을 수 있어요. 15자리를 다시 확인해 주세요.';return;}
       var sn=$('slN').value.trim(),sp=$('slPh').value.trim();
       if(!sn||!sp){$('smsg').textContent='손님 이름과 휴대폰 번호를 넣어 주세요. (판매 계약서를 카톡·문자로 보내요)';return;}
-      if(!vMobile(sp)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 적어 주세요.';return;}
-      if(!salePays().length){$('smsg').textContent='결제 방법을 골라 주세요. (현금·계좌이체·카드 — 여러 개 가능)';return;}
+      if(!vMobile(sp)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요.';return;}
+      if(!salePays().length){$('smsg').textContent='결제 방법을 선택해 주세요. (현금·계좌이체·카드 — 여러 개 가능)';return;}
       if(soMode()==='tel'){telOrderGo();return;} /* v5.29 전화 주문 — 태블릿 없이 */
       doSend();return;}
     {var noImei=realP(P).filter(function(p){return !digits(p[3]);}).length;
@@ -3476,7 +3476,7 @@ function staffInit(){
     if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
     if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
     {var ib2=imeiBadRows(real);if(ib2.length){$('smsg').textContent='IMEI 숫자가 맞지 않아요 ('+ib2.join(', ')+') — 한 자리가 틀렸을 수 있어요. 15자리를 다시 확인해 주세요.';return;}}
-    {var rph=$('pPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='링크 받을 손님 휴대폰 번호를 끝까지 적어 주세요. (번호 없이 만들려면 지워 주세요)';try{$('rPh').focus();}catch(e){}return;}}
+    {var rph=$('pPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='링크 받을 손님 휴대폰 번호를 끝까지 작성해 주세요. (번호 없이 만들려면 지워 주세요)';try{$('rPh').focus();}catch(e){}return;}}
     var v=payload(),pre=collectPre(),tok=KC.u2url(KC.rnd(16)),K=KC.rnd(32),now=Date.now();
     var vis=$('visitChk').checked;
     v.r=[vis?'매장 방문(손님 폰으로 작성)':'비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
@@ -4244,7 +4244,7 @@ function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
     if(navigator.canShare&&!navigator.canShare(data))data={files:fs,title:'세모폰 서류'};
     return copyText(kind==='kakao'?txt:phone).then(function(ok){
       return navigator.share(data).then(function(){rMark(t,kind,b);
-        toast(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요. 인사말이 빠졌으면 채팅창에 붙여넣기 하세요 (복사돼 있어요)':'메시지 앱에서 받는 사람에 번호를 붙여넣어 주세요 (번호 '+(s.phone||'')+' 복사됨)',6000);},
+        toast(kind==='kakao'?'카카오톡에서 받는 사람을 선택해 주세요. 인사말이 빠졌으면 채팅창에 붙여넣기 하세요 (복사돼 있어요)':'메시지 앱에서 받는 사람에 번호를 붙여넣어 주세요 (번호 '+(s.phone||'')+' 복사됨)',6000);},
         function(e){if(e&&e.name==='AbortError')return;if(!ready&&e&&e.name==='NotAllowedError'){toast('계약서를 준비했어요. 한 번 더 눌러 주세요',4000);return;}
           toast('공유창을 못 열었어요: '+(e&&e.message||e),5000,rCu(t));});});})
   .catch(function(e){b.disabled=false;toast('계약서를 못 불러왔어요: '+(e&&e.message||e),5000,rCu(t));});}
@@ -4450,10 +4450,10 @@ var FLD={
   name:{s:'info',chk:function(){return C.name?'':TP('e_name');}},
   birth:{s:'info',chk:function(){if(!C.birth)return TP('e_birth');if(!vBirth(C.birth,tradeDate()))return '!'+TP('e_birth_fmt');if(isMinorC(C)&&!C.g.on)return '!'+TP('e_minor');return '';}},
   grel:{s:'info',vis:guardOn,chk:function(){return C.g.rel&&(C.g.rel!==ETC||C.g.relEtc)?'':TP('e_rel');}},
-  gname:{s:'info',vis:guardOn,chk:function(){return C.g.name?'':'법정대리인 성함을 적어 주세요';}},
-  gphone:{s:'info',vis:guardOn,chk:function(){return !C.g.phone?'연락처를 적어 주세요':(vTel(C.g.phone)?'':'!연락처를 끝까지 적어 주세요');}},
-  ghow:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.how?'':'확인 방법을 골라 주세요';}},
-  gstaff:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.staff&&(C.g.staff!==ETC2||C.g.staffEtc)?'':'확인 직원을 골라 주세요';}},
+  gname:{s:'info',vis:guardOn,chk:function(){return C.g.name?'':'법정대리인 성함을 작성해 주세요';}},
+  gphone:{s:'info',vis:guardOn,chk:function(){return !C.g.phone?'연락처를 작성해 주세요':(vTel(C.g.phone)?'':'!연락처를 끝까지 작성해 주세요');}},
+  ghow:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.how?'':'확인 방법을 선택해 주세요';}},
+  gstaff:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.staff&&(C.g.staff!==ETC2||C.g.staffEtc)?'':'확인 직원을 선택해 주세요';}},
   phone:{s:'info',chk:function(){return !C.phone?TP('e_phone'):(vMobile(C.phone)?'':'!'+TP('e_phone_fmt'));}},
   us:{s:'info',chk:function(){return C.us?'':TP('e_us');}},
   uany:{s:'info',vis:function(){return C.us==='diff';},chk:function(){var u=C.u;
@@ -4485,7 +4485,7 @@ var FLD={
   hw1:{s:'hand',chk:function(){return HW[0]&&HW[0].has()?'':TP('e_hw');}},
   hw2:{s:'hand',vis:function(){return KIND!=='prepaid';},chk:function(){return KIND==='prepaid'||(HW[1]&&HW[1].has())?'':TP('e_hw');}},
   hw3:{s:'hand',chk:function(){return HW[2]&&HW[2].has()?'':TP('e_hw');}},
-  mname:{s:'hand',vis:mvNeedOn,chk:function(){return C.name?'':'[직원] 손님 이름을 적어 주세요';}},
+  mname:{s:'hand',vis:mvNeedOn,chk:function(){return C.name?'':'[직원] 손님 이름을 작성해 주세요';}},
   mphone:{s:'hand',vis:mvNeedOn,chk:function(){return !C.phone?TP('e_phone'):(vMobile(C.phone)?'':'!'+TP('e_phone_fmt'));}},
   /* v5.28 복원 신청서 */
   rname:{s:'rinfo',chk:function(){return C.name?'':TP('e_name');}},
@@ -4610,7 +4610,7 @@ function refreshDyn(){
   show('hdTog',!minor);show('holderBox',hdOnC(C));show('minorPay',minor);
   var hs=$('holderShow');
   if(minor)hs.innerHTML=(C.g.name?esc(C.g.name):'<span style="color:#999;font-weight:400">법정대리인 성함</span>')+'<small>법정대리인 (변경 불가)</small>';
-  else if(hdOnC(C))hs.innerHTML=(C.h.name?esc(C.h.name):'<span style="color:#999;font-weight:400">아래에 예금주 이름을 적어 주세요</span>')+'<small>판매자와 다른 예금주</small>';
+  else if(hdOnC(C))hs.innerHTML=(C.h.name?esc(C.h.name):'<span style="color:#999;font-weight:400">아래에 예금주 이름을 작성해 주세요</span>')+'<small>판매자와 다른 예금주</small>';
   else hs.innerHTML=(C.name?esc(C.name):'<span style="color:#999;font-weight:400">판매자 성함</span>')+'<small>판매자 성함이 자동으로 기재돼요</small>';
   show('cBankEtc',C.bank===ETC);show('hRelEtc',C.h.rel===ETC);show('hWhyEtc',C.h.why===ETC2);show('gRelEtc',C.g.rel===ETC);show('gStaffEtc',C.g.staff===ETC2&&!isRemote);show('f_ghow',!isRemote);show('f_gstaff',!isRemote);
   $('gTimeT').textContent=C.g.time||'확인 방법을 고르면 자동 기록돼요';
@@ -5009,7 +5009,7 @@ function sigInit(){WHYP=Pad($('whyc'),$('whyc').nextElementSibling,function(){on
   $('bWhyClr').onclick=function(){WHYP.clear();onAny(['why']);};SIG=Pad($('sig'),$('sigph'),function(){onAny(['sig']);});SIG.size();
   $('bSigClr').onclick=function(){SIG.clear();onAny(['sig']);};
   $('hwList').innerHTML=HW_ITEMS.map(function(it,i){return '<div class="fld hwc" id="f_hw'+(i+1)+'"><div class="hwq"><div class="hwh"><span class="n">'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span></div><div class="hwx">'+it.x+'</div></div>'+
-    '<div class="hwl"><span class="req">*</span> 칸 안에 <b style="color:var(--o)">\'확인\'</b>이라고 적어 주세요</div>'+
+    '<div class="hwl"><span class="req">*</span> 칸 안에 <b style="color:var(--o)">\'확인\'</b>이라고 작성해 주세요</div>'+
     '<div class="hwrow"><div class="sigw hw"><canvas id="hwc'+(i+1)+'"></canvas><div class="sigph"></div></div>'+
     '<button class="btn gray hwclr" type="button" data-hwclr="'+i+'">다시 쓰기</button></div><div class="err"></div></div>';}).join('');
   HW=HW_ITEMS.map(function(it,i){var c=$('hwc'+(i+1));return Pad(c,c.nextElementSibling,function(){onAny(['hw'+(i+1)]);});});
@@ -5630,7 +5630,7 @@ function shareOut(kind){
   var can=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
   copyText(C.phone.replace(/-/g,'')).then(function(ok){
     var pre=ok?'번호 '+C.phone+' 복사됨. ':'';
-    if(can){var ttl='세모폰 '+KTITLE[KIND];var data={files:[file],title:ttl,text:greetText()};if(navigator.canShare&&!navigator.canShare(data))data={files:[file],title:ttl};return navigator.share(data).then(function(){toast(pre+(kind==='kakao'?'카카오톡에서 받는 사람을 골라 주세요':'메시지 앱에서 번호를 붙여넣어 주세요'),4000);},function(e){if(e&&e.name!=='AbortError')toast('공유창을 열 수 없어요: '+e.message);});}
+    if(can){var ttl='세모폰 '+KTITLE[KIND];var data={files:[file],title:ttl,text:greetText()};if(navigator.canShare&&!navigator.canShare(data))data={files:[file],title:ttl};return navigator.share(data).then(function(){toast(pre+(kind==='kakao'?'카카오톡에서 받는 사람을 선택해 주세요':'메시지 앱에서 번호를 붙여넣어 주세요'),4000);},function(e){if(e&&e.name!=='AbortError')toast('공유창을 열 수 없어요: '+e.message);});}
     download();toast(pre+'이 기기는 공유창을 못 열어서 이미지를 저장했어요. '+(kind==='kakao'?'카카오톡':'메시지')+' 앱에서 사진으로 보내 주세요.',6000);
   });}
 /* 연락처 저장 이름: "홍길동님 S26U매입 261203" (v2.2) */
@@ -5815,7 +5815,7 @@ function routeRemote(){
     isVisit=!!o.vis;document.body.classList.toggle('rvisit',isVisit);
     openCustomer(v,o.pre||null,'');
     $('rFoot').style.display='';
-    var mb=document.querySelector('#minorBox .minor');if(mb)mb.innerHTML=nwc('«만 19세 미만은» «보호자(법정대리인) 동의가» «있어야 판매할 수 있어요.»<br>«보호자 동의를 받으셨다면» «아래 버튼을 누르고» «보호자 정보를 적어 주세요.»<br>«매장에서 보호자께» «전화로 확인해요.»');
+    var mb=document.querySelector('#minorBox .minor');if(mb)mb.innerHTML=nwc('«만 19세 미만은» «보호자(법정대리인) 동의가» «있어야 판매할 수 있어요.»<br>«보호자 동의를 받으셨다면» «아래 버튼을 누르고» «보호자 정보를 작성해 주세요.»<br>«매장에서 보호자께» «전화로 확인해요.»');
     $('bGuard').textContent='보호자 동의 받고 진행';
     var sh=document.querySelector('#guardBox .sth');if(sh)sh.textContent='법정대리인(보호자) 정보';
     var sq=document.querySelector('#staffChk>.q');if(sq)sq.textContent='신분증 확인';
