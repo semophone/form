@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.1</title>
+<title>세모폰 전자서류 v5.34.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2137,7 +2137,7 @@ var TXT_DEF=(function(){var D={};
     ['i_addr','주소 칸'],['i_why','매도 사유 칸'],['i_why_s','매도 사유 — 보조설명'],['i_buy','구매처 칸'],['i_h_user','휴대폰 사용자 소제목'],['i_us','사용자 같나요 질문'],['i_u_hint','사용자 — 안내'],
     ['i_uname','사용자 이름 칸'],['i_ubirth','사용자 생년월일 칸'],['i_ubirth_s','사용자 생년월일 — 보조설명'],['i_uphone','사용자 연락처 칸'],['i_urel','사용자 — 관계 칸'],['i_urel_note','사용자 — 관계 안내'],
     ['i_h_bank','입금 계좌 소제목'],['i_bank','은행 칸'],['i_acct','계좌번호 칸'],['i_acct_s','계좌번호 — 보조설명'],['i_dep','입금 확인 질문'],['i_dep_s','입금 확인 — 보조설명'],['i_holder','예금주 칸'],
-    ['i_minor_pay','미성년자 계좌 안내'],['i_hd_tog','예금주 다름 체크'],['i_hname','예금주 이름 칸'],['i_hrel','예금주 — 관계 칸'],['i_hwhy','예금주 — 사유 칸'],['i_h_hint','예금주 — 다음 단계 안내']]);
+    ['i_minor_pay','미성년자 계좌 안내'],['i_hd_tog','예금주 다름 체크'],['i_hname','예금주 이름 칸'],['i_hrel','예금주 — 관계 칸'],['i_hwhy','예금주 — 사유 칸'],['i_h_hint','예금주 — 다음 단계 안내'],['c_dep_wait','입금 확인 — 기다림 버튼','네, 기다릴게요',{max:12}],['c_dep_sms','입금 확인 — 문자 버튼','아니요, 문자 주세요',{max:12}]]);
   a('rinfo',[['r_h','제목'],['r_name','성함 칸'],['r_phone','연락처 칸'],['r_phone_s','연락처 — 보조설명'],['r_h_req','신청 내용 소제목'],['r_pretip','직원 선택 안내'],['r_it','복구 항목 칸'],['r_it_s','복구 항목 — 보조설명'],
     ['r_med','복원 매체 칸'],['r_os','운영체제 다름 안내(추가 비용)'],['r_old','기존 단말 칸']]);
   a('lock',[['l_kind','잠금 방식 칸'],['l_pat','패턴 칸'],['l_pat_s','패턴 — 보조설명'],['l_patno','패턴 번호 글씨',null,{max:8}],['l_patclr','다시 그리기 버튼',null,{max:8}],['l_pin','진입 비밀번호 칸'],['l_pin_s','진입 비밀번호 — 보조설명'],
@@ -2205,7 +2205,8 @@ var TXT=(function(){
     return FA.afetch(url+'.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(v){set(clean(v));return true;},function(){return false;});}
   function live(){if(!url||!window.EventSource)return;
     function open(){FA.aurl(url+'.json').then(function(u){try{if(es)es.close();es=new EventSource(u);var f=function(){load(true);};es.addEventListener('put',f);es.addEventListener('patch',f);es.onerror=function(){};}catch(e){es=null;}});}
-    open();if(FA.on){setInterval(open,50*60000);FA.sub(function(){open();});}
+    /* v5.34.2 실시간 연결(EventSource)은 열지 않음 — 같은 브라우저에 직원 화면·태블릿 창을 같이 열면 Firebase 연결이 6개를 넘어 '보내기 실패: 응답이 없어요'가 날 수 있음. 대기 화면·창 전환·5분마다 다시 읽기로 충분 */
+    if(FA.on)FA.sub(function(){load();});
     document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});setInterval(function(){load();},5*60000);}
   function httpE(r){return new Error(r.status===401||r.status===403?'권한 없음 — Firebase 규칙(txt)을 먼저 게시하거나 직원 계정으로 로그인해 주세요 (HTTP '+r.status+')':'HTTP '+r.status);}
   function req(u,m,b){return FA.afetch(u,{method:m,cache:'no-store',headers:b?{'Content-Type':'application/json'}:undefined,body:b?JSON.stringify(b):undefined}).then(function(r){if(!r.ok)throw httpE(r);return r.json();});}
@@ -4440,7 +4441,9 @@ function blankC(){return {cf:[],cfr:false,us:'',u:{},hd:false,h:{},g:{},relAuto:
 C=blankC();
 /* v5.23.6: 폰(480px 이하)에서 칸보다 긴 칩 글자는 '…'로 잘리지 않게 의미 단위로 두 줄 */
 var CHIPBR={'기타 직접입력':'기타\v직접입력','판매자 계좌 사용 불가':'판매자 계좌\v사용 불가'};
-function chips(el,list,cb){el.innerHTML=list.map(function(x){var l=CHIPBR[x];return '<button type="button" class="chip'+(l?' c2l':'')+'" data-v="'+esc(x)+'">'+(l?esc(l).replace(/\v/g,'<br class="p">'):esc(x))+'</button>';}).join('');
+var CHIPT={'네, 기다릴게요':'c_dep_wait','아니요, 문자 주세요':'c_dep_sms'}; /* v5.34.2 문구 관리에서 고칠 수 있는 선택 버튼(저장값 data-v는 그대로) */
+function chips(el,list,cb){el.innerHTML=list.map(function(x){var l=CHIPBR[x],tk=CHIPT[x];return '<button type="button" class="chip'+(l?' c2l':'')+'" data-v="'+esc(x)+'"'+(tk?' data-t="'+tk+'"':'')+'>'+(l?esc(l).replace(/\v/g,'<br class="p">'):esc(x))+'</button>';}).join('');
+  if(/data-t=/.test(el.innerHTML))try{txtApply();}catch(e){}
   el.onclick=function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;var on=!b.classList.contains('on');[].forEach.call(el.children,function(x){x.classList.remove('on');});if(on)b.classList.add('on');cb(on?b.getAttribute('data-v'):'');};}
 function setChip(el,v){[].forEach.call(el.children,function(x){x.classList.toggle('on',x.getAttribute('data-v')===(v||''));});}
 function show(id,on){$(id).classList.toggle('hide',!on);}
