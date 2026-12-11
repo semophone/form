@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.6</title>
+<title>세모폰 전자서류 v5.34.7</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1573,8 +1573,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- 고객 확인사항 -->
     <section class="stp" data-sec="notice"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">고객 필수 안내사항</span></h2>
-      <p class="lead" id="ckLead">거래 전에 꼭 읽어 주세요.
-다 읽으셨으면 맨 아래에서 한 번에 확인할 수 있어요.</p>
+      <p class="lead" id="ckLead">거래 전에 꼭 읽어 주세요.</p>
       <div id="ckList"></div>
       <div class="ckall" id="ckAll" role="checkbox" aria-checked="false" tabindex="0" style="margin-top:14px"><span class="ckm"></span><span class="cka">모두 동의</span></div>
       <div class="esum"></div>
@@ -4560,7 +4559,7 @@ function isSK(){return !!FT(KIND).S&&isBuy(KIND);}
 function isOwnK(){return !!FT(KIND).own&&isBuy(KIND);}
 function mvNeedOn(){return isMv(KIND)&&!!C.mvNeed;}
 function noticeFLD(){Object.keys(FLD).forEach(function(k){if(/^cf\d+$/.test(k))delete FLD[k];});
-  RED_IDX.forEach(function(i){FLD['cf'+i]={s:'notice',chk:function(){return C.cf[i]?'':'눌러서 확인해 주세요';}};});}
+  RED_IDX.forEach(function(i){FLD['cf'+i]={s:'notice',chk:function(){return C.cf[i]?'':'이 항목에 동의해 주세요';}};});}
 noticeFLD();
 FLD.cfr={s:'notice',chk:function(){return (C.cfr||!hasGray())?'':'맨 아래 [모두 동의]를 눌러 주세요';}};
 function guardOn(){return isMinorC(C)&&!!C.g.on;}
