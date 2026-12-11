@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.4</title>
+<title>세모폰 전자서류 v5.34.5</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2129,8 +2129,7 @@ var TXT_DEF=(function(){var D={};
     ['sec_lock','복원 진입 비밀번호','진입 비밀번호',ST],['sec_lock_ip','복원 진입 비밀번호(아이폰)','진입 비밀번호·ID',ST],['sec_ragree','복원 필수 동의 단계','필수 동의',ST],['secm_notice','알뜰폰 1단계','참고사항 확인',ST],
     ['secm_preview','알뜰폰 서류 확인','서류 확인',ST],['secr_notice','복원 1단계','필수 안내사항',ST],['secr_preview','복원 신청 내용 확인','신청 내용 확인',ST],['sec_presell','팔러 왔어요 — 판매자 정보','판매자 정보',ST]]);
   var CK={r:'n',sel:'#ckLead',pv:function(k){return ckLeadH(k==='ck_lead_mv'?'mv':k==='ck_lead_rs'?'rs':'buy');}};
-  a('notice',[['ck_lead_buy','안내 머리말 — 매입','거래 전에 꼭 읽어 주세요.',CK],['ck_lead_mv','안내 머리말 — 개통','개통 전에 꼭 읽어 주세요.',CK],['ck_lead_rs','안내 머리말 — 복원','복원 신청 전에 꼭 읽어 주세요.',CK],
-    ['ck_lead2','안내 머리말 — 둘째 줄','다 읽으셨으면 «맨 아래에서» «한 번에 확인할 수 있어요.»',m(CK,{empty:1})]]);
+  a('notice',[['ck_lead_buy','안내 머리말 — 매입','거래 전에 꼭 읽어 주세요.',CK],['ck_lead_mv','안내 머리말 — 개통','개통 전에 꼭 읽어 주세요.',CK],['ck_lead_rs','안내 머리말 — 복원','복원 신청 전에 꼭 읽어 주세요.',CK]]); /* v5.34.5 둘째 줄 삭제 */
   var CQ={sel:'#carQ',pv:function(k){return carQH(k==='car_q_s_own');}};
   a('info',[['i_h','제목'],['i_pre','앞에서 적은 내용 안내'],['i_name','성함 칸'],['i_birth','생년월일 칸'],['i_birth_s','생년월일 — 보조설명'],['i_phone','연락처 칸'],
     ['car_q','통신사 칸','통신사',CQ],['car_q_s','통신사 — 보조설명(중고폰)','선택',CQ],['car_q_s_own','통신사 — 보조설명(미해지·가개통)','지금 개통 중인 통신사',CQ],
@@ -2189,7 +2188,7 @@ function txH(s,nl){var h=nwc(esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>'));retur
 function TH(k){return txH(T(k));}            /* HTML (\n → <br>) */
 function TN(k){return txH(T(k),false);}      /* HTML, 줄바꿈은 그대로 (white-space:pre-line 칸) */
 function TP(k){return T(k).replace(/[«»]/g,'').replace(/\*([^*\n]+)\*/g,'$1');} /* 글자만 */
-function ckLeadH(v){var l2=TN('ck_lead2');return TN(v==='mv'?'ck_lead_mv':v==='rs'?'ck_lead_rs':'ck_lead_buy')+(l2?'\n'+l2:'');} /* v5.34.3 둘째 줄을 비우면 안 보임 */
+function ckLeadH(v){return TN(v==='mv'?'ck_lead_mv':v==='rs'?'ck_lead_rs':'ck_lead_buy');} /* v5.34.5 둘째 줄 삭제 */
 function carQH(ow){return (ow?'<span class="req">*</span> ':'')+TH('car_q')+' <small>'+TH(ow?'car_q_s_own':'car_q_s')+'</small>';}
 /* HTML 칸 → 문구 형식 (nw·nowrap 묶음 → «», <b> → *, <br> → \n) */
 function txFromDom(el){var o='';[].forEach.call(el.childNodes,function(n){if(n.nodeType===3)o+=n.nodeValue.replace(/\s*\n\s*/g,' ');else if(n.nodeType===1){
