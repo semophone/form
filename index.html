@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.21</title>
+<title>세모폰 전자서류 v5.34.22</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1593,7 +1593,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- ② 정보 입력 -->
     <section class="stp hide" data-sec="info"><div class="f">
       <h2 class="sh"><span class="no"></span><span data-t="i_h"> 판매자 정보 입력</span></h2>
-      <div class="hide" id="infoPre" data-t="i_pre"><span class="nw">앞에서 적어 주신 내용은</span> <span class="nw">그대로 있어요.</span><br><span class="nw">빈 칸만 채워 주세요.</span></div>
+      <div class="hide" id="infoPre" data-t="i_pre"><span class="nw">앞에서 작성하신 내용은</span> <span class="nw">그대로 있어요.</span><br><span class="nw">빈 칸만 채워 주세요.</span></div>
       <div class="fld" id="f_name"><div class="q"><span class="req">*</span><span data-t="i_name"> 성함</span></div>
         <input class="big" id="cName" autocomplete="off" maxlength="20" placeholder="홍길동"><div class="err"></div></div>
       <div class="fld" id="f_birth"><div class="q"><span class="req">*</span><span data-t="i_birth"> 법정 생년월일 </span><small data-t="i_birth_s">6자리(900101) 또는 8자리(19900101)</small></div>
@@ -1669,7 +1669,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <input class="big" id="rPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-1234-5678"><div class="err"></div></div>
       <!-- v5.28.1 신청 내용 — 고객이 고름 (직원이 미리 고른 건 골라진 채로 보이고 바꿀 수 있어요) -->
       <div class="h3 rsch"><span data-t="r_h_req">신청 내용 </span><small id="rsPreTip" class="hide" data-t="r_pretip">직원이 미리 선택한 항목도 바꿀 수 있어요</small></div>
-      <div class="fld" id="f_rit"><div class="q"><span class="req">*</span><span data-t="r_it"> 복구 항목 </span><small data-t="r_it_s">여러 개 고를 수 있어요</small></div><div class="chips rsc" id="cRsIt"></div><div class="err"></div></div>
+      <div class="fld" id="f_rit"><div class="q"><span class="req">*</span><span data-t="r_it"> 복구 항목 </span><small data-t="r_it_s">여러 개 선택할 수 있어요</small></div><div class="chips rsc" id="cRsIt"></div><div class="err"></div></div>
       <div class="fld" id="f_rmed"><div class="q" data-t="r_med">복원 매체 <span class="nw">(이메일 발송 불가)</span></div><div class="chips rsc" id="cRsMed"></div><div class="rsos hide" id="rsOsTip" data-t="r_os"><span class="nw">운영체제가 다르면</span> <span class="nw">작업 시간이 길어져</span><br class="p"> <span class="nw"><b>추가 비용 5만 원</b>이 발생해요.</span></div></div>
       <div class="fld" id="f_rold"><div class="q" data-t="r_old">기존 단말 처리 방법</div><div class="chips rsc" id="cRsOld"></div></div>
       <div class="esum"></div>
@@ -1986,7 +1986,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <p class="hint idg" id="camTxt" data-t="cam_txt">신분증을 <span style="white-space:nowrap">주황 틀에 맞춰 주세요.</span><br><small><span style="white-space:nowrap">한 뼘 정도</span> <span style="white-space:nowrap">떨어져서 찍으면 선명해요.</span></small></p>
   <div class="camst" id="camSt"><video id="camV" playsinline muted autoplay></video><div class="camfr" id="camFr"></div><div class="camwait" id="camWait">카메라를 켜는 중…</div><div class="camfoc hide" id="camFoc"></div><div class="camtip" id="camTip" data-t="cam_tip">흐리게 보이면 글자 부분을 눌러 주세요</div><div class="camlv hide" id="camLv" aria-hidden="true"><i></i></div><div class="camlv hide" id="camLv2" aria-hidden="true"><i></i><b>수평 OK</b></div></div>
   <div class="err" id="camErr"></div>
-  <div class="camacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick" data-t="cam_pick">사진첩에서 고르기</button><button class="btn sub" type="button" id="camNat" data-t="cam_nat">기본 카메라로 찍기</button><button class="btn" type="button" id="camShot" disabled data-t="cam_shot">촬영</button></div>
+  <div class="camacts"><button class="btn gray" type="button" id="camCancel">취소</button><button class="btn sub" type="button" id="camPick" data-t="cam_pick">사진첩에서 선택하기</button><button class="btn sub" type="button" id="camNat" data-t="cam_nat">기본 카메라로 찍기</button><button class="btn" type="button" id="camShot" disabled data-t="cam_shot">촬영</button></div>
 </div></div>
 <div class="modal hide" id="cropm"><div class="box">
   <div class="idh" id="crHd">신분증 테두리에 맞추기</div>
@@ -2129,17 +2129,17 @@ var TXT_DEF=(function(){var D={};
   function m(o,b){var r={};for(var k in o)r[k]=o[k];for(k in b)r[k]=b[k];return r;}
   a('wait',[['w_q','첫 질문'],['w_sell','팔러 왔어요 버튼',null,{max:14}],['w_sell_s','팔러 왔어요 — 작은 글씨',null,{max:16}],['w_buy','사러 왔어요 버튼',null,{max:14}],['w_buy_s','사러 왔어요 — 작은 글씨',null,{max:16}],
     ['w_open','개통 버튼',null,{max:14}],['w_open_s','개통 — 작은 글씨',null,{max:16}],['w_rs','복원 버튼',null,{max:14}],['w_rs_s','복원 — 작은 글씨',null,{max:16}],
-    ['w_hold_h','기다림 제목'],['w_hold_p','기다림 설명'],['w_back','기다림 — 이전 버튼','◀ 이전으로',m(P,{max:12,sel:'#wBack2'})],['w_back_sell','기다림 — 고치기 버튼(팔러 왔어요)','◀ 적은 내용 고치기',m(P,{max:12,sel:'#wBack2'})]]);
+    ['w_hold_h','기다림 제목'],['w_hold_p','기다림 설명'],['w_back','기다림 — 이전 버튼','◀ 이전으로',m(P,{max:12,sel:'#wBack2'})],['w_back_sell','기다림 — 고치기 버튼(팔러 왔어요)','◀ 작성한 내용 고치기',m(P,{max:12,sel:'#wBack2'})]]);
   a('top',[['hd_tel','머리 — 전화 문의',null,{max:6}],['btn_prev','이전 버튼',null,{max:8}],['btn_next','다음 버튼','다음 ▶',{max:8}],['btn_pv_ok','판매 내용 확인 — 맞아요 버튼','맞아요 ▶',m(P,{max:8,sel:'#bPvOk'})],
     ['btn_done','작성 완료 버튼',null,{max:8}],['b_kind','다른 서류로 바꾸기 버튼',null,{max:14}],['tmo_h','시간 초과 경고 제목'],['tmo_k','시간 초과 — 계속 작성 버튼',null,{max:10}]]);
   a('step',[['sec_notice','매입 1단계','고객 필수 안내사항',ST],['sec_info','매입 정보 입력','정보 입력',ST],['sec_preview','매입 판매 내용 확인','판매 내용 확인',ST],['sec_agree','매입 동의 단계','개인정보 필수 동의',ST],
     ['sec_sign','서명 단계','서명',ST],['sec_hand','알뜰폰 자필 기재','자필 기재',ST],['sec_receipt','판매 구매 내역','구매 내역',ST],['sec_sagree','판매 안내·동의 단계','안내·동의',ST],['sec_rinfo','복원 정보 입력','정보 입력',ST],
-    ['sec_lock','복원 진입 비밀번호','진입 비밀번호',ST],['sec_lock_ip','복원 진입 비밀번호(아이폰)','진입 비밀번호·ID',ST],['sec_ragree','복원 필수 동의 단계','필수 동의',ST],['secm_notice','알뜰폰 1단계','참고사항 확인',ST],
+    ['sec_lock','복원 진입 비밀번호','진입 비밀번호',ST],['sec_lock_ip','복원 진입 비밀번호(아이폰)','진입 비밀번호·ID',ST],['sec_ragree','복원 필수 동의 단계','필수 동의',ST],['secm_notice','알뜰폰 1단계','필수 안내사항',ST],
     ['secm_preview','알뜰폰 서류 확인','서류 확인',ST],['secr_notice','복원 1단계','필수 안내사항',ST],['secr_preview','복원 신청 내용 확인','신청 내용 확인',ST],['sec_presell','팔러 왔어요 — 판매자 정보','판매자 정보',ST]]);
   var CK={r:'n',sel:'#ckLead',pv:function(k){return ckLeadH(k==='ck_lead_mv'?'mv':k==='ck_lead_rs'?'rs':'buy');}};
   a('notice',[['ck_lead_buy','안내 머리말 — 매입','거래 전에 꼭 읽어 주세요.',CK],['ck_lead_mv','안내 머리말 — 개통','개통 전에 꼭 읽어 주세요.',CK],['ck_lead_rs','안내 머리말 — 복원','복원 신청 전에 꼭 읽어 주세요.',CK]]); /* v5.34.5 둘째 줄 삭제 */
   var CQ={sel:'#carQ',pv:function(k){return carQH(k==='car_q_s_own');}};
-  a('info',[['i_h','제목'],['i_pre','앞에서 적은 내용 안내'],['i_name','성함 칸'],['i_birth','생년월일 칸'],['i_birth_s','생년월일 — 보조설명'],['i_phone','연락처 칸'],
+  a('info',[['i_h','제목'],['i_pre','앞에서 작성한 내용 안내'],['i_name','성함 칸'],['i_birth','생년월일 칸'],['i_birth_s','생년월일 — 보조설명'],['i_phone','연락처 칸'],
     ['car_q','통신사 칸','통신사',CQ],['car_q_s','통신사 — 보조설명(중고폰)','선택',CQ],['car_q_s_own','통신사 — 보조설명(미해지·가개통)','지금 개통 중인 통신사',CQ],
     ['i_addr','주소 칸'],['i_why','매도 사유 칸'],['i_why_s','매도 사유 — 보조설명'],['i_buy','구매처 칸'],['i_h_user','휴대폰 사용자 소제목'],['i_us','사용자 같나요 질문'],['i_u_hint','사용자 — 안내'],
     ['i_uname','사용자 이름 칸'],['i_ubirth','사용자 생년월일 칸'],['i_ubirth_s','사용자 생년월일 — 보조설명'],['i_uphone','사용자 연락처 칸'],['i_urel','사용자 — 관계 칸'],['i_urel_note','사용자 — 관계 안내'],
@@ -2148,17 +2148,17 @@ var TXT_DEF=(function(){var D={};
   a('rinfo',[['r_h','제목'],['r_name','성함 칸'],['r_phone','연락처 칸'],['r_phone_s','연락처 — 보조설명'],['r_h_req','신청 내용 소제목'],['r_pretip','직원 선택 안내'],['r_it','복구 항목 칸'],['r_it_s','복구 항목 — 보조설명'],
     ['r_med','복원 매체 칸'],['r_os','운영체제 다름 안내(추가 비용)'],['r_old','기존 단말 칸']]);
   a('lock',[['l_kind','잠금 방식 칸'],['l_pat','패턴 칸'],['l_pat_s','패턴 — 보조설명'],['l_patno','패턴 번호 글씨',null,{max:8}],['l_patclr','다시 그리기 버튼',null,{max:8}],['l_pin','진입 비밀번호 칸'],['l_pin_s','진입 비밀번호 — 보조설명'],
-    ['ic_h','iCloud 계정 소제목'],['ic_why1','iCloud — 굵은 안내','«계정을 모르면» «데이터 복원이 불가능합니다.»',{sel:'#icWhy',pv:function(){return rsIcWhy();}}],
-    ['ic_why2','iCloud — 설명','«App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호입니다.»',{sel:'#icWhy',pv:function(){return rsIcWhy();}}],
-    ['ic_id','iCloud ID 칸'],['ic_id_s','iCloud ID — 보조설명'],['ic_pw','iCloud 비밀번호 칸'],['ic_pw_s','iCloud 비밀번호 — 보조설명'],['ic_apw','iCloud — 비밀번호 변경 권장','«복원이 끝나면» «비밀번호 변경을» «권장합니다.»',{sel:'#rsApw'}],
+    ['ic_h','iCloud 계정 소제목'],['ic_why1','iCloud — 굵은 안내','«계정을 모르면» «데이터를 복원할 수 없어요.»',{sel:'#icWhy',pv:function(){return rsIcWhy();}}],
+    ['ic_why2','iCloud — 설명','«App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호예요.»',{sel:'#icWhy',pv:function(){return rsIcWhy();}}],
+    ['ic_id','iCloud ID 칸'],['ic_id_s','iCloud ID — 보조설명'],['ic_pw','iCloud 비밀번호 칸'],['ic_pw_s','iCloud 비밀번호 — 보조설명'],['ic_apw','iCloud — 비밀번호 변경 권장','«복원이 끝나면» «비밀번호를» «변경해 주세요.»',{sel:'#rsApw'}],
     ['lk_safe','비밀번호 폐기 안내','«비밀번호는 저장되지 않고,» «복원 완료 시 폐기돼요.»',{sel:'#lkSafe',pv:function(){return '🔒 '+TH('lk_safe');}}]]);
   a('sign',[['pv_lead_buy','판매 내용 확인 머리말 — 매입','판매하실 기기와 금액, 입금 계좌가\n맞는지 확인해 주세요.',{r:'n',sel:'#pvLead'}],
-    ['pv_lead_mv','서류 확인 머리말 — 개통','요금제·해지 가능일과 자필로 쓰신 내용을 확인해 주세요.\n서류는 스크롤하거나 확대·축소해서 볼 수 있어요.',{r:'n',sel:'#pvLead'}],
+    ['pv_lead_mv','서류 확인 머리말 — 개통','요금제·해지 가능일과 자필 기재 내용을 확인해 주세요.\n서류는 스크롤하거나 확대·축소해서 볼 수 있어요.',{r:'n',sel:'#pvLead'}],
     ['pv_lead_rs','신청 내용 확인 머리말 — 복원','신청 내용이 맞는지 확인하고\n개인정보 수집·이용에 동의해 주세요.',{r:'n',sel:'#pvLead'}],
     ['zoom_buy','크게 보기 글씨 — 계약서','계약서 크게 보기',m(P,{max:12,sel:'#zbar5>span'})],['zoom_rs','크게 보기 글씨 — 신청서','신청서 크게 보기',m(P,{max:12,sel:'#zbar5>span'})],
     ['s_h','서명 제목'],['sg_lead_buy','서명 머리말 — 매입','계약서를 확인하시고 맨 아래에 서명해 주세요.',{r:'n',sel:'#sgLead'}],['sg_lead_mv','서명 머리말 — 개통','서류를 확인하시고 맨 아래에 서명해 주세요.',{r:'n',sel:'#sgLead'}],
-    ['sg_lead_rs','서명 머리말 — 복원','신청서를 확인하시고 맨 아래에 서명해 주세요.',{r:'n',sel:'#sgLead'}],['sg_lead2_buy','서명 칸 위 안내 — 매입·개통','«계약서 내용을 확인하신 후» «아래 서명해 주세요.»',{sel:'.sglead2'}],
-    ['sg_lead2_rs','서명 칸 위 안내 — 복원','«신청서 내용을 확인하신 후» «아래 서명해 주세요.»',{sel:'.sglead2'}],['s_sig','서명 칸'],['sig_tip','서명 — 미성년자 안내','판매자(미성년자) 본인이 직접 서명해 주세요',m(P,{sel:'#sigTip'})],
+    ['sg_lead_rs','서명 머리말 — 복원','신청서를 확인하시고 맨 아래에 서명해 주세요.',{r:'n',sel:'#sgLead'}],['sg_lead2_buy','서명 칸 위 안내 — 매입·개통','«계약서 내용을 확인하신 후» «아래에 서명해 주세요.»',{sel:'.sglead2'}],
+    ['sg_lead2_rs','서명 칸 위 안내 — 복원','«신청서 내용을 확인하신 후» «아래에 서명해 주세요.»',{sel:'.sglead2'}],['s_sig','서명 칸'],['sig_tip','서명 — 미성년자 안내','판매자(미성년자) 본인이 직접 서명해 주세요',m(P,{sel:'#sigTip'})],
     ['s_sigph','서명 칸 안 글씨',null,{max:10}],['s_sigclr','서명 지우기 버튼',null,{max:8}]]);
   a('sale',[['rc_lead','구매 내역 머리말'],['sa_lead','안내·동의 머리말'],['h_h','자필 기재 제목'],['h_lead','자필 기재 머리말']]);
   a('done',[['done_h','완료 제목','작성이 끝났어요',m(P,{max:14,sel:'#cDone>h2'})],['done_h_sale','완료 제목 — 판매','확인이 끝났어요',m(P,{max:14,sel:'#cDone>h2'})],
@@ -2167,25 +2167,25 @@ var TXT_DEF=(function(){var D={};
     ['done_mv','완료 안내 — 개통','개통 서류를 보내 드릴게요.',{sel:'#tDone2'}],['done_rs','완료 안내 — 복원','복원이 끝나면 연락드릴게요.',{sel:'#tDone2'}],
     ['done_r_doc','완료 — 계약서 발송 안내(고객 폰)'],['done_sale2','완료 — 계약서 발송 안내(판매)'],['done_new','처음 화면으로 버튼','처음 화면으로',m(P,{max:12,sel:'#bNew'})]]);
   a('id',[['cam_h_r','촬영 제목(고객 폰)','신분증 촬영',m(P,{max:16,sel:'#camHd'})],['cam_txt','촬영 안내'],['cam_wait','카메라 켜는 중','카메라를 켜는 중…',m(P,{sel:'#camWait'})],['cam_tip','흐릴 때 안내'],
-    ['cam_pick','사진첩에서 고르기 버튼',null,{max:12}],['cam_nat','기본 카메라 버튼',null,{max:12}],['cam_shot','촬영 버튼',null,{max:6}],['cr_h_r','테두리 맞추기 제목(고객 폰)','신분증 테두리에 맞추기',m(P,{max:16,sel:'#crHd'})],
+    ['cam_pick','사진첩에서 선택하기 버튼',null,{max:12}],['cam_nat','기본 카메라 버튼',null,{max:12}],['cam_shot','촬영 버튼',null,{max:6}],['cr_h_r','테두리 맞추기 제목(고객 폰)','신분증 테두리에 맞추기',m(P,{max:16,sel:'#crHd'})],
     ['cr_tip','테두리 맞추기 안내'],['cr_rot','돌리기 버튼',null,{max:8}],['id_h_r','가리기 제목(고객 폰)','신분증 사진 가리기',m(P,{max:16,sel:'#idHd'})],['id_g1','가리기 안내'],['id_pv_q','저장 미리보기 제목'],
-    ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 올리기 버튼(고객 폰)','이대로 올리기',m(P,{max:10,sel:'#idOk'})],
-    ['id_btn_r','신분증 올리기 버튼(고객 폰)','신분증 사진 올리기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 올리기 버튼(고객 폰)','다시 올리기',m(P,{max:12,sel:'#bIdCam'})]]);
-  a('err',[['e_name','성함 비었음','성함을 작성해 주세요',ER],['e_birth','생년월일 비었음','생년월일을 작성해 주세요',ER],['e_birth_fmt','생년월일 잘못','6자리(예: 900101) 또는 8자리로 바르게 작성해 주세요',ER],
-    ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','연락처 비었음','연락처를 작성해 주세요',ER],['e_phone_fmt','연락처 잘못','연락처를 다시 확인해 주세요',ER],
-    ['e_us','사용자 같나요 안 고름','둘 중 하나를 선택해 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 작성해 주세요 (모두 같으면 위에서 [모두 같아요])',ER],
-    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 6자리 또는 8자리로 작성해 주세요',ER],['e_uphone','사용자 연락처 잘못','사용자 연락처를 다시 확인해 주세요',ER],
+    ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 첨부하기 버튼(고객 폰)','이대로 첨부하기',m(P,{max:10,sel:'#idOk'})],
+    ['id_btn_r','신분증 첨부하기 버튼(고객 폰)','신분증 사진 첨부하기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 첨부하기 버튼(고객 폰)','다시 첨부하기',m(P,{max:12,sel:'#bIdCam'})]]);
+  a('err',[['e_name','성함 비었음','성함을 작성해 주세요',ER],['e_birth','생년월일 비었음','생년월일을 작성해 주세요',ER],['e_birth_fmt','생년월일 잘못','생년월일을 다시 확인해 주세요 (6자리 또는 8자리)',ER],
+    ['e_minor','만 19세 미만','만 19세 미만은 보호자(법정대리인) 동의가 있어야 진행할 수 있어요',ER],['e_phone','연락처 비었음','연락처를 작성해 주세요',ER],['e_phone_fmt','연락처 잘못','연락처를 다시 확인해 주세요',ER],
+    ['e_us','사용자 같나요 안 고름','둘 중 하나를 선택해 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 작성해 주세요. 모두 같으면 위에서 [모두 같아요]를 선택해 주세요.',ER],
+    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 다시 확인해 주세요 (6자리 또는 8자리)',ER],['e_uphone','사용자 연락처 잘못','사용자 연락처를 다시 확인해 주세요',ER],
     ['e_urel','사용자 관계 안 고름','판매자와의 관계를 선택해 주세요',ER],['e_bank','은행 안 고름','은행을 선택해 주세요',ER],['e_dep','입금 확인 안 고름','입금 확인하고 가실지 선택해 주세요',ER],
     ['e_acct','계좌번호 비었음','계좌번호를 작성해 주세요',ER],['e_acct_fmt','계좌번호 잘못','계좌번호를 다시 확인해 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 작성해 주세요',ER],
-    ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
-    ['e_idph_r','신분증 안 올림(고객 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
+    ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','이 항목에 동의해 주세요',ER],
+    ['e_idph_r','신분증 안 올림(고객 폰)','신분증 사진을 첨부하고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
     ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
     ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 작성해 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
     ['e_lpat','패턴 없음','패턴을 그리거나 번호로 작성해 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 작성해 주세요',ER],
-    ['e_icid','iCloud ID 비었음','ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 체크 안 함','확인했으면 체크해 주세요',ER],
+    ['e_icid','iCloud ID 비었음','iCloud ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','iCloud 비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 체크 안 함','확인하셨으면 체크해 주세요',ER],
     ['esum_empty','아래 빨간 줄 — 빈 칸','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
   a('toast',[['t_first','첫 단계에서 이전','첫 단계예요',TS],['t_missing','빈 항목 남음','입력하지 않은 항목이 있어요',TS],['t_timeout','시간 초과로 지움','시간이 지나 입력한 내용을 모두 지웠어요',TS],
-    ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영 실패 — 다시 찍어 주세요',TS],
+    ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영하지 못했어요. 다시 찍어 주세요',TS],
     ['t_small','사진 작음','사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본 카메라로 찍기]를 이용해 주세요',TS],['t_id_r','신분증 첨부됨(고객 폰)','신분증 사진을 첨부했어요 (주민번호 뒷자리 가림)',TS],
     ['t_photodel','사진 삭제','사진을 삭제했어요',TS],['t_newdoc','새 서류 도착 ({종류}=서류 종류)','새 서류가 도착했어요 ({종류})',TS]]);
   return D;})();
@@ -2298,8 +2298,8 @@ function rsClean(o){if(!o||typeof o!=='object')return null;var r={};
 var RS_FREE='«복구에 실패하면» «비용은 0원이에요.»',RS_CHIP='«레벨4 복구는 착수금이 있으며,» «성공 시 성공보수가 추가 청구됩니다.»'; /* v5.33.5 레벨4 체크 때만 (안 체크면 레벨4 문구 없음) */
 function rsWon(v){v=String(v||'').trim();return /^\d[\d,]*$/.test(v)?won(digits(v))+'원':v;}
 function isIphoneName(n){return /아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(n||''));} /* v5.33.5 직접 쓴 이름(아이폰 12 미니·iPhone 15·i15)도 */
-var RS_APW='«복원이 끝나면» «비밀번호 변경을» «권장합니다.»'; /* v5.33.6 고객 화면은 Apple 빼고 ID */
-function rsIcWhy(){return '<b>'+TH('ic_why1')+'</b><br>'+TH('ic_why2');} /* v5.34.0 문구 관리 (기본: «계정을 모르면» «데이터 복원이 불가능합니다.» / «App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호입니다.») */ /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
+var RS_APW='«복원이 끝나면» «비밀번호를» «변경해 주세요.»'; /* v5.33.6 고객 화면은 Apple 빼고 ID */
+function rsIcWhy(){return '<b>'+TH('ic_why1')+'</b><br>'+TH('ic_why2');} /* v5.34.0 문구 관리 (기본: «계정을 모르면» «데이터를 복원할 수 없어요.» / «App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호예요.») */ /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
 /* v5.28.2 복원 매체 — 다른 폰(아이폰/안드로이드). 원래 폰 OS는 모델명으로: 아이폰·iPhone·i15 같은 이름 = iOS, 나머지 = 안드로이드 */
 function rsMedLbl(v){return v==='타 휴대폰'?'다른 폰':v;}
 function rsOsDiff(model,med){var tg=med==='다른 폰(아이폰)'?'i':med==='다른 폰(안드로이드)'?'a':'';if(!tg)return false;var src=/아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(model||''))?'i':'a';return src!==tg;}
@@ -4638,7 +4638,7 @@ function refreshDyn(){
   show('f_agU',otherOwnerC(C));show('f_agH',hdOnC(C));show('f_hok',hdOnC(C)&&!isRemote);
   var big=needId();show('f_idok',big&&!isRemote);show('f_idph',big);show('f_agID',big);show('staffChk',isRemote?big:(hdOnC(C)||big));
   var ip=C.idPhoto;$('idphBox').classList.toggle('dn',!!ip);$('bIdCam').textContent=ip?(isRemote?TP('id_btn_r2'):'다시 촬영'):(isRemote?TP('id_btn_r'):'신분증 촬영');
-  $('idphTxt').innerHTML=nwc(esc(isRemote?(ip?'✔ 첨부했어요 · '+ip.kind+'\n주민번호 뒷자리를 가린 사본만 매장으로 전송돼요.':(isVisit?'본인 확인을 위해 신분증이 필요해요.\n':'비대면 거래는 본인 확인을 위해 신분증이 필요해요.\n')+'신분증을 찍거나 사진을 골라 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장으로 전송돼요.'):(ip?'✔ 촬영 완료 — '+ip.kind+' · 가림 처리 후 첨부함 ('+ip.time+')':'신분증을 찍고 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 직원 PC로 보내요.')).replace('사진을 골라 주민번호','사진을 골라 «주민번호').replace('뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장','뒷자리를 가려 주세요.»\n가린 사본만 암호화해서 매장').replace(' · 가림 처리 후 첨부함 (',' · «가림 처리 후 첨부함 (').replace(/(\(\d+:\d+\))$/,'$1»').replace('신분증이 필요해요.','«신분증이 필요해요.»'));
+  $('idphTxt').innerHTML=nwc(esc(isRemote?(ip?'✔ 첨부했어요 · '+ip.kind+'\n주민번호 뒷자리를 가린 사본만 매장으로 전송돼요.':(isVisit?'본인 확인을 위해 신분증이 필요해요.\n':'비대면 거래는 본인 확인을 위해 신분증이 필요해요.\n')+'신분증을 촬영하거나 사진을 선택해 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장으로 전송돼요.'):(ip?'✔ 촬영 완료 — '+ip.kind+' · 가림 처리 후 첨부함 ('+ip.time+')':'신분증을 찍고 주민번호 뒷자리를 가려 주세요.\n가린 사본만 암호화해서 직원 PC로 보내요.')).replace('사진을 선택해 주민번호','사진을 선택해 «주민번호').replace('뒷자리를 가려 주세요.\n가린 사본만 암호화해서 매장','뒷자리를 가려 주세요.»\n가린 사본만 암호화해서 매장').replace(' · 가림 처리 후 첨부함 (',' · «가림 처리 후 첨부함 (').replace(/(\(\d+:\d+\))$/,'$1»').replace('신분증이 필요해요.','«신분증이 필요해요.»'));
   $('sigTip').textContent=minor&&!isMv(KIND)?TP('sig_tip'):'';
   // v3.0 서류 종류별 칸
   var sl=isSK(),ow=isOwnK();show('f_addr',ow);show('f_why',sl);show('f_buy',ow);show('f_agT',sl);
@@ -5129,12 +5129,12 @@ var Cam=(function(){ /* v5.25.1: 기본은 주황 틀 라이브 카메라(찍는
     if(fsOn){fsOn=false;try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});}catch(e){}}}
   function open(){lockLand();/* v5.25.7: 가로 고정은 탭 직후 가장 먼저(사용자 탭 안에서) */init();setK(kind||IdEd.kinds[0]);$('camErr').textContent='';$('camShot').disabled=true;$('camWait').classList.remove('hide');$('camWait').textContent=TP('cam_wait');$('camTip').classList.add('hide');
     $('camHd').textContent=isRemote?TP('cam_h_r'):'[직원] 신분증 촬영';$('camm').classList.remove('hide');Lv.ask();layout();
-    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fail('이 기기에서는 카메라 화면을 바로 쓸 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.');return;}
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fail('이 기기에서는 카메라 화면을 바로 쓸 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0선택하기]를 눌러 주세요.');return;}
     navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160},focusMode:{ideal:'continuous'}},audio:false})
     .then(function(st){if($('camm').classList.contains('hide')){st.getTracks().forEach(function(t){t.stop();});return;}
       stream=st;focusInit();var v=$('camV');v.srcObject=st;var ok=function(){$('camWait').classList.add('hide');$('camTip').classList.remove('hide');$('camShot').disabled=false;Lv.redraw();};
       if(v.readyState>=2)ok();else v.onloadeddata=ok;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}})
-    .catch(function(e){var n=e&&e.name;fail(n==='NotAllowedError'||n==='SecurityError'?'카메라 사용이 허용되지 않았어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.':'카메라를 켤 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0고르기]를 눌러 주세요.');});}
+    .catch(function(e){var n=e&&e.name;fail(n==='NotAllowedError'||n==='SecurityError'?'카메라 사용이 허용되지 않았어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0선택하기]를 눌러 주세요.':'카메라를 켤 수 없어요. [기본\u00a0카메라로\u00a0찍기]나 [사진첩에서\u00a0선택하기]를 눌러 주세요.');});}
   /* v5.24.15: 초점 — 자동 초점(연속) 켜고, 화면을 누르면 그 자리로 초점 맞춤(지원하는 기기만) */
   var fcap=null,ftm=0;
   function vtrack(){return stream&&stream.getVideoTracks?stream.getVideoTracks()[0]:null;}
