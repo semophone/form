@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.36.0</title>
+<title>세모폰 전자서류 v5.36.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2007,9 +2007,10 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div class="covh" data-t="cov_h"><span class="nw">계속 작성하시려면</span> <span class="nw">화면을 눌러 주세요</span></div>
   <div class="covs" data-t="cov_s"><span class="nw">개인정보 보호를 위해</span> <span class="nw">화면을 가렸어요</span></div></div></div>
 <div class="modal hide" id="tmo"><div class="box" style="max-width:480px">
-  <div style="font-size:24px;font-weight:800;color:var(--red);margin:6px 0 8px;word-break:keep-all" data-t="tmo_h"><span class="nw">1분 뒤</span> <span class="nw">작성하신 내용이 지워져요</span></div>
-  <div style="font-size:18px;color:#444;margin-bottom:16px;word-break:keep-all"><span class="nw">한동안 입력이 없었어요.</span> <span class="nw">계속 작성하시려면</span> <span class="nw">아래 버튼을 눌러 주세요.</span> <span class="nw">(<b id="tmoS">60</b>초)</span></div>
+  <div style="font-size:24px;font-weight:800;color:var(--red);margin:6px 0 8px;word-break:keep-all" data-t="tmo_h"><span class="nw">작성을 계속하시나요?</span></div>
+  <div style="font-size:18px;color:#444;margin-bottom:16px;word-break:keep-all"><span class="hide" id="tmoC" style="display:block"><span data-t="cln_s"><span class="nw">정리 시간이에요.</span></span></span><span data-t="tmo_b"><span class="nw">1분 뒤</span> <span class="nw">작성하신 내용이 지워져요.</span></span><span style="display:block;margin-top:4px;font-size:22px;font-weight:800;color:var(--red)"><b id="tmoS">60</b>초</span></div>
   <button class="btn" id="tmoK" style="width:100%;min-height:70px;font-size:24px" data-t="tmo_k">계속 작성</button>
+  <button class="btn gray" id="tmoN" style="width:100%;min-height:56px;font-size:19px;margin-top:10px" data-t="tmo_n">아니요, 처음 화면으로</button>
 </div></div>
 <div class="modal hide" id="idm"><div class="box">
   <div class="idh" id="idHd">[직원] 신분증 가리기</div>
@@ -2097,16 +2098,20 @@ function isSale(k){return k==='sale_used'||k==='sale_new';}
 function isMv(k){return k==='mvno'||k==='prepaid';}
 /* v5.7 테스트 모드: 이 기기에 켜 두거나(PC·태블릿), PC가 테스트로 보낸 서류(t:1)면 고객 화면에 [예시로 채우기] */
 /* v5.36.0 자동 정리 기준 — 여기 한 곳에서 바꿔요
-   idle: 손 놓은 뒤 지우기 · cover: 손 놓은 뒤 화면 가리기 · docMax: 서류 도착 뒤 작성 중이어도 정리 · closeH: 한국시간 이 시각이 넘으면 정리 · testMax: 테스트 모드 자동 끄기 */
-var LIM={idle:20*60000,cover:3*60000,docMax:60*60000,closeH:21,testMax:60*60000};
+   idle: 손 놓은 뒤 지우기 · cover: 손 놓은 뒤 화면 가리기 · docMax: 서류 도착 뒤 작성 중이어도 정리 · testMax: 테스트 모드 자동 끄기
+   v5.36.1 cleanH: 한국시간 이 시각마다 한 번 정리(태블릿 서류·테스트 모드) · askMs: 작성 중이면 묻고 기다리는 시간 · snoozeMs: [계속 작성] 뒤 다시 묻기까지 */
+var LIM={idle:20*60000,cover:3*60000,docMax:60*60000,testMax:60*60000,cleanH:[9,21],askMs:60000,snoozeMs:10*60000};
 /* 서버 시간 — 태블릿 시계가 틀려도 서류 나이를 맞게 재요(태블릿 상태를 올릴 때 Firebase 서버 시각을 받아 차이를 기억). 모르면 기기 시계 */
 var SRV={off:0,ok:false,now:function(){return Date.now()+SRV.off;},
   learn:function(v,t0,t1){if(typeof v==='number'&&isFinite(v)&&v>1e12&&t1-t0<10000){SRV.off=v-Math.round((t0+t1)/2);SRV.ok=true;}}};
-/* t 다음에 오는 한국시간 closeH시 */
-function closeAfter(t){var K=9*3600000,d=new Date(t+K),c=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),LIM.closeH)-K;return c>t?c:c+86400000;}
+/* v5.36.1 정리 시각(한국시간 LIM.cleanH) — slotBefore: t 이전(같거나) 가장 최근 · closeAfter: t 다음 */
+function cleanSlots(t){var K=9*3600000,d=new Date(t+K),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-K,o=[];
+  for(var dd=-1;dd<=1;dd++)LIM.cleanH.forEach(function(h){o.push(b+dd*86400000+h*3600000);});return o.sort(function(x,y){return x-y;});}
+function slotBefore(t){var r=0;cleanSlots(t).forEach(function(c){if(c<=t)r=c;});return r;}
+function closeAfter(t){var a=cleanSlots(t);for(var i=0;i<a.length;i++)if(a[i]>t)return a[i];return t+86400000;}
 function pastClose(since,now){return !!since&&now>=closeAfter(since);}
 var TEST=(function(){var K='semophone_test_v1';
-  /* v5.36.0 켠 시각을 같이 저장('1:시각') — 켠 지 1시간이 지나거나 한국시간 21시가 넘으면 저절로 꺼져요. 예전 값('1')은 꺼진 것으로 봐요 */
+  /* v5.36.0 켠 시각을 같이 저장('1:시각') — 켠 지 1시간이 지나면 저절로 꺼져요. v5.36.1 정리 시각(09시·21시)을 지나면 한 번 꺼지고, 그 뒤 다시 켜면 1시간 규칙만. 예전 값('1')은 꺼진 것으로 봐요 */
   function at(){try{var v=localStorage.getItem(K);if(!v)return 0;var m=/^1:(\d{12,14})$/.exec(v);return m?+m[1]:-1;}catch(e){return 0;}}
   function live(t){var n=Date.now();return t>0&&t<=n+5*60000&&n-t<LIM.testMax&&!pastClose(t,n);}
   function dev(){return live(at());}
@@ -2196,7 +2201,7 @@ var TXT_DEF=(function(){var D={};
     ['w_open','개통 버튼',null,{max:14}],['w_open_s','개통 — 작은 글씨',null,{max:16}],['w_rs','복원 버튼',null,{max:14}],['w_rs_s','복원 — 작은 글씨',null,{max:16}],
     ['w_hold_h','기다림 제목'],['w_hold_p','기다림 설명'],['w_back','기다림 — 이전 버튼','◀ 이전으로',m(P,{max:12,sel:'#wBack2'})],['w_back_sell','기다림 — 고치기 버튼(팔러 왔어요)','◀ 작성한 내용 고치기',m(P,{max:12,sel:'#wBack2'})]]);
   a('top',[['hd_tel','머리 — 전화 문의',null,{max:6}],['btn_prev','이전 버튼',null,{max:8}],['btn_next','다음 버튼','다음 ▶',{max:8}],['btn_pv_ok','판매 내용 확인 — 맞아요 버튼','맞아요 ▶',m(P,{max:8,sel:'#bPvOk'})],
-    ['btn_done','작성 완료 버튼',null,{max:8}],['b_kind','다른 서류로 바꾸기 버튼',null,{max:14}],['tmo_h','시간 초과 경고 제목'],['tmo_k','시간 초과 — 계속 작성 버튼',null,{max:10}],['cov_h','화면 가림 — 안내'],['cov_s','화면 가림 — 작은 글씨'],['b_home','처음으로 버튼(태블릿 맨 아래)',null,{max:8}],['home_q','처음으로 — 확인창','작성한 내용을 지우고 첫 화면으로 갈까요?',{r:'p'}],['home_y','처음으로 — 확인 버튼','첫 화면으로',{r:'p',max:8}]]);
+    ['btn_done','작성 완료 버튼',null,{max:8}],['b_kind','다른 서류로 바꾸기 버튼',null,{max:14}],['tmo_h','시간 안내 제목'],['cln_s','시간 안내 — 정리 시각(09·21시)일 때 앞줄'],['tmo_b','시간 안내 설명'],['tmo_k','시간 안내 — 계속 작성 버튼',null,{max:10}],['tmo_n','시간 안내 — 아니요 버튼',null,{max:14}],['cov_h','화면 가림 — 안내'],['cov_s','화면 가림 — 작은 글씨'],['b_home','처음으로 버튼(태블릿 맨 아래)',null,{max:8}],['home_q','처음으로 — 확인창','작성한 내용을 지우고 첫 화면으로 갈까요?',{r:'p'}],['home_y','처음으로 — 확인 버튼','첫 화면으로',{r:'p',max:8}]]);
   a('step',[['sec_notice','매입 1단계','고객 필수 안내사항',ST],['sec_info','매입 정보 입력','정보 입력',ST],['sec_preview','매입 판매 내용 확인','판매 내용 확인',ST],['sec_agree','매입 동의 단계','개인정보 필수 동의',ST],
     ['sec_sign','서명 단계','서명',ST],['sec_hand','알뜰폰 자필 기재','자필 기재',ST],['sec_receipt','판매 구매 내역','구매 내역',ST],['sec_sagree','판매 안내·동의 단계','안내·동의',ST],['sec_rinfo','복원 정보 입력','정보 입력',ST],
     ['sec_lock','복원 잠금 비밀번호','잠금 비밀번호',ST],['sec_lock_ip','복원 잠금 비밀번호(아이폰)','잠금 비밀번호·ID',ST],['sec_ragree','복원 필수 동의 단계','필수 동의',ST],['secm_notice','알뜰폰 1단계','필수 안내사항',ST],
@@ -2250,7 +2255,7 @@ var TXT_DEF=(function(){var D={};
     ['e_icid','iCloud ID 비었음','iCloud ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','iCloud 비밀번호를 작성해 주세요',ER],['e_icpw_up','iCloud 비밀번호 대문자 없음','대문자를 한 개 이상 포함해 주세요',ER],['e_ack','판매 안내 동의 안 함','이 항목에 동의해 주세요',ER],
     ['esum_empty','아래 빨간 줄 — 빈 칸','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
   a('toast',[['t_first','첫 단계에서 이전','첫 단계예요',TS],['t_missing','빈 항목 남음','입력하지 않은 항목이 있어요',TS],['t_timeout','시간 초과로 지움','시간이 지나 입력한 내용을 모두 지웠어요',TS],['t_test_off','테스트 모드 자동 꺼짐','테스트 모드를 껐어요',TS],['t_home_hint','처음으로 — 짧게 눌렀을 때','길게 누르면 처음 화면으로 가요',TS],
-    ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영하지 못했어요. 다시 찍어 주세요',TS],
+    ['t_cln_ext','정리 시간 — 계속 작성','10분 뒤에 다시 여쭤볼게요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영하지 못했어요. 다시 찍어 주세요',TS],
     ['t_small','사진 작음','사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본 카메라로 찍기]를 이용해 주세요',TS],['t_id_r','신분증 첨부됨(고객 폰)','신분증 사진을 첨부했어요 (주민번호 뒷자리 가림)',TS],
     ['t_photodel','사진 삭제','사진을 삭제했어요',TS],['t_newdoc','새 서류 도착 ({종류}=서류 종류)','새 서류가 도착했어요 ({종류})',TS]]);
   return D;})();
@@ -5003,7 +5008,7 @@ function custInit(){
   $('bPaidCopy').onclick=function(){copyText(paidText()).then(function(ok){toast(ok?'입금 완료 문구를 복사했어요':'복사에 실패했어요');});};
   $('bBack').onclick=prev;
   $('bNew').onclick=function(){if(!isRemote&&$('cDone').classList.contains('facedone')&&step===DONE){newDoc();return;}confirmBox('입력한 정보와 서명을 모두 지울까요?',newDoc);};
-  $('tmoK').onclick=function(){tDeadline+=TMO.ext;$('tmo').classList.add('hide');toast(TP('t_ext'));};
+  $('tmoK').onclick=askKeep;$('tmoN').onclick=askNo; /* v5.36.1 */
   $('bPwT').onclick=function(){askStorePw('[직원] 설정 — 매장 비밀번호 확인',pwDialogT);};
   $('zbar2').onclick=function(e){var b=e.target.closest('.zb');if(!b)return;setZoom(Math.round((PVZ+(+b.getAttribute('data-z'))*0.5)*2)/2);};
   $('zbar3').onclick=$('zbar2').onclick;$('zbar5').onclick=$('zbar2').onclick;
@@ -5124,32 +5129,50 @@ function onPop(e){
   if(st.ef===DONE&&!outUrl){history.replaceState({ef:step,id:sess},'');return;}
   showStep(st.ef);}
 
-/* 20분 자동 초기화 — v5.36.0 화면을 깨우는 터치가 시간을 늘리지 않게, 1시간·21시 정리, 3분 가림, 화면 꺼짐 방지 */
+/* 20분 자동 초기화 — v5.36.0 화면을 깨우는 터치가 시간을 늘리지 않게, 3분 가림, 화면 꺼짐 방지
+   v5.36.1 세 규칙(손 놓고 20분·도착 뒤 1시간·09·21시 정리)을 같은 안내창(#tmo) 하나로 물어봐요: 1분 안에 [계속 작성]이 없으면 정리.
+   20분은 [계속 작성]이면 다시 20분, 1시간·정리 시각은 10분 뒤 다시 물어요(반복). 화면이 꺼진 동안 1분이 이미 지났으면 깨우는 순간 바로 정리 */
 var tDeadline=0,tInt=null,tLast=0,tSessAt=0,tSessSrv=0,tHuman=0,tSwallow=0;
-function sessMark(){tSessAt=Date.now();tSessSrv=SRV.now();}
+var tMaxNext=0;
+function sessMark(){tSessAt=Date.now();tSessSrv=SRV.now();tMaxNext=tSessAt+LIM.docMax;}
 function timerStart(){var n=Date.now();if(!tInt)sessMark();tDeadline=n+TMO.total;tLast=n;clearInterval(tInt);tInt=setInterval(tick,1000);$('tmo').classList.add('hide');coverHide();Wake.on();}
 function timerStop(){clearInterval(tInt);tInt=null;$('tmo').classList.add('hide');coverHide();Wake.off();}
-/* 지울 때가 됐는지 — idle: 손 놓고 20분 · max: 도착 뒤 1시간(작성 중이어도) · close: 21시가 넘고 3분 넘게 손 놓음 */
-function tExpired(){var n=Date.now();if(n>=tDeadline)return 'idle';if(tSessAt&&n-tSessAt>=LIM.docMax)return 'max';
-  if(tSessSrv&&pastClose(tSessSrv,SRV.now())&&n-tLast>=LIM.cover)return 'close';return '';}
+/* 물어볼 규칙들 — s: 안내창을 띄울 때 · k: 지울 때(안내창 1분 뒤) */
+function tRules(){var o=[{w:'idle',s:tDeadline-TMO.warn,k:tDeadline}];
+  if(tMaxNext)o.push({w:'max',s:tMaxNext,k:tMaxNext+LIM.askMs});
+  var c=clnDue();if(c)o.push({w:'clean',s:c,k:c+LIM.askMs});return o;}
+/* 지울 때가 됐는지 — 이미 안내창 1분까지 지난 규칙 */
+function tExpired(){var n=Date.now(),r='';tRules().forEach(function(x){if(!r&&n>=x.k)r=x.w;});return r;}
+function askOn(){return !$('tmo').classList.contains('hide');}
 /* v5.35.0 고객이 화면을 만지거나 입력하면 20분을 다시 셈. v5.36.0 사람이 직접 한 것만(isTrusted), 저절로 생긴 스크롤은 빼고, 이미 지났으면 늘리지 않고 지워요 */
 function timerPoke(e){if(!tInt||!isTablet)return;if(e&&!e.isTrusted)return;var n=Date.now();
   if(e&&e.type==='scroll'&&n-tHuman>1500)return;
-  if(tExpired()){tSwallow=n+800;try{if(e&&e.cancelable)e.preventDefault();if(e)e.stopPropagation();}catch(x){}timeoutReset();return;}
+  var why=tExpired();if(why){tSwallow=n+800;try{if(e&&e.cancelable)e.preventDefault();if(e)e.stopPropagation();}catch(x){}tGone(why);return;}
   if(e&&e.type!=='scroll')tHuman=n;
+  if(askOn())return; /* v5.36.1 안내창이 떠 있으면 [계속 작성]을 눌러야만 이어서 작성 */
   if(coverOn()){coverHide();tSwallow=n+600;}
   if(n-(timerPoke.at||0)<500)return;timerPoke.at=n;tDeadline=n+TMO.total;tLast=n;$('tmo').classList.add('hide');}
 ['pointerdown','keydown','input','touchstart','wheel'].forEach(function(ev){document.addEventListener(ev,timerPoke,{capture:true,passive:false});});
 window.addEventListener('scroll',timerPoke,{passive:true});
 /* 가림을 걷거나 시간 초과로 지운 그 터치가 아래 버튼까지 누르지 않게 */
 document.addEventListener('click',function(e){if(Date.now()<tSwallow){e.preventDefault();e.stopPropagation();}},true);
-function tWake(){if(tInt)tick();Wake.again();}
+function tWake(){if(tInt)tick();clnCheck();Wake.again();}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)tWake();});window.addEventListener('pageshow',tWake);window.addEventListener('focus',tWake);
-function tick(){var why=tExpired();if(why){timeoutReset();return;}
-  var n=Date.now(),left=tDeadline-n;
+function tGone(why){if(why==='clean')clnDo();else timeoutReset();}
+function tick(){var why=tExpired();if(why){tGone(why);return;}
+  var n=Date.now(),on=tRules().filter(function(x){return n>=x.s;});
   if(!coverOn()&&n-tLast>=LIM.cover&&coverOK())coverShow();
-  if(left<=TMO.warn){$('tmoS').textContent=Math.ceil(left/1000);$('tmo').classList.remove('hide');}
-  else $('tmo').classList.add('hide');}
+  if(!on.length){$('tmo').classList.add('hide');return;}
+  var end=Math.min.apply(null,on.map(function(x){return x.k;})),cl=on.some(function(x){return x.w==='clean';});
+  $('tmoC').classList.toggle('hide',!cl);
+  $('tmoS').textContent=Math.max(1,Math.ceil((end-n)/1000));$('tmo').classList.remove('hide');}
+/* [아니요, 처음 화면으로] — [처음으로]와 같이 취소(PC에 '태블릿에서 취소됨'). 정리 시각이면 정리한 것으로 */
+function askNo(){var c=clnDue();if(c&&Date.now()>=c){CLN.snz=0;clnSet(SRV.now());try{TEST.check();}catch(e){}}$('tmo').classList.add('hide');homeCancel();}
+/* [계속 작성] — 20분은 다시 셈, 1시간·정리 시각은 10분 뒤 다시 물어요 */
+function askKeep(){var n=Date.now(),why=tExpired();if(why){tGone(why);return;}
+  var snz=false;if(tMaxNext&&n>=tMaxNext){tMaxNext=n+LIM.snoozeMs;snz=true;}
+  var c=clnDue();if(c&&n>=c){CLN.snz=n+LIM.snoozeMs;snz=true;}
+  tDeadline=n+TMO.total;tLast=n;timerPoke.at=n;coverHide();$('tmo').classList.add('hide');if(snz)toast(TP('t_cln_ext'),3000);}
 /* 3분 동안 손대지 않으면 화면 가림 — 매장 태블릿 고객 화면(서류 작성 중·팔러 왔어요 입력 중)만 */
 function coverOK(){return isTablet&&!isRemote&&!previewOnly&&(preSell||(step>=1&&step<=NSTEP));}
 function coverOn(){var c=$('cov');return !!c&&!c.classList.contains('hide');}
@@ -5168,6 +5191,21 @@ function timeoutReset(){
   resetForm();D=null;
   if(previewOnly){previewOnly=false;$('cust').classList.add('hide');$('staff').classList.remove('hide');return;}
   showWait();toast(TP('t_timeout'),5000);}
+/* v5.36.1 정기 정리 — 매장 태블릿, 매일 한국시간 09시·21시에 한 번. 꺼져 있다 깨어나면 놓친 정리를 바로 해요(마지막 정리 시각을 기억, 서버 시각 기준)
+   작성 중이면 바로 지우지 않고 물어봐요: 1분 안에 [계속 작성]이 없으면 정리, 누르면 10분 뒤 다시 물어요(반복) */
+var CLN={K:'semophone_clean_v1',snz:0};
+function clnLast(){try{return +localStorage.getItem(CLN.K)||0;}catch(e){return 0;}}
+function clnSet(t){try{localStorage.setItem(CLN.K,String(t));}catch(e){}}
+function clnWriting(){return !!tInt&&!previewOnly&&(preSell||(step>=1&&step<=NSTEP));}
+/* 정리할 때(이 기기 시계) — 정리 시각을 지났고 아직 안 했으면 그 시각(10분 미룸 반영), 아니면 0 */
+function clnDue(){if(!isTablet||isRemote||previewOnly)return 0;var now=SRV.now(),last=clnLast();
+  if(!last){clnSet(now);return 0;}var sl=slotBefore(now);if(sl<=last)return 0;return Math.max(sl-SRV.off,CLN.snz);}
+/* 작성 중이 아니면 바로 정리 — 작성 중이면 tick이 안내창으로 물어봐요 */
+function clnCheck(){if(clnWriting())return;var d=clnDue();if(d&&Date.now()>=d)clnDo();}
+function clnDo(){CLN.snz=0;clnSet(SRV.now());try{TEST.check();}catch(e){}
+  if(tInt){timeoutReset();return;}
+  if(step!==0||D||preSell){resetForm();D=null;showWait();}}
+setInterval(clnCheck,15000);window.addEventListener('load',function(){setTimeout(clnCheck,2500);});
 
 /* 서명 패드 — 필압·부드러운 곡선·두 번째 손가락(손바닥) 무시. v3.0: 자필 칸에도 같은 패드를 써요 */
 function Pad(cv,ph,onChange){
@@ -5992,9 +6030,10 @@ function attach(v,r,resend){
   refreshDyn();renderPreview();TEST.ui();if(!tInt)timerStart();sessMark(); /* v5.36.0 새로 도착한 때부터 1시간 */
   toast(sw?'서류가 「'+KN[vk]+'」(으)로 바뀌었어요':(resend?'직원이 서류를 고쳐서 다시 보냈어요':(secOf(step)==='preview'?(isMv(KIND)?'정보가 도착했어요. 서류를 확인해 주세요':'정보가 도착했어요. 판매 내용을 확인해 주세요'):'직원이 정보를 보냈어요')),sw?5000:2600);}
 var opening=false,doneIds={},sess=0;
-/* v5.36.0 오래된 대기 서류 — 태블릿: 열지 않은 채 20분 / PC: 1시간(작성 중일 수 있어서). 한국시간 21시를 넘긴 서류도. 시각은 서버 기준, ts 없으면 오래된 것으로 */
+/* v5.36.0 오래된 대기 서류 — 태블릿: 열지 않은 채 20분 / PC: 1시간(작성 중일 수 있어서). 시각은 서버 기준, ts 없으면 오래된 것으로.
+   v5.36.1 정리 시각(09·21시)은 태블릿이 고객에게 물어보고 정리해요 — PC는 그 시각 때문에 지우지 않아요([계속 작성] 중일 수 있어서) */
 function staleV(v,pc){if(!v)return false;if(!v.ts)return true;var n=SRV.now(),age=n-v.ts;
-  return age>(pc?LIM.docMax:TMO.total)||(pastClose(v.ts,n)&&age>TMO.total);}
+  return age>(pc?LIM.docMax:TMO.total);}
 var efShown='';
 function onPending(v){
   if(!isTablet||previewOnly)return;
@@ -6231,7 +6270,7 @@ try{TXT.load(true);if(!isRemote)TXT.live();}catch(e){} /* v5.34.0 문구 관리 
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
 window.addEventListener('hashchange',function(){if(!isTablet&&/^#tablet/.test(location.hash))route();});
-if(/[?&]debug=1\b/.test(location.search))window.__eform={LIM:LIM,SRV:SRV,wake:function(){return Wake.state();},cover:function(){return coverOn();},TEST:TEST,TXT:TXT,T:T,TXT_DEF:TXT_DEF,toast:toast,setStat:setStat,alog:{add:aLog,load:aLogLoad,fmt:aFmt},rows:function(){return {live:(rRows||[]).map(function(o){return o.t;}),trash:(rTrash||[]).map(function(o){return o.t;})};},RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,rStat:function(t){var i=remoteInfo[t];return i?{st:i.st,mis:!!rMis[t]}:null;},rImgBlob:rImgBlob,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,Crop:Crop,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
+if(/[?&]debug=1\b/.test(location.search))window.__eform={LIM:LIM,SRV:SRV,cln:{check:function(){clnCheck();},last:clnLast,set:clnSet,slot:slotBefore,next:closeAfter,state:function(){return {ask:askOn(),snz:CLN.snz,maxNext:tMaxNext,dl:tDeadline,due:clnDue()};}},wake:function(){return Wake.state();},cover:function(){return coverOn();},TEST:TEST,TXT:TXT,T:T,TXT_DEF:TXT_DEF,toast:toast,setStat:setStat,alog:{add:aLog,load:aLogLoad,fmt:aFmt},rows:function(){return {live:(rRows||[]).map(function(o){return o.t;}),trash:(rTrash||[]).map(function(o){return o.t;})};},RS:RS,GC:GC,asWarn:function(){asWarnUpdate();},setRows:function(r){rRows=r;rRender();},v517:{remoteRec:remoteRec,rStat:function(t){var i=remoteInfo[t];return i?{st:i.st,mis:!!rMis[t]}:null;},rImgBlob:rImgBlob,rUpmText:rUpmText,greetFor:greetFor,remoteGreet:remoteGreet,pSetTab:pSetTab,TX:TX},imgN:function(){return Object.keys(rImgCache).length;},imgReset:function(){rImgCache={};rImgOrder=[];},KC:KC,RT:RT,parseScan:parseScan,Scan:Scan,getP:function(){return P;},renderStaff:renderStaff,AS:AS,Cam:Cam,Crop:Crop,rRefresh:rRefresh,IdEd:IdEd,contractHTML:contractHTML,mvCalc:mvCalc,setStaffKind:setStaffKind,Transport:Transport,Crypt:Crypt,TMO:TMO,onPending:onPending,renderSumT:renderSum,state:function(){return {step:step,C:C,D:D,KIND:KIND,NSTEP:NSTEP};}};
 })();
 </script>
 <div class="scm hide" id="scM"><div class="scbox"><div class="sch"><b id="scTitle">QR·바코드 스캔</b><button type="button" id="scX">닫기</button></div><div class="scv"><video id="scVid" playsinline muted autoplay></video><div class="scfr"></div><div class="scband"></div></div><div class="scmsg" id="scMsg"><span class="nw">QR은 네모 안에,</span> <span class="nw">바코드는 가운데 띠에 가로로</span></div></div></div>
