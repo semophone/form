@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.37.0</title>
+<title>세모폰 전자서류 v5.37.1</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -685,6 +685,15 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .ali .aln{font-size:12px;color:#888;white-space:nowrap}
 .alempty{text-align:center;color:#999;padding:30px 8px;font-size:16px;line-height:1.6}
 .alb{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* v5.37.1 버전 기록 */
+#vlM .box{max-width:640px;text-align:left;padding:16px 16px 14px;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+#vlQ{border:1px solid #e3d6cc;border-radius:10px;padding:9px 12px;font-size:16px;outline:none;width:100%;box-sizing:border-box;margin-bottom:10px}
+#vlQ:focus{border-color:var(--o)}
+.vli{display:flex;gap:12px;padding:9px 8px;border-bottom:1px solid #f1ece8;line-height:1.5}
+.vli .vv{flex:0 0 8.2ch;font-family:Consolas,"SF Mono",Menlo,monospace;font-size:13px;color:#999;padding-top:2px;white-space:nowrap}
+.vli .vt{flex:1 1 auto;min-width:0;font-size:15px;color:#333;word-break:keep-all;overflow-wrap:anywhere}
+.ald small{font-weight:400;color:#a08a7a;margin-left:6px}
+@media (max-width:480px){#vlM .box{padding:14px 12px 12px}.vli{gap:8px;padding:8px 4px}.vli .vv{font-size:12px}#staff .top .alogb,#staff .top .tsw{padding:3px 8px;font-size:13px}.vli .vt{font-size:14.5px}}
 
 .rfil button.zero b{opacity:.45}
 #staff.pmode:not([data-pt="send"]) #kTabs,#staff.pmode:not([data-pt="send"]) .wrap>.card:not(#rCard),#staff.pmode:not([data-pt="send"]) .wrap>p{display:none!important}
@@ -1447,12 +1456,13 @@ a.tel .ic{width:20px;height:20px;margin-right:0}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
 <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </defs></svg>
 
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
-  <div class="top"><b>세모폰 전자서류 · 직원용 <small class="verTag"></small></b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 고객 화면에 [예시로 채우기]가 나와요"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>테스트 모드</button><button type="button" class="alogb" id="bALog" title="이 기기에서 울린 알림·경고를 시각과 함께 모아 봐요"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>알림 내역</button><button type="button" class="alogb hide" id="bWm" title="고객 화면 문구를 직접 고쳐요 (직원 계정만)"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>문구 관리</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
+  <div class="top"><b>세모폰 전자서류 · 직원용 <small class="verTag"></small></b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 고객 화면에 [예시로 채우기]가 나와요"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>테스트 모드</button><button type="button" class="alogb" id="bALog" title="이 기기에서 울린 알림·경고를 시각과 함께 모아 봐요"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>알림 내역</button><button type="button" class="alogb hide" id="bWm" title="고객 화면 문구를 직접 고쳐요 (직원 계정만)"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>문구 관리</button><button type="button" class="alogb hide" id="bVer" title="전자서류가 언제 무엇이 바뀌었는지 봐요"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>버전 기록</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
   <div class="aswarn hide" id="asWarn"></div>
   <div class="ptabs" id="pTabs"><button type="button" data-pt="todo" class="on"><i class="pte"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></i>처리할 서류 <b id="ptN">0</b></button><button type="button" data-pt="done"><i class="pte"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i><span class="pts">처리 </span>완료</button><button type="button" data-pt="exp"><i class="pte"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></i><span class="ptel">기한 </span>만료 <b id="ptE">0</b></button><button type="button" data-pt="send"><i class="pte"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></i><span class="pts">서류 </span>보내기</button></div>
   <div class="gcwarnp hide" id="gcWarnP" style="margin:8px 12px 0"></div>
@@ -2027,6 +2037,12 @@ a.tel .ic{width:20px;height:20px;margin-right:0}
   <div class="alst" id="alL"></div>
   <div class="alb"><button class="btn gray" id="alClr" type="button" style="min-height:40px;padding:4px 14px">지우기</button><small id="alN" style="color:#999;align-self:center"></small></div>
 </div></div>
+<div class="modal hide" id="vlM"><div class="box"> <!-- v5.37.1 버전 기록 -->
+  <div class="alh"><b><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>버전 기록</b><button class="btn gray" id="vlX" type="button" style="min-height:40px;padding:4px 14px">닫기</button></div>
+  <div class="alhint" id="vlSub"></div>
+  <input id="vlQ" type="search" autocomplete="off" placeholder="버전·내용으로 찾기">
+  <div class="alst" id="vlL"></div>
+</div></div>
 <div class="modal hide" id="wmM"><div class="box wmbox"> <!-- v5.34.0 문구 관리 -->
   <div class="wmtop"><b>✏️ 문구 관리</b><span class="wmsub">고객 화면의 작은 문구를 고쳐요. 저장하면 태블릿·고객 폰 화면에 바로 반영돼요.</span><button class="btn gray" id="wmX" type="button" style="min-height:38px;padding:4px 14px">닫기</button></div>
   <div class="wmlock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>계약·동의 문구는 Claude를 통해서만 수정 <small>(필수 안내사항·개인정보 동의·모든 동의 문구·계약서·신청서 조항·판매 안내 카드·금액 계산은 이 목록에 없어요)</small></div>
@@ -2147,6 +2163,151 @@ var LOGIN_ALIAS={yongmin:'leeyongmin@phonebuyphone.com',sujin:'choisujin@phonebu
 (function(){
 'use strict';
 function IC(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';} /* v5.37.0 선 아이콘 (이모지 대신) */
+/* v5.37.1 버전 기록 (직원 화면 [버전 기록]) — 최신이 맨 위, d=날짜(모르면 '')
+   배포할 때마다 맨 위에 한 줄 추가 */
+var VERLOG=[
+  {v:'5.37.1',d:'2026-12-11',t:'직원 화면에 버전 기록 화면 추가'},
+  {v:'5.37.0',d:'2026-12-11',t:'디자인 다듬기 — 안내사항은 위험 문구만 빨강, 직원 PC 보조 버튼 회색 통일, 완료 화면 제목 하나로, 이모지 대신 선 아이콘, 입금 계좌 카드 중립색, 글자 크기·굵기 정리 / 문구 관리 미리보기가 폰 칸에서도 보이고, 그 화면에 없는 문구는 안내'},
+  {v:'5.36.2',d:'2026-12-11',t:'테스트 서류는 작성 완료 하루 뒤 PC에서 자동으로 휴지통으로 (30일 뒤 완전 삭제)'},
+  {v:'5.36.1',d:'2026-12-11',t:'매장 태블릿 시간 안내창을 \'작성을 계속하시나요?\' 하나로 통일, 정리 시각 모두 같은 방식, 꺼져 있다 깨어나면 놓친 정리 바로 처리'},
+  {v:'5.36.0',d:'2026-12-11',t:'매장 태블릿 자동 정리 개선(손 놓고 20분·도착 1시간·21시), 3분 손 놓으면 화면 가림, 작성 중 화면 꺼짐 방지, [처음으로] 길게 눌러 취소'},
+  {v:'5.35.2',d:'2026-12-11',t:'가개통·미해지 안내 셋째 카드 문구 변경, 폰에서도 두 줄로'},
+  {v:'5.35.1',d:'2026-12-11',t:'개통 필수 기재사항을 위로, 복원 \'진입 비밀번호\' → \'잠금 비밀번호\', 판매 완료 제목 \'작성이 끝났어요\''},
+  {v:'5.35.0',d:'2026-12-11',t:'비대면 작성 이어하기, 고객 화면 개선(금액·iCloud 비밀번호 보기·시간 초과·계좌 표시), 금액 불일치 경고 등 보안 강화'},
+  {v:'5.34.24',d:'2026-12-11',t:'모델명 목록에 아이폰 6s~18 Pro Max 추가 (매입·복원)'},
+  {v:'5.34.23',d:'2026-12-11',t:'판매 안내 \'확인\' → \'동의\' 통일, PC 직원 화면에서 체크박스로 여러 건 한꺼번에 휴지통·되살리기·완전 삭제'},
+  {v:'5.34.22',d:'2026-12-11',t:'고객 화면 문구 19건 정리 (작성·선택·첨부 통일, ~요 말투)'},
+  {v:'5.34.21',d:'2026-12-11',t:'연락처·계좌번호 오류 문구 \'…다시 확인해 주세요\''},
+  {v:'5.34.20',d:'2026-12-11',t:'번호 칸 오류 문구 \'연락처를 작성해 주세요\'로 칸 이름과 통일'},
+  {v:'5.34.19',d:'2026-12-11',t:'개통 \'필수 기재사항\' 상자를 다른 입력 칸과 같은 모양으로'},
+  {v:'5.34.18',d:'2026-12-11',t:'개통 자필 단계 \'고객 정보\' → \'필수 기재사항\''},
+  {v:'5.34.17',d:'2026-12-11',t:'개통 자필 단계 \'[직원] 고객 정보\' → \'고객 정보\''},
+  {v:'5.34.16',d:'2026-12-11',t:'\'손님\' → \'고객\' 전체 통일'},
+  {v:'5.34.15',d:'2026-12-11',t:'개통 자필 단계에 고객 성함·연락처 칸'},
+  {v:'5.34.14',d:'2026-12-11',t:'알뜰폰·선불폰 자필 기재 — 항목마다 [동의합니다], 맨 아래 자필 확인은 한 번만'},
+  {v:'5.34.13',d:'2026-12-11',t:'서류 이미지에서 \'항목별 확인 완료\' 요약 줄 삭제 (매입·개통)'},
+  {v:'5.34.12',d:'2026-12-11',t:'신분증 가리기 도구 버튼을 한 줄로'},
+  {v:'5.34.11',d:'2026-12-11',t:'완료 화면 전달 상태 문구를 고객용으로 (\'서류가 매장에 접수되었어요\')'},
+  {v:'5.34.10',d:'2026-12-11',t:'매매계약서 이미지의 \'입금 확인\' 선택지가 문구 관리 수정값을 따름'},
+  {v:'5.34.9',d:'2026-12-11',t:'맨 아래 빨간 줄 \'빨간색으로 표시된 항목을 확인해 주세요.\''},
+  {v:'5.34.8',d:'2026-12-11',t:'1단계 맨 아래 빨간 줄 \'고객 필수 안내사항에 모두 동의해 주세요.\''},
+  {v:'5.34.7',d:'2026-12-11',t:'1단계 빨간 카드 오류 문구 \'이 항목에 동의해 주세요\''},
+  {v:'5.34.6',d:'2026-12-11',t:'PC 직원 화면 연결 줄이기 — 보내기 \'응답이 없어요\' 오류 방지'},
+  {v:'5.34.5',d:'2026-12-11',t:'1단계 안내 머리말 둘째 줄 삭제'},
+  {v:'5.34.4',d:'2026-12-11',t:'1단계 맨 아래 \'모두 동의\', 서류 이미지에도 \'모두 동의\' 줄'},
+  {v:'5.34.2',d:'2026-12-11',t:'직원 화면과 태블릿 창을 같이 쓸 때 \'보내기 실패: 응답이 없어요\' 방지, 입금 확인 버튼 문구도 문구 관리에서 수정 가능'},
+  {v:'5.34.1',d:'2026-12-11',t:'\'적어 주세요\' → \'작성해 주세요\', \'골라 주세요\' → \'선택해 주세요\' 전체 통일'},
+  {v:'5.34.0',d:'2026-12-11',t:'문구 관리 추가 — PC 직원 화면에서 고객 화면 문구 약 200개 직접 수정 (미리보기·원래대로·변경 기록), 계약·동의 조항은 잠금'},
+  {v:'5.33.16',d:'2026-12-11',t:'복원 계정 상자 제목 \'iCloud 계정\', 비밀번호 대문자 안내 문구'},
+  {v:'5.33.15',d:'2026-12-10',t:'고객 화면 말투 ~요로 통일 (41곳), 어색한 단어 교정'},
+  {v:'5.33.14',d:'2026-12-10',t:'대기 화면 말투 ~요로 통일'},
+  {v:'5.33.13',d:'2026-12-10',t:'고객 대기 화면 문구 정리 (\'직원이 서류를 준비하고 있습니다\')'},
+  {v:'5.33.12',d:'2026-12-10',t:'복원 신청서 미리보기는 서명 단계에서만, 금액을 비우면 \'진단 후 안내 예정\''},
+  {v:'5.33.11',d:'2026-12-10',t:'복원 신청을 5단계로 줄임 (필수 동의 화면 합침)'},
+  {v:'5.33.10',d:'2026-12-10',t:'아이폰 계정 안내 \'App Store에서 앱을 다운받을 때 사용하는 아이디와 비밀번호입니다.\''},
+  {v:'5.33.9',d:'2026-12-10',t:'아이폰 16·17 Pro 폭에서 위 표시줄 넘침 수정, 아이폰 계정 문구 정리'},
+  {v:'5.33.8',d:'2026-12-10',t:'복원 운영체제 안내 문구 다듬기 (태블릿 한 줄, 폰 두 줄)'},
+  {v:'5.33.7',d:'2026-12-10',t:'복원 — 운영체제가 다른 폰으로 옮기면 \'추가 비용 5만 원\' 안내'},
+  {v:'5.33.6',d:'2026-12-10',t:'복원 아이폰 잠금 방식에서 패턴 빼고 비밀번호/잠금 없음, 계정(ID) 안내'},
+  {v:'5.33.5',d:'2026-12-10',t:'복원 신청서 — 레벨4 선택 때만 착수금·성공보수 안내, 카카오톡 필수 확인'},
+  {v:'5.33.4',d:'2026-12-10',t:'전화 주문 판매 계약서에 송장 추가·수정'},
+  {v:'5.33.3',d:'2026-12-10',t:'판매 계약서 — 출고가·할인·최종 판매가 표기, A/S 배지'},
+  {v:'5.33.2',d:'2026-12-10',t:'판매 서류 기기 줄에 IMEI1만 표시'},
+  {v:'5.33.1',d:'2026-12-10',t:'복원 신청서 — 레벨4 복구 안내, 카톡 안내, 보유 기간 문구'},
+  {v:'5.33.0',d:'2026-12-10',t:'판매 결제 계좌·계좌 보내기, 폴더블 A/S 3개월, 판매 완료 화면'},
+  {v:'5.32.0',d:'2026-12-10',t:'form.phonebuyphone.com 주소로 이전'},
+  {v:'5.31.2',d:'',t:'판매 안내를 묶음별 체크 카드 4장으로 (넷 다 체크해야 완료)'},
+  {v:'5.31.1',d:'',t:'판매 서류를 보낼 때 \'유심 이동 안내\' 이미지를 두 번째 장으로 같이'},
+  {v:'5.31',d:'',t:'판매 기기별 A/S 기간(12·3·1개월)과 교환·환불 기한 안내, 휴지통은 PC에서만'},
+  {v:'5.30',d:'',t:'알림 내역 화면 추가 (이 기기에서 울린 알림을 시각과 함께 보관), 휴지통 (30일 뒤 완전 삭제)'},
+  {v:'5.29.1',d:'',t:'서류를 보내거나 링크를 만든 뒤 직원 화면 기기·고객 칸을 비워 다음 서류에 섞이지 않게'},
+  {v:'5.29',d:'',t:'판매 서류에 구입 안내 (매장 A4 안내문 핵심), 전화 주문 — 발송 수단·송장번호'},
+  {v:'5.28.2',d:'',t:'복원 매체 \'다른 폰\' (아이폰/안드로이드) 선택'},
+  {v:'5.28.1',d:'',t:'서류 탭 순서 [매입][판매][개통][복원], 복원 신청 내용은 고객이 태블릿에서 선택'},
+  {v:'5.28',d:'',t:'데이터 복원 신청서 추가 (잠금 패턴·비밀번호 입력 포함)'},
+  {v:'5.27',d:'',t:'서류 종류를 큰 탭과 작은 칩으로, 태블릿 첫 화면에 \'오늘 어떤 일로 오셨어요?\'와 판매자 정보 미리 입력'},
+  {v:'5.26.5',d:'',t:'\'맡김\' 링크 이름을 \'매장 방문 고객\'으로 변경'},
+  {v:'5.26.4',d:'',t:'처리함에 \'기한 만료\' 탭, 검색하면 모든 탭에서 찾기'},
+  {v:'5.26.3',d:'',t:'비대면 링크 받을 고객 이름·번호 입력, 목록을 대면 작성/비대면 작성 두 묶음으로, 업무폰에서 연락처 저장·카톡/문자로 링크 보내기'},
+  {v:'5.26',d:'',t:'판매 서류 (구매 내역서) 추가 — 중고폰 판매·새 폰 판매, 결제 방법'},
+  {v:'5.25.12',d:'',t:'매장 방문 고객 링크 (고객 폰으로 작성, 신분증은 매장 기준, 택배 혜택 안내 뺌)'},
+  {v:'5.25.11',d:'',t:'갤럭시 *#06# 화면 바코드 (IMEI·S/N) 읽기 개선'},
+  {v:'5.25.10',d:'',t:'매장 태블릿 완료 화면에서 처음 화면으로'},
+  {v:'5.25.7',d:'',t:'신분증 촬영 수평계 두 개, 자이로 없는 갤럭시탭에서도 작동'},
+  {v:'5.25.6',d:'',t:'신분증 촬영 수평계 추가 (폰이 바닥과 평행한지)'},
+  {v:'5.25.5',d:'',t:'아이폰에서 화면을 돌린 뒤 촬영 화면 크기 다시 맞춤'},
+  {v:'5.25.3',d:'',t:'운전면허증 가림 상자 개수가 모자란 예전 기억 위치는 버림'},
+  {v:'5.25.1',d:'',t:'신분증 촬영 기본을 주황 틀 카메라로 (틀을 작게 해 초점이 잘 맞게)'},
+  {v:'5.25.0',d:'',t:'신분증 사진을 기본 카메라·사진첩으로 찍고 테두리 자르기 후 가리기'},
+  {v:'5.24.15',d:'',t:'신분증 촬영 자동 초점, 화면을 누르면 그 자리에 초점'},
+  {v:'5.24.14',d:'',t:'태블릿 왼쪽 위 버전 표시는 첫 화면에서만'},
+  {v:'5.24.13',d:'',t:'화면에 버전 표시'},
+  {v:'5.24.11',d:'',t:'PC 테스트 모드에 예시 기기 49만/50만 원 (신분증 기준 시험)'},
+  {v:'5.24.10',d:'',t:'보내기 응답이 늦으면 실제로 올라갔는지 확인해서 성공 처리'},
+  {v:'5.24.9',d:'',t:'태블릿 화면을 새 창으로 띄워 시험, 창으로 돌아오면 바로 새로 확인'},
+  {v:'5.24.8',d:'',t:'IMEI 칸은 숫자 15자리까지만'},
+  {v:'5.24.7',d:'',t:'표에 직접 넣은 IMEI도 15자리·검증 숫자 확인'},
+  {v:'5.24.6',d:'',t:'재고번호 없는 수기 입력 허용, 실매입가 빈 줄만 알림'},
+  {v:'5.24.5',d:'',t:'검색 중에는 처리할 서류·처리 완료 모두에서 찾기'},
+  {v:'5.24.4',d:'',t:'테스트용 주민등록증 견본 (가림 위치 시험)'},
+  {v:'5.24.2',d:'',t:'폰에서는 신분증 가림 상자 쪽으로 처음부터 확대'},
+  {v:'5.24.1',d:'',t:'가림 상자 옮기기와 크기 바꾸기를 분리, ×는 눌렀다 뗄 때만 삭제'},
+  {v:'5.24',d:'',t:'인사말·비대면 링크 문구를 모든 기기에서 같이 씀'},
+  {v:'5.23.16',d:'',t:'매입·판매·개통 인사말 따로'},
+  {v:'5.23.11',d:'',t:'매장·비대면 인사말 하나로'},
+  {v:'5.23.7',d:'',t:'업무폰 카드에도 예금주 다름·미성년자·사용자 다름 경고'},
+  {v:'5.23.6',d:'',t:'차감항목·특이사항은 항목 사이에서만 줄바꿈, 폰에서 긴 칩 글자 두 줄로'},
+  {v:'5.23.5',d:'',t:'문구가 의미 묶음 사이에서만 줄바꿈 (화면·계약서)'},
+  {v:'5.23',d:'',t:'계약서·확인사항·동의 문구 가독성 — 단어 중간에서 안 끊기게, 글자 조금 크게, \'예)\' 줄은 새 줄'},
+  {v:'5.22.6',d:'',t:'태블릿 대기 화면에서 PC 없이 예시 기기로 시험'},
+  {v:'5.22.5',d:'',t:'고객 작성이 끝나면 직원 화면 기기·고객 칸 비우기, 태블릿이 다른 서류 작성 중이면 보내기 전에 한 번 더 묻기'},
+  {v:'5.22.3',d:'',t:'PC는 UPM 붙여넣기가 주 입력 (수기 추가는 작은 링크), 알뜰폰 가입비 칩'},
+  {v:'5.22.2',d:'',t:'서버 주소를 화면에서 숨김'},
+  {v:'5.22.1',d:'',t:'업무폰은 [＋ 기기 추가]가 주 입력, [신분증 대조][⋯ 더보기] 한 줄'},
+  {v:'5.22',d:'',t:'업무폰 구글 연락처 자동 저장이 꺼지면 경고, 만료 5분 전 \'연결 연장\''},
+  {v:'5.21.1',d:'',t:'예전 저장 기록도 \'저장됨\'으로 남겨 폰 경고가 사라지게'},
+  {v:'5.21',d:'',t:'PC에 저장된 서류만 7일 뒤 이미지 삭제 (저장 안 된 건 30일), 자동 저장 꺼짐 경고'},
+  {v:'5.20.2',d:'',t:'자동 저장 폴더를 새로 정하면 그 폴더에 다시 저장'},
+  {v:'5.20',d:'',t:'자동 저장 때 월 폴더 자동 생성, 파일 이름 \'이름_모델매입_날짜_계약서\''},
+  {v:'5.19.2',d:'',t:'PC 표 버튼 3개 (UPM 복사·신분증 대조·계약서 보기) + ⋯ 더보기, PC 카톡은 계약서 이미지 → 인사말 순서로 복사'},
+  {v:'5.19',d:'',t:'업무 분류 매입·개통·판매, 구글 연락처 이름 순서가 바뀌지 않게'},
+  {v:'5.18.1',d:'',t:'카톡 보내기를 누르면 카톡부터 열고 돌아와서 보내기'},
+  {v:'5.18',d:'',t:'서류 열쇠를 직원 전용 칸으로 옮겨 고객이 못 읽게 (보안)'},
+  {v:'5.17',d:'',t:'새 서류 휴대폰 알림, 직원 화면을 폰 앱으로 설치, 고객 계좌 UPM 서식, 계약서·신분증 이미지 보기, 인사말·링크 문구 직접 수정'},
+  {v:'5.16.1',d:'',t:'안드로이드에서 카톡 앱이 바로 열리게'},
+  {v:'5.16',d:'',t:'보안 강화 (이름 정리·직원 계정 확인), 매장 비밀번호 확인 창, 서류 목록 바뀐 것만 바로 반영'},
+  {v:'5.15',d:'',t:'처리함 검색·칩 필터, 서류별 개인정보 이용 목적, 거래일로부터 5년 지난 기록 삭제'},
+  {v:'5.14.1',d:'',t:'처리 완료·삭제는 [⋯ 더보기] 안으로 (실수 방지)'},
+  {v:'5.14',d:'',t:'처리 완료는 직원이 버튼을 눌렀을 때만, 폰 처리함 카톡 공유 빠르게, 태블릿에는 신분증 저장 안 함'},
+  {v:'5.13.3',d:'',t:'테스트 번호 010-0000-0000은 연락처 저장 안 함'},
+  {v:'5.13',d:'',t:'번호로 기존 연락처를 찾아 이름 갱신·지난 거래 메모, 없으면 새로 만들기'},
+  {v:'5.12',d:'',t:'업무폰 구글 연락처 자동 저장'},
+  {v:'5.10',d:'',t:'매장 태블릿 완료 화면은 감사 문구만 (보내기는 직원 화면에서), 완료 서류 보내기 — 폰은 공유, PC는 복사·다운로드'},
+  {v:'5.9.1',d:'',t:'후불 알뜰폰 가입비·면제 조건'},
+  {v:'5.8.3',d:'',t:'신분증 가림에서 주민번호 뒷자리 첫 숫자 (성별)는 보이게'},
+  {v:'5.8.2',d:'',t:'태블릿 자필 화면 글씨 키움'},
+  {v:'5.8',d:'',t:'비대면 링크 필수 입력 검사 다시 켬, 완료 서류 이미지는 7일 뒤 삭제 (목록은 남김)'},
+  {v:'5.7.4',d:'',t:'매장 태블릿 전체화면'},
+  {v:'5.7.1',d:'',t:'고객 화면 왼쪽 위 제목을 5번 누르면 테스트 모드 켜기/끄기'},
+  {v:'5.7',d:'',t:'테스트 모드 — 고객 화면 [예시로 채우기]'},
+  {v:'5.6',d:'',t:'매장 태블릿에서 작성한 서류도 직원 목록에'},
+  {v:'5.5',d:'',t:'문장 끝마다 줄바꿈, 서명 단계 \'계약서 전체 보기\', 모델명 정리 (용량·색상 따로), 신분증 가림 상자 얇게'},
+  {v:'5.2',d:'',t:'모든 단계에 \'어려우면 직원이 대신\' 안내, 첫 화면 세모폰 로고, 미해지·가개통 핵심 특약 3개, 폰·태블릿·PC 화면 점검'},
+  {v:'5.1',d:'',t:'기기 추가 카드 (IMEI 검사·삼성 모델 코드·스캔), 미개봉·가개통·미해지폰은 금액과 상관없이 신분증 필수'},
+  {v:'5.0',d:'',t:'직원 로그인, 서류 내용 암호화 저장, 알뜰폰 요금제 표, 폰에서 필수 안내사항 글씨 축소'},
+  {v:'4.5',d:'',t:'신분증 촬영 (틀에 맞춰 찍으면 표준 위치 자동 가림), PC 자동 저장 폴더, 이미지 복사 (PC 카톡 붙여넣기)'},
+  {v:'4.3',d:'',t:'확인사항 상태 표시를 카드 위로, 입금 완료 문자'},
+  {v:'4.2',d:'',t:'고객 화면 줄바꿈 다듬기, 비대면 매입은 금액과 상관없이 신분증 필수'},
+  {v:'4.1',d:'',t:'신분증 가림 — 사진은 고정, 검은 상자만 옮김'},
+  {v:'4.0',d:'',t:'서류별 계약서 제목·항목 (자급제 미개봉·가개통·미해지폰)'},
+  {v:'3.5',d:'',t:'화면 문구를 문장마다 줄바꿈'},
+  {v:'3.3',d:'',t:'확인사항 레이아웃 고정·전화 버튼, 신분증 대조용 상세'},
+  {v:'3.2',d:'',t:'가독성·기기 요약, 계약서 확대·축소'},
+  {v:'3.1',d:'',t:'비대면 1회용 링크 (고객 폰으로 작성), PC 비대면 서류 목록'},
+  {v:'3.0',d:'',t:'서류 종류 3가지 (중고폰 매매·미해지폰·알뜰폰 개통), 태블릿 상태 표시'},
+  {v:'2.2',d:'',t:'카톡·문자 인사말, 연락처 저장 이름 (\'홍길동님 S26U매입 261203\')'},
+  {v:'2.1',d:'',t:'직접 입력·제품 없이 보내기, 신분증 촬영·가림 (사진은 기기 안에서만)'}
+];
 var VERS={used:'SMP-F01e v5.11 (2026.12)',sealed:'SMP-F02e v5.11 (2026.12)',mvno:'SMP-F03e v5.11 (2026.12)',unopened:'SMP-F04e v5.11 (2026.12)',preact:'SMP-F05e v5.11 (2026.12)',prepaid:'SMP-F06e v5.11 (2026.12)',restore:'SMP-F07e v5.28 (2026.12)'};
 /* 서류 종류 (v3.0): used=중고폰 매매, sealed=미개봉·유심기변(미해지), mvno=알뜰폰 개통 */
 var KIND='used';
@@ -6196,6 +6357,23 @@ function wmBrOk(t){var d=0;for(var i=0;i<t.length;i++){var c=t.charAt(i);if(c===
 function wmGName(w){for(var i=0;i<TXT_G.length;i++)if(TXT_G[i][0]===w)return TXT_G[i][1];return w;}
 function wmWho(e){var lp=String(e||'').split('@')[0].toLowerCase();return STAFF_NAMES[lp]||lp||'(로그인 없음)';}
 function wmWhen(ts){if(!ts)return '';var d=new Date(+ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+/* v5.37.1 버전 기록 — VERLOG를 날짜별로 (날짜 모름은 맨 아래) */
+function vlCur(){var m=/v\d+(\.\d+)+/.exec(document.title||'');return m?m[0]:'';}
+function vlDay(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?(+m[2])+'월 '+(+m[3])+'일':'';}
+function vlRender(){var q=String($('vlQ').value||'').trim().toLowerCase().replace(/^v/,''),L=VERLOG.filter(function(e){return !q||(e.v+' '+e.t).toLowerCase().indexOf(q)>=0;}),H='',g=null;
+  var dated=L.filter(function(e){return e.d;}),old=L.filter(function(e){return !e.d;});
+  function row(e){return '<div class="vli"><span class="vv">v'+esc(e.v)+'</span><span class="vt">'+esc(e.t)+'</span></div>';}
+  dated.forEach(function(e){if(e.d!==g){g=e.d;H+='<div class="ald">'+esc(vlDay(e.d))+'</div>';}H+=row(e);});
+  if(old.length){H+='<div class="ald">12월 10일 이전 <small>(날짜 기록 없음)</small></div>';old.forEach(function(e){H+=row(e);});}
+  $('vlL').innerHTML=H||'<div class="alempty">찾는 내용이 없어요</div>';}
+function vlInit(){var b=$('bVer');if(!b)return;
+  function vis(){b.classList.toggle('hide',!isStaffAcct()||isTabletUrl()||isRemoteUrl());}vis();FA.sub(vis);
+  function close(){$('vlM').classList.add('hide');}
+  b.onclick=function(){$('vlSub').textContent='지금 버전 '+vlCur()+' · 최신부터';$('vlQ').value='';vlRender();$('vlM').classList.remove('hide');try{$('vlL').scrollTop=0;}catch(e){}};
+  $('vlX').onclick=close;
+  $('vlM').onclick=function(e){if(e.target===this)close();};
+  $('vlQ').oninput=vlRender;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('vlM').classList.contains('hide')){e.preventDefault();close();}});}
 function wmInit(){var b=$('bWm');if(!b)return;
   function vis(){b.classList.toggle('hide',!isStaffAcct()||isTabletUrl()||isRemoteUrl());}vis();FA.sub(vis);
   b.onclick=function(){if(!isStaffAcct()){toast('직원 계정만 쓸 수 있어요');return;}TXT.load(true);$('wmM').classList.remove('hide');wmList();if(!WM.k){var f=Object.keys(TXT_DEF)[0];wmPick(f);}else wmPick(WM.k);setTimeout(function(){$('wmQ').focus();},30);};
@@ -6336,6 +6514,7 @@ function authInit(){
   FA.token();authUI();}
 staffInit();route();authInit();
 try{wmInit();}catch(e){}
+try{vlInit();}catch(e){}
 try{TXT.load(true);if(!isRemote)TXT.live();}catch(e){} /* v5.34.0 문구 관리 — 시작할 때 한 번 읽고(실패하면 캐시·기본값), 이후 바뀌면 반영 */
 if(!custReady){custInit();custReady=true;}
 try{koWatch();}catch(e){}
