@@ -10,12 +10,12 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.15</title>
+<title>세모폰 전자서류 v5.34.16</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
    COLOUR and TYPE: 세모폰 주황 #F26B21, 연주황 #FDEBDD, 흰 바탕 / 시스템 한글 고딕
-   LAYOUT: 직원 PC는 표 중심, 손님 태블릿은 단계별 큰 화면 */
+   LAYOUT: 직원 PC는 표 중심, 고객 태블릿은 단계별 큰 화면 */
 :root{--o:#F26B21;--o2:#FDEBDD;--o3:#FDE7D9;--ink:#1f1f1f;--red:#A4161A;--line:#e9c7b1;--g:#6b6b6b;--bad:#d32f2f;--badbg:#fff0f0;--blue:#1f6feb;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;background:#f3efec;color:var(--ink);font-family:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif}
@@ -62,7 +62,7 @@ input,select,textarea{font:inherit;color:inherit}
 .stat{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:8px 14px;border-radius:999px;background:#eee;color:#555}
 .stat.sent{background:#fff1e6;color:var(--o)}.stat.done{background:#e6f5ea;color:#1b7a36}.stat.to{background:#fdecea;color:#b71c1c}
 .mode{font-size:13px;color:#666;margin-top:8px}
-/* ===== 손님 화면 ===== */
+/* ===== 고객 화면 ===== */
 #cust{max-width:820px;margin:0 auto;background:#fff;min-height:100vh}
 #cust .top{position:sticky;top:0;z-index:20}
 .prog{display:flex;gap:6px;margin-left:auto;align-items:center}
@@ -328,7 +328,7 @@ input,select,textarea{font:inherit;color:inherit}
 #staff[data-k="mvno"] .kdev,#staff[data-k="prepaid"] .kdev{display:none}
 #staff:not([data-k="sealed"]) .ksealed{display:none}
 #staff:not([data-k="mvno"]):not([data-k="prepaid"]) .kmvno{display:none}
-/* v5.28 복원 — 손님 잠금 정보 화면: 3×3 패턴 + 패턴 번호 */
+/* v5.28 복원 — 고객 잠금 정보 화면: 3×3 패턴 + 패턴 번호 */
 .lpw{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px} /* v5.33.5 패턴 판 가운데, 번호는 그 아래 가운데 */
 .lpad{width:min(300px,78vw);aspect-ratio:1/1;border:2px solid #eadfd7;border-radius:18px;background:#fffaf6;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .lpad svg{width:100%;height:100%;display:block}
@@ -574,7 +574,7 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .vchk input{width:22px!important;height:22px!important;min-height:0!important;padding:0!important;margin:0;flex:0 0 auto;accent-color:#2457c5}
 .vchk>span{flex:0 1 auto;height:auto!important;min-height:0!important;display:inline!important}.vchk small{color:#667;font-size:12px;word-break:keep-all}.vchk small .nw{white-space:nowrap}.vchk b{white-space:nowrap}
 .vchk.on{background:#e3ecff;border-color:#2457c5}
-/* v5.26.3 비대면 링크 받을 손님 이름·번호 (손님 정보 대신 입력 pN·pPh와 같은 값) */
+/* v5.26.3 비대면 링크 받을 고객 이름·번호 (고객 정보 대신 입력 pN·pPh와 같은 값) */
 #rCust{flex:1 1 100%;order:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px;border:1.5px dashed #c9d7f5;border-radius:10px;background:#fbfcff;font-size:15px;color:#222}
 #rCust .rcut{white-space:nowrap}#rCust .rcut small{color:#667;font-size:12px}
 #staff #rCust input{flex:0 0 auto;width:150px;height:42px;min-height:0;font-size:16px;padding:0 10px;border:1px solid #ccd5e6;border-radius:8px;background:#fff}
@@ -947,7 +947,7 @@ body.remote .stp>.f:last-child,body.remote .stp .f:last-of-type{padding-bottom:6
 .iw{display:flex;gap:6px}.iw input{flex:1;min-width:0}
 .scb{flex:0 0 44px;height:44px;border:1px solid var(--o);background:#fff;border-radius:8px;font-size:20px;cursor:pointer}
 .ferr .nw{white-space:nowrap}.ferr{word-break:keep-all;font-style:normal;font-size:13px;color:#c00;font-weight:600;min-height:0}
-/* v5.2: 직원 화면 칩만 (손님 화면 .chip 큰 버튼에 새지 않게 #staff로 한정) */
+/* v5.2: 직원 화면 칩만 (고객 화면 .chip 큰 버튼에 새지 않게 #staff로 한정) */
 #staff .chips{display:flex;flex-wrap:wrap;gap:6px}
 #staff .chips button{min-height:40px;padding:0 14px;border:1px solid #ccc;background:#fff;border-radius:999px;font-size:15px;font-weight:700;color:#444;cursor:pointer}
 #staff .chips button.on{background:var(--o);border-color:var(--o);color:#fff}
@@ -1065,7 +1065,7 @@ body.remote .helpme.hw{display:none}
   .ckc .st{font-size:13px}
   .rdone{padding:14px 12px}
 }
-/* ===== v4.2: 손님 화면 줄바꿈 · 휴대폰(비대면) 가독성 ===== */
+/* ===== v4.2: 고객 화면 줄바꿈 · 휴대폰(비대면) 가독성 ===== */
 #cust p,#cust .tx,#cust .q,#cust .lead,#cust .hint,#cust .agb,#cust .agr span,#cust .ckgrp .it span,#cust .rdone,#cust .rclosed,#cust .minor,#cust .paynote,.toast,#idm .idg{text-wrap:pretty}
 #cust .sh,#cust .rd1,#cust .rd2,#cust .ckall{text-wrap:balance}
 .chip,.btn,.ttel,a.tel{white-space:nowrap}
@@ -1170,7 +1170,7 @@ body.remote #bIdCam{background:var(--o)}
 body.remote #idHd,body.remote #crHd{color:var(--o)}
 @media (max-width:520px){body.remote .idph .tx2 b{font-size:17px}body.remote #idphTxt{font-size:15px;color:#444}body.remote .idph .btn{min-height:54px;font-size:18px}}
 
-/* ===== v5.2 반응형 점검 (직원: 폰·태블릿·PC / 손님: 폰·태블릿 세로·가로) ===== */
+/* ===== v5.2 반응형 점검 (직원: 폰·태블릿·PC / 고객: 폰·태블릿 세로·가로) ===== */
 /* 직원 — 비대면 목록 버튼 */
 #rList .btn{min-height:38px;padding:4px 12px;font-size:14px}
 #ptbl [data-del]{min-width:34px;min-height:34px}
@@ -1183,7 +1183,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   #rList td{border:0;padding:3px 0;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
   #rList td:nth-child(1),#rList td:nth-child(2){display:inline-block;color:#777;font-size:13px;margin-right:8px}
   #rList td:nth-child(3)::before{content:"기기 · 금액  ";color:#999;font-size:13px}
-  #rList td:nth-child(4)::before{content:"손님  ";color:#999;font-size:13px}
+  #rList td:nth-child(4)::before{content:"고객  ";color:#999;font-size:13px}
   #rList td:nth-child(5) br{display:none}#rList td:nth-child(5) small{margin-left:6px}
   #rList td:nth-child(6){display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
   #rList td:nth-child(6) .btn{margin:0;min-height:44px;font-size:15px;flex:1 1 calc(50% - 6px)}
@@ -1233,7 +1233,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 .toast{width:max-content;max-width:min(90vw,640px);box-sizing:border-box}
 /* 모달은 화면 안에서 스크롤 */
 .modal .box{max-height:calc(100vh - 24px);overflow:auto}
-/* 손님 — 태블릿 (≥521px): 누르기 쉬운 크기 */
+/* 고객 — 태블릿 (≥521px): 누르기 쉬운 크기 */
 @media (min-width:521px){
   #cust .ttel{padding:10px 16px;font-size:16px;min-height:40px}
   #cust #bPaidCopy{min-height:44px!important}
@@ -1241,7 +1241,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   #cust .zb,#cust [data-z]{min-width:48px;min-height:48px}
   #cust .wfoot .btn{min-height:40px!important;padding:4px 14px!important;font-size:14px!important}
 }
-/* 손님 — 태블릿 가로 (낮은 화면): 대문 로고 높이 줄이기 */
+/* 고객 — 태블릿 가로 (낮은 화면): 대문 로고 높이 줄이기 */
 @media (min-width:900px) and (max-height:860px){
   .brand2{padding:22px 20px 20px;margin-bottom:18px}
   .b2market{font-size:24px;margin-top:8px}.b2name{font-size:62px}.b2eng{font-size:14px;margin-top:6px}
@@ -1268,7 +1268,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 #txBox textarea{display:block;width:100%;margin-top:4px;font-size:14px;line-height:1.5;padding:8px;border:1.5px solid #d8cfc9;border-radius:8px;font-family:inherit;resize:vertical}
 #txBox .txout{white-space:pre-wrap;background:#faf7f5;border:1px dashed #d8cfc9;border-radius:8px;padding:10px;font-size:13.5px;margin-top:8px;font-family:inherit}
 .instb{border:1.5px solid rgba(255,255,255,.8);background:#fff;color:var(--o);border-radius:16px;padding:3px 10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
-/* ===== v5.23: 계약서(손님에게 이미지로 보내는 완성본)·확인사항·동의 문구 가독성 ===== */
+/* ===== v5.23: 계약서(고객에게 이미지로 보내는 완성본)·확인사항·동의 문구 가독성 ===== */
 /* 계약서: 한글 단어 중간에서 끊지 않기(재/부팅 ✕) · 글자 조금 크게 · 줄간격 · 대비 */
 .pg,#cust .pg,#cap .pg{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .pg .nw,#cust .nw{white-space:nowrap!important;text-wrap-mode:nowrap!important}
@@ -1302,7 +1302,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 .usg .slg .sgi+.sgi{border-top:1px dashed #f3c9ad}
 .usg .slg .sgi:before{top:13px;border-left-width:6px;border-right-width:6px;border-bottom-width:10px}
 .usg .slg .sgh{font-size:18px;margin-bottom:2px}
-/* 손님 화면: 예) 예시 줄 · 동의 문구 */
+/* 고객 화면: 예) 예시 줄 · 동의 문구 */
 #cust .ckc .tx .ex,#cust .ckgrp .ex{display:inline-block;font-weight:600}
 #cust .agb .agl li{text-wrap-style:pretty}
 #cust .agb .agfin{text-wrap-style:pretty}
@@ -1352,7 +1352,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
 
 <!-- ========== 직원 화면 ========== -->
 <div id="staff" class="hide" data-k="used">
-  <div class="top"><b>세모폰 전자서류 · 직원용 <small class="verTag"></small></b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 손님 화면에 [예시로 채우기]가 나와요">🧪 테스트 모드</button><button type="button" class="alogb" id="bALog" title="이 기기에서 울린 알림·경고를 시각과 함께 모아 봐요">📋 알림 내역</button><button type="button" class="alogb hide" id="bWm" title="손님 화면 문구를 직접 고쳐요 (직원 계정만)">✏️ 문구 관리</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
+  <div class="top"><b>세모폰 전자서류 · 직원용 <small class="verTag"></small></b><span id="sTopSub"></span><span class="tabstat" id="tabStat">태블릿: 확인 중…</span><button type="button" class="tsw" id="bTest" title="켜면 보내는 서류에 테스트 표시가 붙고, 고객 화면에 [예시로 채우기]가 나와요">🧪 테스트 모드</button><button type="button" class="alogb" id="bALog" title="이 기기에서 울린 알림·경고를 시각과 함께 모아 봐요">📋 알림 내역</button><button type="button" class="alogb hide" id="bWm" title="고객 화면 문구를 직접 고쳐요 (직원 계정만)">✏️ 문구 관리</button><span class="authbar hide" id="authBar">담당자: <b id="authNm"></b> <button type="button" id="bLogout">로그아웃</button></span></div>
   <div class="aswarn hide" id="asWarn"></div>
   <div class="ptabs" id="pTabs"><button type="button" data-pt="todo" class="on"><i class="pte">📥 </i>처리할 서류 <b id="ptN">0</b></button><button type="button" data-pt="done"><i class="pte">✅ </i><span class="pts">처리 </span>완료</button><button type="button" data-pt="exp"><i class="pte">⏰ </i><span class="ptel">기한 </span>만료 <b id="ptE">0</b></button><button type="button" data-pt="send"><i class="pte">📝 </i><span class="pts">서류 </span>보내기</button></div>
   <div class="gcwarnp hide" id="gcWarnP" style="margin:8px 12px 0"></div>
@@ -1429,17 +1429,17 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       </div>
       <div class="mvfee hide" id="mvPreFee"><b>가입비 14,400원 · 유심비 6,600원</b> — 선불은 둘 다 <b>면제</b>로 서류에 나가요.</div>
       <div class="mvprev" id="mvPrev"></div>
-      <h3 style="font-size:15px;margin:16px 0 4px">손님 (카톡·MMS 보낼 번호, 연락처 저장 이름에 쓰여요 — 손님은 태블릿에서 이름을 쓰지 않아요)</h3>
+      <h3 style="font-size:15px;margin:16px 0 4px">고객 (카톡·MMS 보낼 번호, 연락처 저장 이름에 쓰여요 — 고객은 태블릿에서 이름을 쓰지 않아요)</h3>
       <div class="row">
-        <label>손님 이름<input id="mvN" maxlength="20" autocomplete="off"></label>
+        <label>고객 이름<input id="mvN" maxlength="20" autocomplete="off"></label>
         <label>휴대폰 번호<input id="mvPh" maxlength="13" inputmode="tel" autocomplete="off" placeholder="010-1234-5678"></label>
       </div>
       <div class="pwline">매장 비밀번호: <b id="pwStatM"></b><button class="btn sub" id="bPwM" type="button" style="min-height:38px;padding:6px 14px;font-size:15px">매장 비밀번호 설정</button><span style="color:#777">이름·번호는 매장 비밀번호로 암호화해서 보내요. 비밀번호가 없으면 태블릿에서 직원이 직접 넣어요.</span></div>
     </div>
     <div class="card pre kdev">
       <details id="preF">
-        <summary>3. 손님 정보 대신 입력 (선택 — 펼치기)</summary>
-        <div class="pwline">매장 비밀번호: <b id="pwStat"></b><button class="btn sub" id="bPw" style="min-height:38px;padding:6px 14px;font-size:15px">매장 비밀번호 설정</button><span style="color:#777">PC와 태블릿에 같은 비밀번호를 한 번씩 넣어 두면, 여기 적은 손님 정보가 암호화되어 태블릿에 채워져요.</span></div>
+        <summary>3. 고객 정보 대신 입력 (선택 — 펼치기)</summary>
+        <div class="pwline">매장 비밀번호: <b id="pwStat"></b><button class="btn sub" id="bPw" style="min-height:38px;padding:6px 14px;font-size:15px">매장 비밀번호 설정</button><span style="color:#777">PC와 태블릿에 같은 비밀번호를 한 번씩 넣어 두면, 여기 적은 고객 정보가 암호화되어 태블릿에 채워져요.</span></div>
         <fieldset id="preSet" disabled>
           <h3>판매자</h3>
           <div class="row">
@@ -1453,7 +1453,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
           </div>
           <h3>휴대폰 사용자</h3>
           <div class="row">
-            <label>판매자와<select id="pUs"><option value="">(손님이 선택)</option><option value="same">모두 같아요</option><option value="diff">다른 게 있어요</option></select></label>
+            <label>판매자와<select id="pUs"><option value="">(고객이 선택)</option><option value="same">모두 같아요</option><option value="diff">다른 게 있어요</option></select></label>
             <label>사용자 이름<input id="pUn" maxlength="20" autocomplete="off"></label>
             <label>사용자 생년월일<input id="pUb" maxlength="8" inputmode="numeric" autocomplete="off"></label>
             <label>사용자 연락처<input id="pUp" maxlength="13" inputmode="tel" autocomplete="off"></label>
@@ -1481,7 +1481,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <datalist id="dlRelH"><option>배우자</option><option>부모</option><option>자녀</option><option>형제·자매</option></datalist>
         <datalist id="dlWhy"><option>판매자 계좌 사용 불가</option></datalist>
         <datalist id="dlRelG"><option>부</option><option>모</option></datalist>
-        <div class="mode">대신 입력한 내용은 매장 비밀번호로 암호화(AES-GCM)해서 보내고, 태블릿에서만 풀려요. 손님은 태블릿에서 확인·동의·서명만 하면 돼요.</div>
+        <div class="mode">대신 입력한 내용은 매장 비밀번호로 암호화(AES-GCM)해서 보내고, 태블릿에서만 풀려요. 고객은 태블릿에서 확인·동의·서명만 하면 돼요.</div>
       </details>
     </div>
     <div class="card krest">
@@ -1494,24 +1494,24 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="rsrow"><b>고장 원인</b><span class="chips" id="rsSym" data-multi="1"></span><small>선택 · 여러 개 가능</small></div>
       <label class="rsfull"><span>증상 메모 <small>선택</small></span><input id="rsSx" maxlength="60" autocomplete="off" placeholder="예: 전원 안 켜짐, 액정 깨짐"></label>
       <div class="rsrow"><b>타 업체 수리</b><span class="chips" id="rsRep"></span></div>
-      <label class="rschip"><input type="checkbox" id="rsChip"> <b>레벨4 복구</b> <small class="nw">(칩오프)</small> <small><span class="nw">착수금이 있는 작업이면 체크</span> · <span class="nw">손님 화면·서류에</span> <span class="nw">착수금·성공보수 안내가 나와요</span></small></label>
+      <label class="rschip"><input type="checkbox" id="rsChip"> <b>레벨4 복구</b> <small class="nw">(칩오프)</small> <small><span class="nw">착수금이 있는 작업이면 체크</span> · <span class="nw">고객 화면·서류에</span> <span class="nw">착수금·성공보수 안내가 나와요</span></small></label>
       <label class="rsfull"><span>예상 비용 <small><span class="nw">숫자만 쓰면 '원'이 붙어요</span> · <span class="nw">글로 써도 돼요</span></small></span><input id="rsCost" maxlength="40" autocomplete="off" placeholder="예: 150000 또는 확인 후 안내"></label>
-      <h3 class="rsh3">손님 <small>선택 — 비우면 손님이 태블릿에서 적어요</small></h3>
+      <h3 class="rsh3">고객 <small>선택 — 비우면 고객이 태블릿에서 적어요</small></h3>
       <div class="row">
-        <label>손님 이름<input id="rsN" maxlength="20" autocomplete="off"></label>
+        <label>고객 이름<input id="rsN" maxlength="20" autocomplete="off"></label>
         <label>휴대폰 번호<input id="rsPh" maxlength="13" inputmode="tel" autocomplete="off" placeholder="010-1234-5678"></label>
       </div>
-      <div class="pwline">매장 비밀번호: <b id="pwStatR"></b><span style="color:#777"><span class="nw">이름·번호는</span> 매장 비밀번호로 암호화해서 보내요. <span class="nw">신청 내용(복구 항목·복원 매체·기존 단말)과</span> <span class="nw">진입 비밀번호(아이폰은 Apple ID)는</span> <span class="nw">손님이 태블릿에서 직접 적어요.</span> <span class="nw">진입 비밀번호·Apple ID는</span> <span class="nw">서류 이미지엔 안 나오고,</span> <span class="nw">처리함 [확인]으로만</span> <span class="nw">볼 수 있어요.</span></span></div>
+      <div class="pwline">매장 비밀번호: <b id="pwStatR"></b><span style="color:#777"><span class="nw">이름·번호는</span> 매장 비밀번호로 암호화해서 보내요. <span class="nw">신청 내용(복구 항목·복원 매체·기존 단말)과</span> <span class="nw">진입 비밀번호(아이폰은 Apple ID)는</span> <span class="nw">고객이 태블릿에서 직접 적어요.</span> <span class="nw">진입 비밀번호·Apple ID는</span> <span class="nw">서류 이미지엔 안 나오고,</span> <span class="nw">처리함 [확인]으로만</span> <span class="nw">볼 수 있어요.</span></span></div>
     </div>
     <div class="card ksale">
-      <h2>3. 주문 · 손님 · 결제</h2>
+      <h2>3. 주문 · 고객 · 결제</h2>
       <div class="slpayw slsow"><b>주문 방식</b><span class="chips" id="slSo"><button type="button" data-v="visit" class="on">방문 결제</button><button type="button" data-v="tel">전화 주문</button></span><small id="slSoH"></small></div>
       <div class="slship hide" id="slShip">
         <div class="slpayw"><b>발송 수단</b><span class="chips" id="slShipC"><button type="button" data-v="택배" class="on">택배</button><button type="button" data-v="퀵">퀵</button><button type="button" data-v="직접 수령">직접 수령</button></span></div>
         <label class="slinv"><span>송장번호 <small>선택 · 모르면 비워 두세요</small></span><input id="slInv" maxlength="30" autocomplete="off" inputmode="text" placeholder="예: 6894-1234-5678"></label>
       </div>
       <div class="row">
-        <label>손님 이름<input id="slN" maxlength="20" autocomplete="off"></label>
+        <label>고객 이름<input id="slN" maxlength="20" autocomplete="off"></label>
         <label>휴대폰 번호<input id="slPh" maxlength="13" inputmode="tel" autocomplete="off" placeholder="010-1234-5678"></label>
       </div>
       <div class="slpayw"><b>결제 방법</b> <small>여러 개 고를 수 있어요</small><span class="chips" id="slPay"><button type="button" data-v="현금">현금</button><button type="button" data-v="계좌이체">계좌이체</button><button type="button" data-v="카드">카드</button></span></div>
@@ -1528,17 +1528,17 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="row" id="sendRow" style="margin-top:14px">
         <button class="btn" id="bSend" style="font-size:20px;padding:14px 28px">태블릿으로 보내기</button>
         <button class="btn gray" id="bCancel">보낸 서류 취소</button>
-        <button class="btn sub" id="bHere">이 화면에서 손님 화면 미리보기</button>
+        <button class="btn sub" id="bHere">이 화면에서 고객 화면 미리보기</button>
         <button class="btn blue" id="bRemote" type="button" style="font-size:18px;padding:12px 22px">비대면 링크 만들기</button>
-        <label class="vchk" id="visitL" title="매장에 온 손님이 자기 폰으로 작성 (맡기고 간 손님·두 분 동시 방문) — 신분증은 매장 기준(중고폰 50만원 미만이면 없음), 비대면 혜택 없음"><input type="checkbox" id="visitChk"><span><b>매장 방문 손님</b> <small><span class="nw">손님 폰으로 작성</span> · <span class="nw">신분증은 매장 기준</span></small></span></label>
-        <div class="rcust" id="rCust"><span class="rcut"><b>링크 받을 손님</b> <small>(선택)</small></span><input id="rN" maxlength="20" autocomplete="off" placeholder="이름" aria-label="손님 이름"><input id="rPh" maxlength="13" inputmode="tel" autocomplete="off" placeholder="휴대폰 010-1234-5678" aria-label="손님 휴대폰 번호"><span class="rcuh">번호를 넣으면 업무폰에서 <span class="nw rcue">연락처 저장</span> · <span class="nw rcue">카톡·문자로 링크 보내기</span></span></div>
+        <label class="vchk" id="visitL" title="매장에 온 고객이 자기 폰으로 작성 (맡기고 간 고객·두 분 동시 방문) — 신분증은 매장 기준(중고폰 50만원 미만이면 없음), 비대면 혜택 없음"><input type="checkbox" id="visitChk"><span><b>매장 방문 고객</b> <small><span class="nw">고객 폰으로 작성</span> · <span class="nw">신분증은 매장 기준</span></small></span></label>
+        <div class="rcust" id="rCust"><span class="rcut"><b>링크 받을 고객</b> <small>(선택)</small></span><input id="rN" maxlength="20" autocomplete="off" placeholder="이름" aria-label="고객 이름"><input id="rPh" maxlength="13" inputmode="tel" autocomplete="off" placeholder="휴대폰 010-1234-5678" aria-label="고객 휴대폰 번호"><span class="rcuh">번호를 넣으면 업무폰에서 <span class="nw rcue">연락처 저장</span> · <span class="nw rcue">카톡·문자로 링크 보내기</span></span></div>
         <a class="btn sub" id="bTab" href="#tablet" target="semophone_tablet" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">태블릿 화면 새 창으로 열기</a>
       </div>
       <div class="warnbox hide" id="noProd"><span>제품 정보 없이 보냅니다. 계약서 제품 칸이 비어 있게 됩니다.</span><button class="btn" id="npY" type="button">그래도 보내기</button><button class="btn gray" id="npN" type="button">취소</button></div>
       <div class="row" style="margin-top:12px"><span class="stat" id="sStat">대기 중 — 보낸 서류 없음</span></div>
       <div class="msg" id="smsg"></div>
       <div class="rbox hide" id="rOut">
-        <b>비대면 링크가 만들어졌어요</b> <span style="font-size:13px;color:#555">— 손님 카톡방에 아래 문구를 그대로 붙여넣으세요. 링크는 한 번만 작성할 수 있고 48시간 뒤 닫혀요.</span>
+        <b>비대면 링크가 만들어졌어요</b> <span style="font-size:13px;color:#555">— 고객 카톡방에 아래 문구를 그대로 붙여넣으세요. 링크는 한 번만 작성할 수 있고 48시간 뒤 닫혀요.</span>
         <div class="lk" id="rLink"></div>
         <textarea id="rMsg" readonly></textarea>
         <div class="row" style="margin-top:6px"><button class="btn" id="rCopyMsg" type="button">카톡 문구 복사</button><button class="btn sub" id="rCopyLink" type="button">링크만 복사</button><button class="btn gray" id="rOutX" type="button">닫기</button></div>
@@ -1546,18 +1546,18 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     </div>
     <button type="button" class="rnew hide" id="rNew"></button>
     <div class="card" id="rCard">
-      <h2>작성 완료 서류 <small style="font-size:14px;color:#777;font-weight:400">매장 태블릿(대면)과 비대면 링크로 작성한 서류 — 여기서 손님께 보내고 계약서·신분증을 받아요 (이미지는 7일 뒤 지우고 목록은 남겨요)</small></h2>
-      <div class="rsrow" id="rSRow"><span class="rsbox"><input id="rQ" type="search" autocomplete="off" placeholder="🔍 이름·번호·모델·날짜"><button type="button" class="rsx hide" id="rQx" aria-label="지우기">×</button></span><button type="button" class="rsrst hide" id="rFReset">초기화</button><span class="gcwrap" id="gcWrap"><button type="button" class="gcchip" id="gcChip">구글 연락처</button><div class="gcpop hide" id="gcBar"><div class="gcph"><b>구글 연락처 자동 저장</b><button type="button" class="gcx" id="gcX" aria-label="닫기">×</button></div><div class="gct">상태: <b id="gcStat">꺼짐</b></div><div class="gcsub">켜 두면 작성 완료된 서류의 손님 번호를 이 기기에 연결된 구글 연락처에 자동으로 저장해요.</div><div class="gcb"><button class="btn sub" id="gcOn" type="button">연결하기</button><button class="btn hide" id="gcRe" type="button">다시 연결</button><button class="btn gray hide" id="gcOff" type="button">끊기</button></div><div class="gcmsg" id="gcMsg"></div></div></span></div>
+      <h2>작성 완료 서류 <small style="font-size:14px;color:#777;font-weight:400">매장 태블릿(대면)과 비대면 링크로 작성한 서류 — 여기서 고객님께 보내고 계약서·신분증을 받아요 (이미지는 7일 뒤 지우고 목록은 남겨요)</small></h2>
+      <div class="rsrow" id="rSRow"><span class="rsbox"><input id="rQ" type="search" autocomplete="off" placeholder="🔍 이름·번호·모델·날짜"><button type="button" class="rsx hide" id="rQx" aria-label="지우기">×</button></span><button type="button" class="rsrst hide" id="rFReset">초기화</button><span class="gcwrap" id="gcWrap"><button type="button" class="gcchip" id="gcChip">구글 연락처</button><div class="gcpop hide" id="gcBar"><div class="gcph"><b>구글 연락처 자동 저장</b><button type="button" class="gcx" id="gcX" aria-label="닫기">×</button></div><div class="gct">상태: <b id="gcStat">꺼짐</b></div><div class="gcsub">켜 두면 작성 완료된 서류의 고객 번호를 이 기기에 연결된 구글 연락처에 자동으로 저장해요.</div><div class="gcb"><button class="btn sub" id="gcOn" type="button">연결하기</button><button class="btn hide" id="gcRe" type="button">다시 연결</button><button class="btn gray hide" id="gcOff" type="button">끊기</button></div><div class="gcmsg" id="gcMsg"></div></div></span></div>
       <div class="rfil rchips" id="rFil"><button type="button" data-cf="face">대면 작성<b></b></button><button type="button" data-cf="rem">비대면 작성<b></b></button><button type="button" data-ck="used">중고폰<b></b></button><button type="button" data-ck="sealed">미해지폰<b></b></button><button type="button" data-ck="preact">가개통<b></b></button><button type="button" data-ck="unopened">자급제<b></b></button><button type="button" data-ck="sale">판매<b></b></button><button type="button" data-ck="open">개통<b></b></button><button type="button" data-ck="restore">복원<b></b></button><button type="button" class="tdel hide" id="bTestDel" data-x="1">🧪 테스트 건 모두 삭제</button></div>
       <div class="rfil" id="rFilP"><span class="rfl">처리</span><button type="button" class="on" data-p="">전체<b>0</b></button><button type="button" data-p="todo">처리할 서류<b>0</b></button><button type="button" data-p="done">처리 완료<b>0</b></button><button type="button" data-p="exp">기한 만료<b>0</b></button><button type="button" data-p="trash" class="ptr">🗑 휴지통<b>0</b></button></div>
       <div class="pwline" id="asBar" style="flex-wrap:wrap;gap:8px"><span>자동 저장: <b id="asStat">꺼짐</b></span><button class="btn sub" id="bAsPick" type="button" style="min-height:36px;padding:4px 12px;font-size:14px">저장 폴더 지정</button><button class="btn" id="bAsPerm" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">저장 폴더 다시 허용</button><button class="btn gray" id="bAsOff" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">끄기</button><button type="button" class="gclink" id="gcLink">구글 연락처 연결</button><small style="color:#888" id="asHint">작성 완료된 서류의 계약서·신분증을 지정한 폴더에 자동으로 저장해요 (이 페이지가 열려 있을 때)</small></div>
       <div class="msg" id="rMsgL"></div>
-      <table id="rList"><thead><tr><th>시각</th><th>서류</th><th>기기 · 금액</th><th>손님</th><th>상태</th><th>처리</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="7" style="color:#999">불러오는 중…</td></tr></tbody></table>
+      <table id="rList"><thead><tr><th>시각</th><th>서류</th><th>기기 · 금액</th><th>고객</th><th>상태</th><th>처리</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="7" style="color:#999">불러오는 중…</td></tr></tbody></table>
       <div id="pList"></div>
     </div>
     <div class="card" id="txBox">
       <details><summary style="cursor:pointer;font-size:18px;font-weight:800;padding:4px 0">✏️ 인사말·비대면 링크 문구 고치기 <small style="font-size:13px;color:#777;font-weight:400">— 모든 기기 공통</small></summary>
-      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 손님 이름(이름이 없으면 "{이름} 고객님!" 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{금액}</code> 입금 금액(매입 인사말)</div>
+      <div class="txhelp">바꿔 넣는 칸: <code>{이름}</code> 고객 이름(이름이 없으면 "{이름} 고객님!" 부분이 빠져요) · <code>{소개}</code> 아래 소개글 · <code>{링크}</code> 비대면 링크 · <code>{시간}</code> 링크 열려 있는 시간(48) · <code>{금액}</code> 입금 금액(매입 인사말)</div>
       <label class="txl">① 매입 인사말 (중고폰·미해지·가개통·자급제) <i id="txBuyL"></i><textarea id="txBuy" rows="10"></textarea></label>
       <label class="txl">② 판매 인사말 (판매 계약서 보낼 때) <i id="txSaleL"></i><textarea id="txSale" rows="10"></textarea></label>
       <label class="txl">③ 개통 인사말 (알뜰폰·선불폰) <i id="txOpenL"></i><textarea id="txOpen" rows="10"></textarea></label>
@@ -1568,11 +1568,11 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <pre class="txout hide" id="txOut"></pre>
       </details>
     </div>
-    <p style="font-size:13px;color:#777;word-break:keep-all">태블릿으로는 기기 정보(재고번호·펫네임·일련번호·IMEI·색상·금액·차감/특이사항, 거래일자, 담당자, 비고)를 보내요. '대신 입력'을 쓰면 손님 정보는 매장 비밀번호로 암호화되어 함께 가요. 손님 서명과 계약서 이미지는 태블릿 안에서만 만들어져요. 태블릿에 서류가 뜬 뒤 20분 안에 작성하지 않으면 자동으로 지워져요.</p>
+    <p style="font-size:13px;color:#777;word-break:keep-all">태블릿으로는 기기 정보(재고번호·펫네임·일련번호·IMEI·색상·금액·차감/특이사항, 거래일자, 담당자, 비고)를 보내요. '대신 입력'을 쓰면 고객 정보는 매장 비밀번호로 암호화되어 함께 가요. 고객 서명과 계약서 이미지는 태블릿 안에서만 만들어져요. 태블릿에 서류가 뜬 뒤 20분 안에 작성하지 않으면 자동으로 지워져요.</p>
   </div>
 </div>
 
-<!-- ========== 손님 화면 ========== -->
+<!-- ========== 고객 화면 ========== -->
 <div id="cust" class="hide">
   <div class="top"><b id="custTitle">세모폰 전자서류</b><small class="verTag" id="custVer" style="margin-left:8px;color:inherit"></small><span class="stw" style="display:inline-flex;align-items:center;white-space:nowrap"><span id="stepTxt"></span><button type="button" class="tghost" data-tghost aria-hidden="true" tabindex="-1"></button></span><span class="prog" id="prog"></span><a class="ttel" href="tel:01048375447" aria-label="세모폰 전화 문의 010-4837-5447">📞 <span class="ttx" data-t="hd_tel">전화 문의</span></a></div>
   <div class="tband hide" id="tBand">🧪 테스트 모드 — 실제 서류가 아니에요</div>
@@ -1666,7 +1666,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
         <input class="big" id="rName" autocomplete="off" maxlength="20" placeholder="홍길동"><div class="err"></div></div>
       <div class="fld" id="f_rphone"><div class="q"><span class="req">*</span><span data-t="r_phone"> 연락처 </span><small data-t="r_phone_s">복원이 끝나면 연락드려요</small></div>
         <input class="big" id="rPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-1234-5678"><div class="err"></div></div>
-      <!-- v5.28.1 신청 내용 — 손님이 고름 (직원이 미리 고른 건 골라진 채로 보이고 바꿀 수 있어요) -->
+      <!-- v5.28.1 신청 내용 — 고객이 고름 (직원이 미리 고른 건 골라진 채로 보이고 바꿀 수 있어요) -->
       <div class="h3 rsch"><span data-t="r_h_req">신청 내용 </span><small id="rsPreTip" class="hide" data-t="r_pretip">직원이 미리 선택한 항목도 바꿀 수 있어요</small></div>
       <div class="fld" id="f_rit"><div class="q"><span class="req">*</span><span data-t="r_it"> 복구 항목 </span><small data-t="r_it_s">여러 개 고를 수 있어요</small></div><div class="chips rsc" id="cRsIt"></div><div class="err"></div></div>
       <div class="fld" id="f_rmed"><div class="q" data-t="r_med">복원 매체 <span class="nw">(이메일 발송 불가)</span></div><div class="chips rsc" id="cRsMed"></div><div class="rsos hide" id="rsOsTip" data-t="r_os"><span class="nw">운영체제가 다르면</span> <span class="nw">작업 시간이 길어져</span><br class="p"> <span class="nw"><b>추가 비용 5만 원</b>이 발생해요.</span></div></div>
@@ -1749,7 +1749,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <p class="lead hwlead" data-t="h_lead">각 항목을 읽고 <b>동의</b>를 눌러 주세요.<br>맨 아래 칸에 <b>'확인'</b>이라고 한 번만 직접 작성해 주세요.</p>
       <div id="hwList"></div>
       <div id="mvStaff" class="staffbox hide">
-        <div class="sth">[직원] 손님 정보</div>
+        <div class="sth">[직원] 고객 정보</div>
         <div class="fld" id="f_mname"><div class="q"><span class="req">*</span><span data-t="i_name"> 성함</span></div><input class="big" id="mvNameT" autocomplete="off" maxlength="20"><div class="err"></div></div>
         <div class="fld" id="f_mphone"><div class="q"><span class="req">*</span><span data-t="i_phone"> 연락처</span> <small>서류를 보낼 번호</small></div><input class="big" id="mvPhoneT" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-1234-5678"><div class="err"></div></div>
       </div>
@@ -1802,7 +1802,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <div class="rdone" id="tDone"><div class="rd1">수고하셨습니다.</div><div class="rd2" id="tDone2">10분 안에 입금될 예정이에요.</div><div class="rd3" id="tDone3" data-t="done_reset">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div></div>
     <div class="rdone hide" id="rDone"><div class="rd1" data-t="done_thx">수고하셨습니다.</div><div class="rd2" data-t="done_buy">10분 안에 입금될 예정이에요.</div><div class="rd3" data-t="done_reset">초기화가 필요한 폰은 <span style="white-space:nowrap">초기화가 끝난 뒤</span> 입금돼요<span style="white-space:nowrap">(10분~1시간)</span></div><div class="rd3" data-t="done_r_doc">작성하신 계약서는<br>카톡이나 문자로 보내 드릴게요.</div><a class="tel" href="tel:01048375447">📞 문의 010-4837-5447</a></div>
     <div class="hide" id="paidBox" style="margin:14px 0 4px;padding:14px;border:2px solid var(--o);border-radius:14px;background:#fff7f1;text-align:center">
-      <div style="font-size:15px;color:#555;margin-bottom:8px">손님이 <b>문자로 입금 안내</b>를 원하셨어요</div>
+      <div style="font-size:15px;color:#555;margin-bottom:8px">고객이 <b>문자로 입금 안내</b>를 원하셨어요</div>
       <a class="btn" id="bPaid" href="#" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;font-size:20px;text-decoration:none">입금 완료 문자 보내기</a>
       <div style="font-size:14px;color:#777;margin-top:6px">입금한 뒤에 눌러 주세요</div>
       <button class="btn sub" id="bPaidCopy" type="button" style="min-height:38px;font-size:14px;padding:4px 14px;margin-top:8px">문구 복사</button>
@@ -1820,8 +1820,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <button class="btn sub" id="bGreet">인사말 보내기</button>
     </div>
     <div class="guide">
-      카톡·MMS 버튼을 누르면 손님 번호 <b id="outPhone" style="white-space:nowrap"></b>&nbsp;이(가) 자동으로 복사돼요.<br>
-      <b>카톡</b>: 공유창에서 카카오톡 선택 / 처음 손님이면 친구추가 → 연락처로 추가에 번호 붙여넣기<br>
+      카톡·MMS 버튼을 누르면 고객 번호 <b id="outPhone" style="white-space:nowrap"></b>&nbsp;이(가) 자동으로 복사돼요.<br>
+      <b>카톡</b>: 공유창에서 카카오톡 선택 / 처음 고객이면 친구추가 → 연락처로 추가에 번호 붙여넣기<br>
       <b>MMS</b>: 메시지 앱 선택 후 받는 사람에 번호 붙여넣기<br>
       <b>인사말</b>: 서류 이미지와 같이 보내져요. 카톡에서 인사말이 빠졌으면 [인사말 보내기]로 한 번 더 보내 주세요<br>
       <b>전화번호 저장</b>: 연락처 파일이 받아져요 (저장&nbsp;이름: <span id="outVcf"></span>). <span style="white-space:nowrap">알림·다운로드</span>에서 열면 연락처 저장 화면이 떠요
@@ -1921,7 +1921,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
   <div class="alb"><button class="btn gray" id="alClr" type="button" style="min-height:40px;padding:4px 14px">지우기</button><small id="alN" style="color:#999;align-self:center"></small></div>
 </div></div>
 <div class="modal hide" id="wmM"><div class="box wmbox"> <!-- v5.34.0 문구 관리 -->
-  <div class="wmtop"><b>✏️ 문구 관리</b><span class="wmsub">손님 화면의 작은 문구를 고쳐요. 저장하면 태블릿·손님 폰 화면에 바로 반영돼요.</span><button class="btn gray" id="wmX" type="button" style="min-height:38px;padding:4px 14px">닫기</button></div>
+  <div class="wmtop"><b>✏️ 문구 관리</b><span class="wmsub">고객 화면의 작은 문구를 고쳐요. 저장하면 태블릿·고객 폰 화면에 바로 반영돼요.</span><button class="btn gray" id="wmX" type="button" style="min-height:38px;padding:4px 14px">닫기</button></div>
   <div class="wmlock">🔒 계약·동의 문구는 Claude를 통해서만 수정 <small>(필수 안내사항·개인정보 동의·모든 동의 문구·계약서·신청서 조항·판매 안내 카드·금액 계산은 이 목록에 없어요)</small></div>
   <div class="wmg">
     <div class="wml"><input id="wmQ" type="search" autocomplete="off" placeholder="문구·화면 이름으로 찾기"><div id="wmList"></div></div>
@@ -2044,7 +2044,7 @@ function isRestore(k){return k==='restore';}
 /* v5.26: 판매 구매 내역서(서명·동의 없음, 보여 주기만) — sale_used=중고폰 판매, sale_new=새 폰(가개통·미개봉) 판매 */
 function isSale(k){return k==='sale_used'||k==='sale_new';}
 function isMv(k){return k==='mvno'||k==='prepaid';}
-/* v5.7 테스트 모드: 이 기기에 켜 두거나(PC·태블릿), PC가 테스트로 보낸 서류(t:1)면 손님 화면에 [예시로 채우기] */
+/* v5.7 테스트 모드: 이 기기에 켜 두거나(PC·태블릿), PC가 테스트로 보낸 서류(t:1)면 고객 화면에 [예시로 채우기] */
 var TEST=(function(){var K='semophone_test_v1';
   function dev(){try{return localStorage.getItem(K)==='1';}catch(e){return false;}}
   function set(v){try{if(v)localStorage.setItem(K,'1');else localStorage.removeItem(K);}catch(e){}ui();}
@@ -2113,7 +2113,7 @@ function exLine(t){return '<span class="ex">예)\u00a0'+t.split(/,\s*/).map(func
 function exSplit(t){var m=/\n예\)\s*([^\n]*)$/.exec(t);return m?{a:t.slice(0,m.index),x:m[1]}:{a:t,x:''};}
 /* v5.23.5: «…» = 의미 묶음(이 안에서는 줄을 바꾸지 않음) — 화면·계약서 모두 묶음 사이에서만 줄바꿈 */
 function nwc(h){return h.replace(/«([^«»]*)»/g,'<span class="nw">$1</span>');}
-/* ===== v5.34.0 문구 관리 — 손님 화면의 작은 문구를 직원 PC(✏️ 문구 관리)에서 고쳐요 (코드 수정·배포 없이)
+/* ===== v5.34.0 문구 관리 — 고객 화면의 작은 문구를 직원 PC(✏️ 문구 관리)에서 고쳐요 (코드 수정·배포 없이)
    TXT_DEF[키] = {w:화면 묶음, n:이름, t:기본 문구, max:글자 수 제한(좁은 칸), r:그리는 방식, sel:미리보기 자리}
      문구 형식: «…» = 한 줄로 붙어 다니는 묶음(편집기에선 [대괄호]) · \n = 줄바꿈(편집기에선 Enter) · *…* = 굵게
      r: 'h'(기본, HTML) · 'n'(안내 머리말 — 줄바꿈 그대로, pre-line) · 'p'(글자만 — 버튼·알림·오류, 묶음·굵게 효과 없음)
@@ -2164,12 +2164,12 @@ var TXT_DEF=(function(){var D={};
     ['done_thx','인사 (수고하셨습니다)','수고하셨습니다.',{sel:'#tDone .rd1'}],['done_thx_sale','인사 — 판매','구매해 주셔서 감사합니다.',m(P,{sel:'#tDone .rd1'})],
     ['done_buy','입금 안내 — 매입','10분 안에 입금될 예정이에요.',{sel:'#tDone2'}],['done_reset','초기화 폰 입금 안내'],['done_sale','완료 안내 — 판매','계약서는 카톡이나 문자로 보내 드릴게요.',{sel:'#tDone2'}],
     ['done_mv','완료 안내 — 개통','개통 서류를 보내 드릴게요.',{sel:'#tDone2'}],['done_rs','완료 안내 — 복원','복원이 끝나면 연락드릴게요.',{sel:'#tDone2'}],
-    ['done_r_doc','완료 — 계약서 발송 안내(손님 폰)'],['done_sale2','완료 — 계약서 발송 안내(판매)'],['done_new','처음 화면으로 버튼','처음 화면으로',m(P,{max:12,sel:'#bNew'})]]);
-  a('id',[['cam_h_r','촬영 제목(손님 폰)','신분증 촬영',m(P,{max:16,sel:'#camHd'})],['cam_txt','촬영 안내'],['cam_wait','카메라 켜는 중','카메라를 켜는 중…',m(P,{sel:'#camWait'})],['cam_tip','흐릴 때 안내'],
-    ['cam_pick','사진첩에서 고르기 버튼',null,{max:12}],['cam_nat','기본 카메라 버튼',null,{max:12}],['cam_shot','촬영 버튼',null,{max:6}],['cr_h_r','테두리 맞추기 제목(손님 폰)','신분증 테두리에 맞추기',m(P,{max:16,sel:'#crHd'})],
-    ['cr_tip','테두리 맞추기 안내'],['cr_rot','돌리기 버튼',null,{max:8}],['id_h_r','가리기 제목(손님 폰)','신분증 사진 가리기',m(P,{max:16,sel:'#idHd'})],['id_g1','가리기 안내'],['id_pv_q','저장 미리보기 제목'],
-    ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 올리기 버튼(손님 폰)','이대로 올리기',m(P,{max:10,sel:'#idOk'})],
-    ['id_btn_r','신분증 올리기 버튼(손님 폰)','신분증 사진 올리기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 올리기 버튼(손님 폰)','다시 올리기',m(P,{max:12,sel:'#bIdCam'})]]);
+    ['done_r_doc','완료 — 계약서 발송 안내(고객 폰)'],['done_sale2','완료 — 계약서 발송 안내(판매)'],['done_new','처음 화면으로 버튼','처음 화면으로',m(P,{max:12,sel:'#bNew'})]]);
+  a('id',[['cam_h_r','촬영 제목(고객 폰)','신분증 촬영',m(P,{max:16,sel:'#camHd'})],['cam_txt','촬영 안내'],['cam_wait','카메라 켜는 중','카메라를 켜는 중…',m(P,{sel:'#camWait'})],['cam_tip','흐릴 때 안내'],
+    ['cam_pick','사진첩에서 고르기 버튼',null,{max:12}],['cam_nat','기본 카메라 버튼',null,{max:12}],['cam_shot','촬영 버튼',null,{max:6}],['cr_h_r','테두리 맞추기 제목(고객 폰)','신분증 테두리에 맞추기',m(P,{max:16,sel:'#crHd'})],
+    ['cr_tip','테두리 맞추기 안내'],['cr_rot','돌리기 버튼',null,{max:8}],['id_h_r','가리기 제목(고객 폰)','신분증 사진 가리기',m(P,{max:16,sel:'#idHd'})],['id_g1','가리기 안내'],['id_pv_q','저장 미리보기 제목'],
+    ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 올리기 버튼(고객 폰)','이대로 올리기',m(P,{max:10,sel:'#idOk'})],
+    ['id_btn_r','신분증 올리기 버튼(고객 폰)','신분증 사진 올리기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 올리기 버튼(고객 폰)','다시 올리기',m(P,{max:12,sel:'#bIdCam'})]]);
   a('err',[['e_name','성함 비었음','성함을 작성해 주세요',ER],['e_birth','생년월일 비었음','생년월일을 작성해 주세요',ER],['e_birth_fmt','생년월일 잘못','6자리(예: 900101) 또는 8자리로 바르게 작성해 주세요',ER],
     ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','휴대폰 번호 비었음','휴대폰 번호를 작성해 주세요',ER],['e_phone_fmt','휴대폰 번호 덜 적음','휴대폰 번호를 끝까지 작성해 주세요',ER],
     ['e_us','사용자 같나요 안 고름','둘 중 하나를 선택해 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 작성해 주세요 (모두 같으면 위에서 [모두 같아요])',ER],
@@ -2177,7 +2177,7 @@ var TXT_DEF=(function(){var D={};
     ['e_urel','사용자 관계 안 고름','판매자와의 관계를 선택해 주세요',ER],['e_bank','은행 안 고름','은행을 선택해 주세요',ER],['e_dep','입금 확인 안 고름','입금 확인하고 가실지 선택해 주세요',ER],
     ['e_acct','계좌번호 비었음','계좌번호를 작성해 주세요',ER],['e_acct_fmt','계좌번호 덜 적음','계좌번호를 끝까지 작성해 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 작성해 주세요',ER],
     ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
-    ['e_idph_r','신분증 안 올림(손님 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
+    ['e_idph_r','신분증 안 올림(고객 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
     ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
     ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 작성해 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
     ['e_lpat','패턴 없음','패턴을 그리거나 번호로 작성해 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 작성해 주세요',ER],
@@ -2185,7 +2185,7 @@ var TXT_DEF=(function(){var D={};
     ['esum_empty','아래 빨간 줄 — 빈 칸','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
   a('toast',[['t_first','첫 단계에서 이전','첫 단계예요',TS],['t_missing','빈 항목 남음','입력하지 않은 항목이 있어요',TS],['t_timeout','시간 초과로 지움','시간이 지나 입력한 내용을 모두 지웠어요',TS],
     ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영 실패 — 다시 찍어 주세요',TS],
-    ['t_small','사진 작음','사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본 카메라로 찍기]를 이용해 주세요',TS],['t_id_r','신분증 첨부됨(손님 폰)','신분증 사진을 첨부했어요 (주민번호 뒷자리 가림)',TS],
+    ['t_small','사진 작음','사진이 작아 흐릴 수 있어요. 조금 더 가까이 찍거나 [기본 카메라로 찍기]를 이용해 주세요',TS],['t_id_r','신분증 첨부됨(고객 폰)','신분증 사진을 첨부했어요 (주민번호 뒷자리 가림)',TS],
     ['t_photodel','사진 삭제','사진을 삭제했어요',TS],['t_newdoc','새 서류 도착 ({종류}=서류 종류)','새 서류가 도착했어요 ({종류})',TS]]);
   return D;})();
 var TXT_PV=null; /* 편집기 미리보기 중인 값 {k,v} — 미리보기 그릴 때만 잠깐 */
@@ -2283,7 +2283,7 @@ NOTICES.restore=[
   {r:1,t:'«업체에서 고객님 데이터를» «절대 삭제·수정하지 않으며,»\n«작업 전 데이터의» «상태 및 보유 여부는» «확인이 어렵습니다.»'},
   {r:1,t:'«원하는 데이터를» «획득하지 못한 사유로»\n«서비스 철회는» «절대 불가능합니다.»'},
   {r:1,t:'«기기를 분해하면서» «후면유리, 서브액정 등»\n«관련 부품이» «파손될 수 있습니다.»'},
-  {r:1,t:'«카카오톡을 다른 기기에» «로그인했을 경우» «대화 내용 복원이 불가합니다.»',pt:'«카카오톡을 다른 기기에 로그인했을 경우 대화 내용 복원이 불가합니다.»'}]; /* v5.33.5 손님 필수 확인 (물리 복구 안내 문장은 뺌) */
+  {r:1,t:'«카카오톡을 다른 기기에» «로그인했을 경우» «대화 내용 복원이 불가합니다.»',pt:'«카카오톡을 다른 기기에 로그인했을 경우 대화 내용 복원이 불가합니다.»'}]; /* v5.33.5 고객 필수 확인 (물리 복구 안내 문장은 뺌) */
 /* 직원이 PC에서 고르는 칸 (시트 '단말기 정보'·'신청 내용') */
 var RS_SYM=['파손','침수','전원 불량','기타'],RS_REP=['없음','있음'],RS_IT=['전체','기본','카카오톡','보안폴더(비용 추가)'],RS_MED=['다른 폰(아이폰)','다른 폰(안드로이드)','SD 메모리','USB','휴대폰 임대','메모리 임대'],RS_OLD=['초기화 후 매입','초기화 후 반송','초기화 없이 반송'];
 var RS_KEYS={sym:RS_SYM,it:RS_IT},RS_ONE={rep:RS_REP,med:RS_MED,old:RS_OLD};
@@ -2297,7 +2297,7 @@ function rsClean(o){if(!o||typeof o!=='object')return null;var r={};
 var RS_FREE='«복구에 실패하면» «비용은 0원이에요.»',RS_CHIP='«레벨4 복구는 착수금이 있으며,» «성공 시 성공보수가 추가 청구됩니다.»'; /* v5.33.5 레벨4 체크 때만 (안 체크면 레벨4 문구 없음) */
 function rsWon(v){v=String(v||'').trim();return /^\d[\d,]*$/.test(v)?won(digits(v))+'원':v;}
 function isIphoneName(n){return /아이폰|iphone|(^|[^a-z0-9])i\d+/i.test(String(n||''));} /* v5.33.5 직접 쓴 이름(아이폰 12 미니·iPhone 15·i15)도 */
-var RS_APW='«복원이 끝나면» «비밀번호 변경을» «권장합니다.»'; /* v5.33.6 손님 화면은 Apple 빼고 ID */
+var RS_APW='«복원이 끝나면» «비밀번호 변경을» «권장합니다.»'; /* v5.33.6 고객 화면은 Apple 빼고 ID */
 function rsIcWhy(){return '<b>'+TH('ic_why1')+'</b><br>'+TH('ic_why2');} /* v5.34.0 문구 관리 (기본: «계정을 모르면» «데이터 복원이 불가능합니다.» / «App Store에서 앱을 다운받을 때» «사용하는 아이디와 비밀번호입니다.») */ /* v5.33.1 아이폰만 — Apple ID 칸 아래·서류 이미지 */
 /* v5.28.2 복원 매체 — 다른 폰(아이폰/안드로이드). 원래 폰 OS는 모델명으로: 아이폰·iPhone·i15 같은 이름 = iOS, 나머지 = 안드로이드 */
 function rsMedLbl(v){return v==='타 휴대폰'?'다른 폰':v;}
@@ -2332,7 +2332,7 @@ function d14(){var d=tradeDate();d=new Date(d.getFullYear(),d.getMonth(),d.getDa
 function d14fill(h){return h.replace('{D14}','<br><b class="d14">('+d14()+'까지)</b>');}
 function parseYmd(s){var m=/^(\d{4})-?(\d{2})-?(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):new Date();}
 function digits(s){return String(s||'').replace(/\D/g,'');}
-/* ===== v4.2: 한글 줄바꿈 다듬기 — 손님 화면 글자에 줄바꿈 금지 공백( )을 넣어
+/* ===== v4.2: 한글 줄바꿈 다듬기 — 고객 화면 글자에 줄바꿈 금지 공백( )을 넣어
    ① 문장 끝 짧은 단어가 혼자 다음 줄로 떨어지지 않게 ② '할 수 없어요'·'10분 안팎' 같은 묶음이 쪼개지지 않게 */
 var KO_NB=' ';
 function koGlue(t){
@@ -2373,7 +2373,7 @@ function koWatch(){
   var mo2=new MutationObserver(function(ms){ms.forEach(function(m){for(var i=0;i<m.addedNodes.length;i++){var a=m.addedNodes[i];if(a.nodeType===1&&a.classList.contains('toast'))koWalk(a);}});});
   mo2.observe(document.body,{childList:true});}
 function toast(t,ms,cu){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e);},ms||2600);
-  try{if(cu!==false&&typeof aLogToast==='function')aLogToast(t,cu);}catch(x){}} /* v5.30: 중요한 알림(실패·규칙·자동 저장)은 알림 내역에 (cu = 관련 손님) */
+  try{if(cu!==false&&typeof aLogToast==='function')aLogToast(t,cu);}catch(x){}} /* v5.30: 중요한 알림(실패·규칙·자동 저장)은 알림 내역에 (cu = 관련 고객) */
 function confirmBox(t,cb,yes,html){if(html)$('cfmT').innerHTML=t;else $('cfmT').textContent=t;$('cfmY').textContent=yes||'지우기';$('cfm').classList.remove('hide');$('cfmY').onclick=function(){$('cfm').classList.add('hide');cb();};$('cfmN').onclick=function(){$('cfm').classList.add('hide');};}
 function fmtPhone(v){v=String(v||'').replace(/\D/g,'').slice(0,11);if(v.length<4)return v;if(/^02/.test(v)){if(v.length<6)return v.slice(0,2)+'-'+v.slice(2);if(v.length<10)return v.slice(0,2)+'-'+v.slice(2,5)+'-'+v.slice(5);return v.slice(0,2)+'-'+v.slice(2,6)+'-'+v.slice(6,10);}if(v.length<8)return v.slice(0,3)+'-'+v.slice(3);if(v.length===10&&!/^010/.test(v))return v.slice(0,3)+'-'+v.slice(3,6)+'-'+v.slice(6);return v.slice(0,3)+'-'+v.slice(3,7)+'-'+v.slice(7);}
 function vMobile(p){return /^01\d-\d{3,4}-\d{4}$/.test(p||'');}
@@ -2449,7 +2449,7 @@ var FA=(function(){
 /* ---------- 전달 계층 (transport) ----------
    JSON 하나만 오가요: {id, ts, d(거래일), m(담당), r(비고), p:[[재고번호,펫네임,일련번호,IMEI,IMEI2,색상,실매입가,차감항목,특이사항],...], x?(암호화된 대신입력), st?('done'|'timeout'),
      k?(서류 종류 sealed|mvno), sd?·sa?(미개봉: 확정기변 기한·차액), mc?·mp?·mj?·mu?(알뜰폰: 통신사·요금제·가입비 면제·유심비 면제)}
-   최상위에 name 키는 절대 넣지 않아요(보안규칙). 손님 서명·계약서 이미지는 전송하지 않아요. */
+   최상위에 name 키는 절대 넣지 않아요(보안규칙). 고객 서명·계약서 이미지는 전송하지 않아요. */
 var Transport=(function(){
   var base=(FIREBASE_DB_URL||'').replace(/\/+$/,''),LS='semophone_pending_v1';
   var url=base?base+'/'+FIREBASE_PATH+'.json':'';
@@ -2525,7 +2525,7 @@ var Transport=(function(){
     setInterval(function(){if(!useES&&document.hidden)return;poll();},useES?5000:3000);poll();
     document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});window.addEventListener('focus',poll); /* v5.24.9: 창을 다시 보면 바로 확인 */
   }
-  /* v3.0: 태블릿 상태 {k(서류 종류), s(단계), ts} — 손님 개인정보는 넣지 않아요 */
+  /* v3.0: 태블릿 상태 {k(서류 종류), s(단계), ts} — 고객 개인정보는 넣지 않아요 */
   var surl=base?base+'/'+FIREBASE_PATH+'_status.json':'',LSS='semophone_tabstat_v1';
   function putStatus(o){
     if(!surl){try{localStorage.setItem(LSS,JSON.stringify(o));}catch(e){}return Promise.resolve(true);}
@@ -2557,7 +2557,7 @@ var KC=(function(){
 })();
 var RT=(function(){
   var base=(FIREBASE_DB_URL||'').replace(/\/+$/,'');
-  var mp=base+'/'+FIREBASE_PATH+'_remote',fp=base+'/'+FIREBASE_PATH+'_rfile',kp=base+'/'+FIREBASE_PATH+'_rkey',lp=base+'/'+FIREBASE_PATH+'_lock'; /* v5.28: _lock/<토큰> = {e(매장 비밀번호로 암호화한 잠금 정보), ts} — 직원만 읽기·지우기, 태블릿은 새로 쓰기만 */ /* v5.18: kw는 직원 전용 _rkey에 (손님은 못 읽음) */
+  var mp=base+'/'+FIREBASE_PATH+'_remote',fp=base+'/'+FIREBASE_PATH+'_rfile',kp=base+'/'+FIREBASE_PATH+'_rkey',lp=base+'/'+FIREBASE_PATH+'_lock'; /* v5.28: _lock/<토큰> = {e(매장 비밀번호로 암호화한 잠금 정보), ts} — 직원만 읽기·지우기, 태블릿은 새로 쓰기만 */ /* v5.18: kw는 직원 전용 _rkey에 (고객은 못 읽음) */
   function j(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
   function req(u,m,body){return FA.afetch(u,{method:m,cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(j);}
   return {
@@ -2589,7 +2589,7 @@ var STAFF_EMAILS=['leeyongmin@phonebuyphone.com','choisujin@phonebuyphone.com','
 function isStaffAcct(){if(!FA.on)return true;var u=FA.user();return !!u&&STAFF_EMAILS.indexOf(String(u.email||'').toLowerCase())>=0;}
 function okTok(t){return /^[A-Za-z0-9_-]{16,64}$/.test(String(t||''));}
 function isRemoteUrl(){return /^#r=[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{20,}$/.test(location.hash);}
-var isRemote=false,isVisit=false,remoteTok='',remoteKey=null,remoteIdBlob=null,faceIdBlob=null; /* v5.25.12: isVisit = 매장 방문 손님(손님 폰으로 작성 — 맡김·동시 방문, v5.26.5 이름 바꿈) — 신분증은 매장 규칙 */
+var isRemote=false,isVisit=false,remoteTok='',remoteKey=null,remoteIdBlob=null,faceIdBlob=null; /* v5.25.12: isVisit = 매장 방문 고객(고객 폰으로 작성 — 맡김·동시 방문, v5.26.5 이름 바꿈) — 신분증은 매장 규칙 */
 
 /* ---------- 상태 판단 ---------- */
 function tradeDate(){return parseYmd(D&&D.d);}
@@ -2613,7 +2613,7 @@ var BIG=500000;
 function idAlways(k){return k==='unopened'||k==='preact'||k==='sealed';}
 function isBig(){return !!D&&(idAlways(KIND)||total(D.p)>=BIG);}
 /* v4.2: 비대면(매입)은 금액과 상관없이 신분증 필수, 매장 태블릿은 50만원 이상만 */
-function needId(){return isRemote&&!isVisit?!isMv(KIND):isBig();} /* v5.25.12: 매장 방문 손님 링크는 매장 기준(isBig) */
+function needId(){return isRemote&&!isVisit?!isMv(KIND):isBig();} /* v5.25.12: 매장 방문 고객 링크는 매장 기준(isBig) */
 
 /* ---------- 계약서 HTML (세로 길이 자동) ---------- */
 function ck(on){return on?'●':'○';}
@@ -2677,7 +2677,7 @@ function contractUsed(D,c,sig,stamp,kk){var F=FT(kk),sealed=!!F.S;
      (F.own?'<td class="k"><s>*</s> 구매처</td><td class="ck" style="font-size:11.5px">'+BUY.map(function(x){return ck(c.buy===x)+' '+x;}).join('&nbsp;&nbsp; ')+'</td>':'')+'</tr>':'')+
    '<tr><td class="k"><s>*</s> 입금 계좌</td><td class="v"><span class="gray">은행</span> '+esc(bank)+'</td><td class="k">계좌번호</td><td class="v">'+esc(c.acct||'')+'</td></tr>'+
    '<tr><td class="k"><s>*</s> 예금주</td><td class="v">'+esc(hold.name)+'</td><td class="k">예금주 구분</td><td class="v2">'+holdKind+'</td></tr>'+
-   '<tr class="note">'+payNote+'<td colspan="2" style="color:#333;font-size:11px">입금 확인 :&nbsp; '+(isRemote?(isVisit?'매장 방문(손님 폰으로 작성) — 서류 확인 후 송금':'비대면 거래 — 서류 확인 후 송금'):ck(c.dep==='wait')+' '+esc(TP('c_dep_wait'))+'&nbsp;&nbsp;&nbsp; '+ck(c.dep==='sms')+' '+esc(TP('c_dep_sms')))+'</td></tr>'+
+   '<tr class="note">'+payNote+'<td colspan="2" style="color:#333;font-size:11px">입금 확인 :&nbsp; '+(isRemote?(isVisit?'매장 방문(고객 폰으로 작성) — 서류 확인 후 송금':'비대면 거래 — 서류 확인 후 송금'):ck(c.dep==='wait')+' '+esc(TP('c_dep_wait'))+'&nbsp;&nbsp;&nbsp; '+ck(c.dep==='sms')+' '+esc(TP('c_dep_sms')))+'</td></tr>'+
    '</table></div></div>';
   // 휴대폰 사용자
   var same='<span class="sm">판매자와 동일</span>';
@@ -2849,12 +2849,12 @@ function contractSale(D,c,stamp){
    (dcs?'<tr class="tot stot"><td class="stl"><b>합계</b> &nbsp;<span class="nw">수량 '+it.length+'대</span><span class="stsum"><span class="nw"><i>출고가 합계</i> '+won(tot-dcs)+'원</span> <span class="nw sdc"><i>할인 합계</i> '+wonS(dcs)+'</span></span></td><td class="big2"><div class="spl sfin"><i>최종 판매가 합계</i></div><div class="sp2">'+won(tot)+'원</div></td></tr>'
      :'<tr class="tot"><td class="stl"><b>합계</b> &nbsp;<span class="nw">수량 '+it.length+'대</span></td><td class="big2">'+won(tot)+'원</td></tr>')+
    '</table></div></div>';
-  H+=saleDueHTML(D,c,it); /* v5.31 교환·환불·A/S 기한(날짜) + 손님 확인 */
+  H+=saleDueHTML(D,c,it); /* v5.31 교환·환불·A/S 기한(날짜) + 고객 확인 */
   H+='<div class="sec"><div class="lb">구입<br>안내</div><div class="bd slg">'+saleGuideHTML(D.k)+'</div></div>'; /* v5.29 */
   H+=buyerKV(D.m,'판매자<br>정보');
   H+='<div class="ft"><span>폰바이폰(세모폰) &nbsp;|&nbsp; 인천 부평구 체육관로 18, 대경프라자 403호 &nbsp;|&nbsp; T. 010-4837-5447 &nbsp;|&nbsp; 사업자 499-51-00124</span><span><b>판매 담당 '+esc(D.m||'______')+'</b></span></div></div>';
   return H;}
-/* v5.31 구매 내역서 이미지 — 기한 안내(교환·환불·기기별 A/S·소모품) + 손님 확인(태블릿 체크 시각) / 전화 주문은 '안내 발송' (확인 표시 없음) */
+/* v5.31 구매 내역서 이미지 — 기한 안내(교환·환불·기기별 A/S·소모품) + 고객 확인(태블릿 체크 시각) / 전화 주문은 '안내 발송' (확인 표시 없음) */
 var SAG=[['agS1','교환·환불'],['agS2','A/S·보증'],['agS3','유심'],['agS4','기타 안내']]; /* v5.31.2 카드 4장 */
 var SAG_OLD=[['agS1','교환·환불 기한'],['agS2','A/S 기한'],['agS3','구입 안내']]; /* v5.31.0~1에 만든 서류 다시 그릴 때 */
 /* v5.31 판매 완료 서류 이름 — 매입 계약서('중고폰 매매계약서')와 헷갈리지 않게 '(판매)' */
@@ -2879,7 +2879,7 @@ function saleDueHTML(D,c,it){var k=D.k,many=it.length>1,bat=saleBatD(D,it);
     '<tr><td class="k">교환·환불</td><td class="v3"><span class="sdv">'+sgTx(rfTxt(D))+'</span></td></tr>'+ /* v5.33.3 불량·단순 변심 설명은 아래 구입 안내에 있어 뺌 — 날짜만 */
     '<tr><td class="k">'+(k==='sale_new'?'보증 수리':'무상 A/S')+'</td><td class="v3">'+as+'</td></tr>'+
     (bat?'<tr><td class="k">소모품</td><td class="v3"><span class="sdv">'+sgTx('«배터리·S펜 등 1개월» → «*'+dateKoW(bat)+'까지*»')+'</span></td></tr>':'');
-  /* v5.33.3 '손님 동의' 줄(체크·태블릿에서 동의 / 전화 주문 동의 미수령) 서류 이미지에서 뺌 — 태블릿 ② 안내·동의 체크와 기록(agSAt)은 그대로 */
+  /* v5.33.3 '고객 동의' 줄(체크·태블릿에서 동의 / 전화 주문 동의 미수령) 서류 이미지에서 뺌 — 태블릿 ② 안내·동의 체크와 기록(agSAt)은 그대로 */
   return H+'</table></div></div>';}
 function renderReceipt(){var el=$('rcBox');if(!el)return;
   if(!D){el.innerHTML='<div class="pvwait"><b style="color:var(--o)">구매 내역을 기다리고 있어요</b><br>직원이 PC에서 보내면<br>이 화면에 구매 내역서가 표시돼요.</div>';return;}
@@ -2933,14 +2933,14 @@ function rsCk(all,sel){sel=sel==null?'':sel;var multi=typeof sel!=='string';retu
 function rsItTxt(x){return String(x).replace(/\s*\(비용 ?추가\)$/,'');} /* v5.33.5 요약·서류 이미지엔 '보안폴더'만 (비용 추가는 고르는 칩에만) */
 function rsNtOk(){try{return Object.keys(FLD).every(function(k){var f=FLD[k];return f.s!=='notice'||!vis(k)||!f.chk();});}catch(e){return false;}} /* v5.33.11 필수 안내사항 동의 = 1단계 확인 완료 */
 function contractRestore(D,c,sig,stamp){
-  var d=parseYmd(D.d),rs=rsView(D,c),dv=rsDev(D),ip=isIphoneName(dv.name); /* v5.28.1: 신청 내용은 손님이 고른 값 */
+  var d=parseYmd(D.d),rs=rsView(D,c),dv=rsDev(D),ip=isIphoneName(dv.name); /* v5.28.1: 신청 내용은 고객이 고른 값 */
   var H='<div class="pg rsp">'+headHTML('데이터 복원 신청서',stamp);
   H+='<div class="sec"><div class="lb">단말기<br>정보</div><div class="bd"><table class="kv"><colgroup><col style="width:96px"><col style="width:250px"><col style="width:86px"><col></colgroup>'+
    '<tr><td class="k">모델명</td><td class="v">'+esc(dv.name)+'</td><td class="k">색상</td><td class="v">'+esc(dv.color)+'</td></tr>'+
    '<tr><td class="k">일련번호</td><td class="v">'+esc(dv.sn)+'</td><td class="k">타 업체 수리</td><td class="ck">'+rsCk(RS_REP,rs.rep||'')+'</td></tr>'+
    '<tr><td class="k">고장 원인</td><td colspan="3" class="ck">'+rsCk(RS_SYM,rs.sym||[])+(rs.sx?'&nbsp;&nbsp;&nbsp; <span class="gray">증상</span> '+segNw(rs.sx,14):'')+'</td></tr>'+
    '</table></div></div>';
-  /* v5.33.5 손님용 서류 이미지엔 진입 비밀번호 줄 자체를 안 넣어요 (직원은 처리함 🔒로만 확인, Apple ID 변경 권장은 태블릿에만) */
+  /* v5.33.5 고객용 서류 이미지엔 진입 비밀번호 줄 자체를 안 넣어요 (직원은 처리함 🔒로만 확인, Apple ID 변경 권장은 태블릿에만) */
   H+='<div class="sec"><div class="lb">신청<br>내용</div><div class="bd"><table class="kv"><colgroup><col style="width:96px"><col></colgroup>'+
    '<tr><td class="k">복구 항목</td><td class="ck">'+rsCk(RS_IT,rs.it||[])+'</td></tr>'+
    '<tr><td class="k">복원 매체</td><td class="ck">'+(rs.med==='타 휴대폰'?rsCk(['다른 폰'].concat(RS_MED.slice(2)),'다른 폰'):rsCk(RS_MED,rs.med||''))+(rsOsDiff(dv.name,rs.med)?'<br><b class="nw" style="color:#111">'+esc(RS_OS_NOTE)+'</b>':'')+'</td></tr>'+ /* v5.28.2: 칸이 넘치지 않게 2줄 */
@@ -3196,10 +3196,10 @@ function payload(){var o={id:Date.now().toString(36)+Math.random().toString(36).
   return o;}
 /* v5.28 복원 — 직원 칩(여러 개/하나) 읽기·쓰기 */
 function rsChipVals(id){return [].filter.call($(id).children,function(b){return b.classList.contains('on');}).map(function(b){return b.getAttribute('data-v');});}
-function rsCollect(){return rsClean({sym:rsChipVals('rsSym'),rep:rsChipVals('rsRep')[0]||'',sx:$('rsSx').value,cost:$('rsCost').value,chip:$('rsChip').checked})||{};} /* v5.33.1: 복구 항목·복원 매체·기존 단말은 PC에 없음 — 손님만 태블릿에서 골라요 */
+function rsCollect(){return rsClean({sym:rsChipVals('rsSym'),rep:rsChipVals('rsRep')[0]||'',sx:$('rsSx').value,cost:$('rsCost').value,chip:$('rsChip').checked})||{};} /* v5.33.1: 복구 항목·복원 매체·기존 단말은 PC에 없음 — 고객만 태블릿에서 골라요 */
 function collectPreR(){var n=$('rsN').value.trim(),ph=$('rsPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
 function collectPreM(){var n=$('mvN').value.trim(),ph=$('mvPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
-/* v5.26 판매: 손님 이름·번호(암호화해서 x로) · 결제 방법 칩(여러 개) */
+/* v5.26 판매: 고객 이름·번호(암호화해서 x로) · 결제 방법 칩(여러 개) */
 function collectPreS(){var n=$('slN').value.trim(),ph=$('slPh').value.trim();return n||ph?{n:n,ph:ph}:null;}
 function salePays(){return [].filter.call($('slPay').children,function(b){return b.classList.contains('on');}).map(function(b){return b.getAttribute('data-v');});}
 function payTxt(a){return (a||[]).filter(function(x){return PAYS.indexOf(x)>=0;}).join(' · ');}
@@ -3207,10 +3207,10 @@ function payTxt(a){return (a||[]).filter(function(x){return PAYS.indexOf(x)>=0;}
 function soMode(){var b=$('slSo')&&$('slSo').querySelector('.on');return b?b.getAttribute('data-v'):'visit';}
 function soShip(){var b=$('slShipC')&&$('slShipC').querySelector('.on');return b?b.getAttribute('data-v'):'택배';}
 function soUi(){if(!$('slSo'))return;var tel=isSale(SK)&&soMode()==='tel';$('staff').classList.toggle('sotel',tel);show('slShip',tel);
-  $('slSoH').innerHTML=tel?'<span class="nw">손님이 매장에 없어요</span> · <span class="nw">태블릿 없이 바로 판매 계약서를 만들어</span> <span class="nw">업무폰 처리함(비대면 작성)으로 보내요</span>':'<span class="nw">손님이 매장에 있어요</span> · <span class="nw">태블릿으로 보내요</span>';
+  $('slSoH').innerHTML=tel?'<span class="nw">고객이 매장에 없어요</span> · <span class="nw">태블릿 없이 바로 판매 계약서를 만들어</span> <span class="nw">업무폰 처리함(비대면 작성)으로 보내요</span>':'<span class="nw">고객이 매장에 있어요</span> · <span class="nw">태블릿으로 보내요</span>';
   var b=$('bSend');if(b&&!b.disabled)b.textContent=tel?'판매 계약서 만들기':'태블릿으로 보내기';}
 function soReset(){if(!$('slSo'))return;[].forEach.call($('slSo').children,function(x,i){x.classList.toggle('on',i===0);});[].forEach.call($('slShipC').children,function(x,i){x.classList.toggle('on',i===0);});$('slInv').value='';soUi();}
-var STOPSUB={used:'중고폰 매매계약서 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'후불 알뜰폰 개통 서류 — 통신사·요금제 선택 → 태블릿으로 보내기',prepaid:'선불폰 개통 서류 — 선불 통신사·요금제 선택 → 태블릿으로 보내기',restore:'데이터 복원 신청서 — 기기·증상 → 태블릿으로 보내기 (복구 항목·매체·진입 비밀번호는 손님이 태블릿에서)',sale_used:'중고폰 판매 판매 계약서 — UPM 판매 출고 엑셀 붙여넣기 → 손님·결제 → 태블릿으로 보내기 (전화 주문은 PC에서 바로 만들기)',sale_new:'새 폰(가개통·미개봉) 판매 판매 계약서 — UPM 판매 출고 엑셀 붙여넣기 → 손님·결제 → 태블릿으로 보내기 (전화 주문은 PC에서 바로 만들기)'};
+var STOPSUB={used:'중고폰 매매계약서 — UPM 출고 엑셀 붙여넣기(IMEI 필수) → 태블릿으로 보내기',unopened:'자급제 미개봉 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',preact:'가개통 매매계약서 — UPM 붙여넣기(IMEI 필수) → 태블릿으로 보내기',sealed:'미해지폰 매매계약서 — UPM 붙여넣기(IMEI 필수) → 차액 송금 → 태블릿으로 보내기',mvno:'후불 알뜰폰 개통 서류 — 통신사·요금제 선택 → 태블릿으로 보내기',prepaid:'선불폰 개통 서류 — 선불 통신사·요금제 선택 → 태블릿으로 보내기',restore:'데이터 복원 신청서 — 기기·증상 → 태블릿으로 보내기 (복구 항목·매체·진입 비밀번호는 고객이 태블릿에서)',sale_used:'중고폰 판매 판매 계약서 — UPM 판매 출고 엑셀 붙여넣기 → 고객·결제 → 태블릿으로 보내기 (전화 주문은 PC에서 바로 만들기)',sale_new:'새 폰(가개통·미개봉) 판매 판매 계약서 — UPM 판매 출고 엑셀 붙여넣기 → 고객·결제 → 태블릿으로 보내기 (전화 주문은 PC에서 바로 만들기)'};
 var PASTE_PH0=null;
 /* v5.27: 큰 탭(매입·개통·판매)과 기본 칩 */
 var KGDEF={buy:'used',open:'mvno',sale:'sale_used',restore:'restore'};function KGRP(k){return isRestore(k)?'restore':(isSale(k)?'sale':(isMv(k)?'open':'buy'));}
@@ -3228,7 +3228,7 @@ function setStaffKind(k){var wasS=isSale(SK),nowS=isSale(k);
   $('sRmkL').textContent=isMv(k)?'메모 (서류 \'메모\' 칸)':'비고 (계약서 \'비고\' 칸)';
   $('sRmk').placeholder=isMv(k)?'예: 번호이동':'예: 박스 포함';
   $('noProd').classList.add('hide');$('smsg').textContent='';
-  var nowR=isRestore(k); /* v5.28 복원은 매장 태블릿으로만 (비대면 링크 없음 — 잠금 정보를 손님 폰에서 받지 않음) */
+  var nowR=isRestore(k); /* v5.28 복원은 매장 태블릿으로만 (비대면 링크 없음 — 잠금 정보를 고객 폰에서 받지 않음) */
   $('bRemote').classList.toggle('hide',isMv(k)||nowS||nowR);$('visitL').classList.toggle('hide',isMv(k)||nowS||nowR);$('rCust').classList.toggle('hide',isMv(k)||nowS||nowR);
   if(nowR){$('c4h').textContent='3. 접수 정보 · 보내기';$('sDateL').textContent='접수일자';$('sMgrL').textContent='접수 담당';$('sRmkL').textContent="비고 (신청서 '비고' 칸)";$('sRmk').placeholder='예: 케이스 보관';}
   if(nowS){$('c4h').textContent='4. 판매 정보 · 보내기';$('sDateL').textContent='판매일자';$('sMgrL').textContent='판매 담당';$('sRmkL').textContent="메모 (판매 계약서 '메모' 칸)";$('sRmk').placeholder='예: 케이스 증정';}
@@ -3260,7 +3260,7 @@ function mvJChips(){var v=+String($('mvJA').value).replace(/\D/g,'')||0;
 function mvFeeData(){if(SK==='prepaid')return {fj:PRE_FEE.fj,fu:PRE_FEE.fu,fua:PRE_FEE.fua,mj:1,mu:1};
   var j=String($('mvJA').value).replace(/\D/g,''),u=String($('mvUA').value).replace(/\D/g,'');
   return {fj:j===''?null:+j,fu:MV_USIM[mvUK][0],fua:u===''?MV_USIM[mvUK][1]:+u,mj:$('mvJ').checked?1:0,mu:$('mvU').checked?1:0};}
-/* 가입비·유심비 한 줄 (손님 화면·계약서·목록 공통). 예전 서류(mj/mu만 있음)는 null */
+/* 가입비·유심비 한 줄 (고객 화면·계약서·목록 공통). 예전 서류(mj/mu만 있음)는 null */
 function feeParts(D){if(!D)return null;var pre=D.k==='prepaid';
   if(D.fj===undefined&&!D.fu){if(pre)return feeParts({k:'prepaid',fj:PRE_FEE.fj,fu:PRE_FEE.fu,fua:PRE_FEE.fua,mj:1,mu:1});return null;}
   return {j:D.fj==null?null:+D.fj,jx:!!(pre||D.mj),u:D.fu||'유심',ua:D.fua==null?null:+D.fua,ux:!!(pre||D.mu)};}
@@ -3279,7 +3279,7 @@ function tabStatShow(){var el=$('tabStat'),o=tabStatV,t,warn=false;
   else{var age=Date.now()-o.ts;
     if(age>3*60000)t='태블릿: 마지막 신호 '+Math.round(age/60000)+'분 전';
     else if(/^pre_/.test(o.k)){var wt={sell:'팔러 왔어요',buy:'사러 왔어요',open:'개통하러 왔어요',restore:'복원하러 왔어요'}[String(o.k).slice(4)];
-      t=o.k==='pre_sellinfo'?'태블릿: «손님 판매자 정보 입력 중» «(팔러 왔어요)»':'태블릿: «손님 대기 중»'+(wt?' «('+wt+')»':'');}
+      t=o.k==='pre_sellinfo'?'태블릿: «고객 판매자 정보 입력 중» «(팔러 왔어요)»':'태블릿: «고객 대기 중»'+(wt?' «('+wt+')»':'');}
     else if(!o.s||!KN[o.k])t='태블릿: 첫 화면 (대기 중)';
     else{t='태블릿: «'+KN[o.k]+'» «'+stepLabel(o.k,+o.s)+'»';if(o.k!==SK&&o.s!==DONE){t+=' «— 지금 고른 서류와 달라요»';warn=true;}}}
   el.innerHTML=nwc(esc(t));el.classList.toggle('warn',warn);}
@@ -3295,14 +3295,14 @@ function collectPre(){ // 대신 입력 → 짧은 키 객체 (비어 있으면 
   if(o.gh)o.gt=hm(new Date());
   return o;}
 var sentId=null;
-/* v5.22.5: 손님 작성이 끝나면 직원 화면의 기기·손님 칸을 비워요 (v5.29.1: 전화 주문 구매 내역서·비대면 링크를 만든 뒤에도 — 실패하면 그대로 둬요) — 켜 둔 화면에 지난 손님 정보가 남아 다음 서류로 같이 가는 일 방지 */
-function staffClear(keepLink){P=[];try{renderStaff();}catch(e){} /* v5.29.1: 표 그리기가 실패해도 손님 칸은 꼭 비워요 */if($('pmsg'))$('pmsg').textContent='';
+/* v5.22.5: 고객 작성이 끝나면 직원 화면의 기기·고객 칸을 비워요 (v5.29.1: 전화 주문 구매 내역서·비대면 링크를 만든 뒤에도 — 실패하면 그대로 둬요) — 켜 둔 화면에 지난 고객 정보가 남아 다음 서류로 같이 가는 일 방지 */
+function staffClear(keepLink){P=[];try{renderStaff();}catch(e){} /* v5.29.1: 표 그리기가 실패해도 고객 칸은 꼭 비워요 */if($('pmsg'))$('pmsg').textContent='';
   Object.keys(PRE_IDS).forEach(function(k){var e=$(PRE_IDS[k]);if(e)e.value='';});if($('pHd'))$('pHd').checked=false;
   ['mvN','mvPh','sRmk','sdDate','sdAmt','slN','slPh','rN','rPh','rsModel','rsColor','rsSn','rsSx','rsCost','rsN','rsPh'].forEach(function(id){var e=$(id);if(e)e.value='';});
   if($('slPay'))[].forEach.call($('slPay').children,function(b){b.classList.remove('on');});
   try{soReset();}catch(e){if($('slInv'))$('slInv').value='';}
   ['rsSym','rsRep'].forEach(function(id){var e=$(id);if(e)[].forEach.call(e.children,function(b){b.classList.remove('on');});});if($('rsChip'))$('rsChip').checked=false;
-  /* v5.29.1: 붙여넣기 칸·기기 추가(수기) 칸·비대면 링크 칸도 비움 — 지난 손님 기기·링크가 다음 서류에 남지 않게 */
+  /* v5.29.1: 붙여넣기 칸·기기 추가(수기) 칸·비대면 링크 칸도 비움 — 지난 고객 기기·링크가 다음 서류에 남지 않게 */
   if($('paste'))$('paste').value='';if($('visitChk')){$('visitChk').checked=false;if($('visitL'))$('visitL').classList.remove('on');}
   if($('noProd'))$('noProd').classList.add('hide');
   try{if(staffClear.man)staffClear.man();}catch(e){}
@@ -3314,7 +3314,7 @@ function pwRefresh(){var on=!!Crypt.pw();
   [['pwStat'],['pwStatT'],['pwStatM'],['pwStatS'],['pwStatR']].forEach(function(a){var e=$(a[0]);if(!e)return;e.textContent=on?'설정됨':'미설정';e.className=on?'on':'off';});
   $('preSet').disabled=!on||!Crypt.ok();
   $('bPw').textContent=$('bPwM').textContent=on?'매장 비밀번호 변경':'매장 비밀번호 설정';}
-/* v5.7.1: 손님 화면 왼쪽 위 서류 제목을 3초 안에 5번 누르면 테스트 모드 켜기/끄기 (매장 비밀번호 확인) */
+/* v5.7.1: 고객 화면 왼쪽 위 서류 제목을 3초 안에 5번 누르면 테스트 모드 켜기/끄기 (매장 비밀번호 확인) */
 /* v5.16: 매장 비밀번호 확인 창 (태블릿 직원 기능 공통) */
 function askStorePw(title,ok,needPw){var pw=Crypt.pw();if(!pw&&!needPw){ok();return;}
   $('tstH').textContent=title;$('tstPw').value='';$('tstErr').textContent='';$('tstM').classList.remove('hide');setTimeout(function(){try{$('tstPw').focus();}catch(e){}},50);
@@ -3361,7 +3361,7 @@ function staffInit(){
     [].forEach.call($('ptbl').querySelectorAll('[data-asi]'),function(x){var p=P[+x.getAttribute('data-asi')];if(!p)return;var cv=asOf(p,SK);[].forEach.call(x.children,function(c){c.classList.toggle('on',+c.getAttribute('data-as')===cv);});});asAllSync();}
   $('ptbl').addEventListener('click',asPick);$('asAll').addEventListener('click',asPick);
   ['pPh','pUp','pGp','rPh'].forEach(function(id){$(id).addEventListener('input',function(){this.value=fmtPhone(this.value);});});
-  /* v5.26.3: [비대면 링크 만들기] 옆 '링크 받을 손님' 이름·번호 = '손님 정보 대신 입력'의 이름·연락처(pN·pPh)와 같은 값 */
+  /* v5.26.3: [비대면 링크 만들기] 옆 '링크 받을 고객' 이름·번호 = '고객 정보 대신 입력'의 이름·연락처(pN·pPh)와 같은 값 */
   [['rN','pN'],['rPh','pPh']].forEach(function(a){$(a[0]).addEventListener('input',function(){$(a[1]).value=this.value;});$(a[1]).addEventListener('input',function(){$(a[0]).value=this.value;});});
   ['pB','pUb','pAc'].forEach(function(id){$(id).addEventListener('input',function(){this.value=digits(this.value);});});
   $('bPw').onclick=pwDialog;$('bPwM').onclick=pwDialog;
@@ -3398,10 +3398,10 @@ function staffInit(){
     var bad=real.filter(function(p){return p[6]==='';}).length; /* v5.24.6: 재고번호 없는 수기 입력은 정상 — 실매입가 빈 줄만, 보낸 뒤에 알림 */
     $('smsg').textContent='';setStat('','보내는 중…');
     var o=payload(),pre=isMv(SK)?collectPreM():(isSale(SK)?collectPreS():(isRestore(SK)?collectPreR():collectPre()));
-    if(pre&&(!Crypt.pw()||!Crypt.ok())){pre=null;note=' · 매장 비밀번호가 없어 손님 이름·번호는 안 보냄 (태블릿에서 직원이 입력)';}
-    var what=isRestore(SK)?((realP(o.p)[0]||[])[1]+' · 신청 내용은 손님이 골라요'):isMv(SK)?(o.mc+' · '+o.mp):(real.length?real.length+'대 · '+won(total(real))+'원':'제품 정보 없음')+(isSale(SK)&&o.pay&&o.pay.length?' · '+payTxt(o.pay):'')+(isSale(SK)&&real.length?' · A/S '+saleDueSum(o).as.join(', '):'');
+    if(pre&&(!Crypt.pw()||!Crypt.ok())){pre=null;note=' · 매장 비밀번호가 없어 고객 이름·번호는 안 보냄 (태블릿에서 직원이 입력)';}
+    var what=isRestore(SK)?((realP(o.p)[0]||[])[1]+' · 신청 내용은 고객이 골라요'):isMv(SK)?(o.mc+' · '+o.mp):(real.length?real.length+'대 · '+won(total(real))+'원':'제품 정보 없음')+(isSale(SK)&&o.pay&&o.pay.length?' · '+payTxt(o.pay):'')+(isSale(SK)&&real.length?' · A/S '+saleDueSum(o).as.join(', '):'');
     (pre?Crypt.enc(pre,o.id).then(function(x){o.x=x;}):Promise.resolve()).then(function(){return Promise.race([Transport.send(o),new Promise(function(_,rj){setTimeout(function(){rj({slow:1});},15000);})]).catch(function(e){if(!e||!e.slow)throw e; /* v5.24.10: 응답이 늦으면 실제로 올라갔는지 확인 — 올라갔으면 성공 */setStat('','보내는 중… (응답이 늦어 확인하고 있어요)');return Promise.race([Transport.get(),new Promise(function(r){setTimeout(function(){r(null);},10000);})]).then(function(cur){if(cur&&cur.id===o.id)return true;var tv=tabStatV;if(tv&&tv.ts&&tv.ts>o.ts&&+tv.s>=1)return true;throw new Error('응답이 없어요 — 태블릿에 서류가 떴는지 봐 주세요. 안 떴으면 인터넷 연결을 확인하고 다시 눌러 주세요');});});})
-    .then(function(){sentId=o.id;setStat('sent','태블릿으로 보냄 · '+KN[SK]+' · '+what+(pre?(isMv(SK)||isSale(SK)||isRestore(SK)?' · 손님 이름·번호 포함(암호화)':' · 손님 정보 대신 입력 포함(암호화)'):'')+note+(isSale(SK)?' — 손님 동의 기다리는 중':' — 손님 작성 기다리는 중'));toast('태블릿으로 보냈어요');if(bad)$('smsg').textContent='실매입가가 빈 줄이 '+bad+'개 있어요. 그대로 보냈어요 — 금액을 넣으려면 고친 뒤 다시 보내 주세요.';},
+    .then(function(){sentId=o.id;setStat('sent','태블릿으로 보냄 · '+KN[SK]+' · '+what+(pre?(isMv(SK)||isSale(SK)||isRestore(SK)?' · 고객 이름·번호 포함(암호화)':' · 고객 정보 대신 입력 포함(암호화)'):'')+note+(isSale(SK)?' — 고객 동의 기다리는 중':' — 고객 작성 기다리는 중'));toast('태블릿으로 보냈어요');if(bad)$('smsg').textContent='실매입가가 빈 줄이 '+bad+'개 있어요. 그대로 보냈어요 — 금액을 넣으려면 고친 뒤 다시 보내 주세요.';},
       function(e){var em=String(e&&e.message||e);
         /* v5.26: 판매 서류는 Firebase 규칙(v5.26)에 새 종류가 들어가야 올라가요 — 게시 전이면 여기서 막혀요 */
         if(isSale(SK)&&/HTTP 40[013]|권한 없음/.test(em)){setStat('','보내기 실패: 판매 서류용 Firebase 규칙(v5.26)이 아직 게시되지 않은 것 같아요 ('+em+')');$('smsg').textContent='판매 판매 계약서는 Firebase 규칙을 새로 게시해야 보낼 수 있어요. 사장님께 규칙 게시(firebase_rules_v5.26)를 부탁해 주세요. 게시했는데도 안 되면 직원 로그인을 확인해 주세요.';return;}
@@ -3447,23 +3447,23 @@ function staffInit(){
     if(Transport.fb&&(!Crypt.ok()||!Crypt.pw())){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 기기 정보도 매장 비밀번호로 암호화해서 보내요.';return;}
     if(isMv(SK)){
       if(!$('mvC').value||!$('mvP').value){$('smsg').textContent='통신사와 요금제를 선택해 주세요.';return;}
-      var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요.';return;}
+      var ph=$('mvPh').value.trim();if(ph&&!vMobile(ph)){$('smsg').textContent='고객 휴대폰 번호를 끝까지 작성해 주세요.';return;}
       doSend();return;}
     if(isRestore(SK)){
-      if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 손님 이름·번호를 암호화해서 보내요.';return;}
+      if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 고객 이름·번호를 암호화해서 보내요.';return;}
       if(!$('rsModel').value.trim()){$('smsg').textContent='복원할 기기 모델명을 넣어 주세요.';try{$('rsModel').focus();}catch(e){}return;}
-      /* v5.28.1: 고장 원인·복구 항목은 선택 — 복구 항목·매체·기존 단말은 손님이 태블릿에서 골라요 */
-      var rph=$('rsPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요. (모르면 비워 두면 손님이 태블릿에서 적어요)';return;}
+      /* v5.28.1: 고장 원인·복구 항목은 선택 — 복구 항목·매체·기존 단말은 고객이 태블릿에서 골라요 */
+      var rph=$('rsPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='고객 휴대폰 번호를 끝까지 작성해 주세요. (모르면 비워 두면 고객이 태블릿에서 적어요)';return;}
       doSend();return;}
     if(isSale(SK)){var sr=realP(P);
-      if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 손님 이름·번호를 암호화해서 보내요.';return;}
+      if(!Crypt.pw()){$('smsg').textContent='먼저 [매장 비밀번호 설정]을 해 주세요. 고객 이름·번호를 암호화해서 보내요.';return;}
       if(!sr.length){$('smsg').textContent='판매할 제품을 넣어 주세요. (UPM 판매 출고 엑셀 붙여넣기 또는 수기 추가)';return;}
       if(sr.some(function(p){return p[6]==='';})){$('smsg').textContent='실판매가가 빈 줄이 있어요. 금액을 넣어 주세요.';return;}
       if(sr.some(function(p){return !digits(p[3]);})){$('smsg').textContent='판매 계약서에도 IMEI가 들어가요. IMEI가 빈 줄이 있어요.';return;}
       var ib3=imeiBadRows(sr);if(ib3.length){$('smsg').textContent='IMEI 숫자가 맞지 않아요 ('+ib3.join(', ')+') — 한 자리가 틀렸을 수 있어요. 15자리를 다시 확인해 주세요.';return;}
       var sn=$('slN').value.trim(),sp=$('slPh').value.trim();
-      if(!sn||!sp){$('smsg').textContent='손님 이름과 휴대폰 번호를 넣어 주세요. (판매 계약서를 카톡·문자로 보내요)';return;}
-      if(!vMobile(sp)){$('smsg').textContent='손님 휴대폰 번호를 끝까지 작성해 주세요.';return;}
+      if(!sn||!sp){$('smsg').textContent='고객 이름과 휴대폰 번호를 넣어 주세요. (판매 계약서를 카톡·문자로 보내요)';return;}
+      if(!vMobile(sp)){$('smsg').textContent='고객 휴대폰 번호를 끝까지 작성해 주세요.';return;}
       if(!salePays().length){$('smsg').textContent='결제 방법을 선택해 주세요. (현금·계좌이체·카드 — 여러 개 가능)';return;}
       if(soMode()==='tel'){telOrderGo();return;} /* v5.29 전화 주문 — 태블릿 없이 */
       doSend();return;}
@@ -3490,21 +3490,21 @@ function staffInit(){
     if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return p[6]==='';})){$('smsg').textContent='실매입가가 빈 기기가 있어요. 금액을 넣어 주세요.';return;}
     if(!REMOTE_TEST_LOOSE&&!TEST.on()&&real.some(function(p){return !digits(p[3]);})){$('smsg').textContent='매입 서류는 IMEI가 꼭 있어야 해요.';return;}
     {var ib2=imeiBadRows(real);if(ib2.length){$('smsg').textContent='IMEI 숫자가 맞지 않아요 ('+ib2.join(', ')+') — 한 자리가 틀렸을 수 있어요. 15자리를 다시 확인해 주세요.';return;}}
-    {var rph=$('pPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='링크 받을 손님 휴대폰 번호를 끝까지 작성해 주세요. (번호 없이 만들려면 지워 주세요)';try{$('rPh').focus();}catch(e){}return;}}
+    {var rph=$('pPh').value.trim();if(rph&&!vMobile(rph)){$('smsg').textContent='링크 받을 고객 휴대폰 번호를 끝까지 작성해 주세요. (번호 없이 만들려면 지워 주세요)';try{$('rPh').focus();}catch(e){}return;}}
     var v=payload(),pre=collectPre(),tok=KC.u2url(KC.rnd(16)),K=KC.rnd(32),now=Date.now();
     var vis=$('visitChk').checked;
-    v.r=[vis?'매장 방문(손님 폰으로 작성)':'비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
+    v.r=[vis?'매장 방문(고객 폰으로 작성)':'비대면 작성',v.r].filter(function(x){return x;}).join(' / ');
     var b=this;b.disabled=true;b.textContent='만드는 중…';
     Promise.all([KC.encJ(K,vis?{v:v,pre:pre,vis:1}:{v:v,pre:pre},tok),Crypt.enc({k:KC.u2url(K)},tok)]).then(function(r){
       return RT.putKey(tok,r[1]).then(function(){if(rKW)rKW[tok]={kw:r[1]};return RT.create(tok,{ts:now,ex:now+REMOTE_DAYS*864e5,st:'open',k:SK,x:r[0]});});})
     .then(function(){
       var link=location.origin+location.pathname+'#r='+tok+'.'+KC.u2url(K); /* v5.32.0: 지금 주소(form.phonebuyphone.com) 그대로 */
       remoteKeys[tok]=K;
-      staffClear(true); /* v5.29.1: 링크를 만들었으면 기기·링크 받을 손님 이름·번호 칸 비움 (링크·카톡 문구 칸은 남겨요) */
+      staffClear(true); /* v5.29.1: 링크를 만들었으면 기기·링크 받을 고객 이름·번호 칸 비움 (링크·카톡 문구 칸은 남겨요) */
       $('rLink').textContent=link;
       $('rMsg').value=vis?TX.fill('link',{link:link}).replace('보내주신 단말기','매장에서 확인한 단말기'):TX.fill('link',{link:link});
-      $('rOut').classList.remove('hide');setStat('sent',(vis?'비대면 링크 만듦(매장 방문 손님) · ':'비대면 링크 만듦 · ')+KN[SK]+' · '+real.length+'대 · '+won(total(real))+'원 — 손님 작성 기다리는 중 (아래 작성 완료 서류 목록)');
-      toast(pre&&pre.ph?'비대면 링크를 만들었어요. 업무폰 처리함 \'작성 기다리는 링크\'에서 연락처 저장 → 카톡·문자로 보내세요 (PC는 [카톡 문구 복사])':'비대면 링크를 만들었어요. [카톡 문구 복사]로 손님께 보내 주세요',5000);rRefresh();})
+      $('rOut').classList.remove('hide');setStat('sent',(vis?'비대면 링크 만듦(매장 방문 고객) · ':'비대면 링크 만듦 · ')+KN[SK]+' · '+real.length+'대 · '+won(total(real))+'원 — 고객 작성 기다리는 중 (아래 작성 완료 서류 목록)');
+      toast(pre&&pre.ph?'비대면 링크를 만들었어요. 업무폰 처리함 \'작성 기다리는 링크\'에서 연락처 저장 → 카톡·문자로 보내세요 (PC는 [카톡 문구 복사])':'비대면 링크를 만들었어요. [카톡 문구 복사]로 고객님께 보내 주세요',5000);rRefresh();})
     .catch(function(e){$('smsg').textContent='링크 만들기 실패: '+(e&&e.message||e)+' (인터넷/Firebase 규칙 확인)';try{aLog('fail','비대면 링크 만들기 실패',$('smsg').textContent);}catch(x){}})
     .then(function(){b.disabled=false;b.textContent='비대면 링크 만들기';$('visitChk').checked=false;$('visitL').classList.remove('on');});
   };
@@ -3604,7 +3604,7 @@ function staffInit(){
     previewOnly=true;openCustomer(payload(),isMv(SK)?collectPreM():(isSale(SK)?collectPreS():(isRestore(SK)?collectPreR():collectPre())));};
   if(!isRemoteUrl())Transport.listen(function(v){
     if(!sentId)return;
-    if(v&&v.id===sentId&&v.st==='done'){staffClear();setStat('done',(isSale(v.k)?'손님 동의 완료 (태블릿에서 판매 계약서 동의까지 마쳤어요)':'손님 작성 완료 (태블릿에서 서명까지 마쳤어요)')+' · 다음 손님을 위해 기기·손님 정보 칸을 비웠어요');sentId=null;Transport.clear();}
+    if(v&&v.id===sentId&&v.st==='done'){staffClear();setStat('done',(isSale(v.k)?'고객 동의 완료 (태블릿에서 판매 계약서 동의까지 마쳤어요)':'고객 작성 완료 (태블릿에서 서명까지 마쳤어요)')+' · 다음 고객을 위해 기기·고객 정보 칸을 비웠어요');sentId=null;Transport.clear();}
     else if(v&&v.id===sentId&&v.st==='timeout'){setStat('to','시간 초과로 취소됨 — 태블릿에서 20분 안에 작성하지 않아 입력이 지워졌어요');sentId=null;Transport.clear();}
     else if(!v){setStat('','태블릿 서류가 없어졌어요 (취소 또는 정리됨)');sentId=null;}
     else if(v.id!==sentId){setStat('','다른 PC에서 새 서류를 보냈어요');sentId=null;}
@@ -3729,7 +3729,7 @@ function rLockHTML(o){var t=o.t,s=(o.i&&o.i.s)||{};if(!o.r||o.r.st!=='done'||o.e
   if(rLock[t]&&!rLockErr){H+=rLockOpen[t]?'<span class="rlv">'+rLockOpen[t]+'</span><button type="button" class="btn sub" data-ra="lkhide" data-t="'+esc(t)+'">가리기</button>':'<button type="button" class="btn sub" data-ra="lkshow" data-t="'+esc(t)+'">확인</button>';
     H+='<button type="button" class="btn gray" data-ra="lkdel" data-t="'+esc(t)+'">삭제</button>';}
   else if(rLockErr==='rules')H+='<span class="rlx bad">Firebase 규칙 v5.28을 게시해 주세요</span>';
-  else H+='<span class="rlx'+(s.lock==='rules'||s.lock==='fail'?' bad':'')+'">'+(s.lock==='none'?'잠금 없음':(s.lock==='rules'?'못 올라왔어요 — 규칙 v5.28 게시 필요, 손님께 확인':(s.lock==='fail'?'못 올라왔어요 — 손님께 확인':(rLockLoaded?'지웠어요':'불러오는 중…'))))+'</span>';
+  else H+='<span class="rlx'+(s.lock==='rules'||s.lock==='fail'?' bad':'')+'">'+(s.lock==='none'?'잠금 없음':(s.lock==='rules'?'못 올라왔어요 — 규칙 v5.28 게시 필요, 고객님께 확인':(s.lock==='fail'?'못 올라왔어요 — 고객님께 확인':(rLockLoaded?'지웠어요':'불러오는 중…'))))+'</span>';
   return H+'</div>';}
 function rRefresh(){if(!isStaffAcct())return;if(rBusy){rAgain=true;return;}rBusy=true;var lkP=rLocksLoad();
   (RS.ok()?Promise.resolve(RS.snap()):RT.list()).then(function(all){all=all||{};var now=Date.now(),toks=Object.keys(all).filter(okTok).filter(function(t){return all[t]&&typeof all[t]==='object';}).sort(function(a,b){return (all[b].ts||0)-(all[a].ts||0);});
@@ -3749,13 +3749,13 @@ function rRefresh(){if(!isStaffAcct())return;if(rBusy){rAgain=true;return;}rBusy
   .then(function(rows){return lkP.then(function(){try{rLockSweep(rows);}catch(e){}return rows;});})
   .then(function(rows){
     rows.forEach(function(o){remoteRec[o.t]=o.r;try{var ss=o.i&&o.i.s;if(ss&&!o.err){var v=(o.i.x&&o.i.x.v)||{},ps=realP(v.p||[]),d=new Date(o.r.dt||o.r.ts||Date.now()),ymd=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate()),k=ss.kind||o.r.k;
-      ss.vcf2=isMv(k)?(ss.name||'손님')+'님 '+mvShort((ss.mv&&ss.mv.mc)||v.mc)+'개통 '+ymd:(ss.name||'손님')+'님 '+(ps.length?((isSale(k)||isRestore(k))?saleShort(ps[0][1]||ps[0][0]):shortModel(ps[0][1]||ps[0][0]))+(ps.length>1?'외':''):'')+(isRestore(k)?'복원 ':(isSale(k)?'판매 ':'매입 '))+ymd;
+      ss.vcf2=isMv(k)?(ss.name||'고객')+'님 '+mvShort((ss.mv&&ss.mv.mc)||v.mc)+'개통 '+ymd:(ss.name||'고객')+'님 '+(ps.length?((isSale(k)||isRestore(k))?saleShort(ps[0][1]||ps[0][0]):shortModel(ps[0][1]||ps[0][0]))+(ps.length>1?'외':''):'')+(isRestore(k)?'복원 ':(isSale(k)?'판매 ':'매입 '))+ymd;
       if(o.r.st==='done'&&o.r.sent&&o.r.sent.lsave&&o.r.f!=='face')ss.lnm=rLinkS(o,o.r.sent.lsave).vcf2;}}catch(e){}});
     rTrash=rows.filter(function(o){return !!o.r.del;});rows=rows.filter(function(o){return !o.r.del;}); /* v5.30: 휴지통 건은 목록·검색·알림·자동 저장에서 빠짐 */
     rows.forEach(function(o){var r=o.r,s2=(o.i&&o.i.s)||{};
       if(r.st==='done'&&!remoteSeen[o.t]&&remoteSeen.__init){var tel=!!(s2.sale&&s2.sale.tel); /* v5.29 전화 주문 */
         var nt=tel?'전화 주문 판매 계약서 도착':(r.f==='face'?'대면':'비대면')+(isSale(r.k)?' 판매 계약서 동의 완료':' 서류 작성 완료');
-        toast((s2.name||'손님')+' 님 '+nt,5000,false);rNewBump();var sn=rNotify('📥 새 서류 — '+(s2.name||'손님')+'님',tel?'전화 주문 '+(KN[r.k]||'')+' 판매 계약서':(r.f==='face'?'대면':'비대면')+' '+(KN[r.k]||'')+' 서류 작성 완료');
+        toast((s2.name||'고객')+' 님 '+nt,5000,false);rNewBump();var sn=rNotify('📥 새 서류 — '+(s2.name||'고객')+'님',tel?'전화 주문 '+(KN[r.k]||'')+' 판매 계약서':(r.f==='face'?'대면':'비대면')+' '+(KN[r.k]||'')+' 서류 작성 완료');
         try{aLog('new','새 서류',tel?'전화 주문 '+(KN[r.k]||'')+' 판매 계약서 도착':(r.f==='face'?'대면':'비대면')+' '+(KN[r.k]||'')+(isSale(r.k)?' 판매 계약서 동의 완료':' 서류 작성 완료'),rCu(o.t,o),sn);}catch(e){}}
       if(r.st==='done')remoteSeen[o.t]=1;});
     rTrash.forEach(function(o){if(o.r.st==='done')remoteSeen[o.t]=1;});
@@ -3780,11 +3780,11 @@ function rWork(k){var c=kCat(k);if(c==='restore')return '복원';return (KN[k]||
 function gName(ck){return ck==='open'?'개통':(ck==='sale'?'판매':(ck==='restore'?'복원':rWork(ck)));}
 function rVis(o){var i=(o&&o.i)||{};return !!((i.x&&i.x.vis)||(i.s&&i.s.vis));}
 function rTelTxt(s){var x=s&&s.sale;return x&&x.tel?'전화 주문 · '+(x.ship==='직접 수령'?'직접 수령':(x.ship||'택배')):'';} /* v5.29 */
-/* v5.31 판매 요약: 교환·환불 기한 · 기기별 A/S · 손님 확인 시각(전화 주문은 '안내 발송') — 예전 기록(due 없음)은 안 보여요 */
+/* v5.31 판매 요약: 교환·환불 기한 · 기기별 A/S · 고객 확인 시각(전화 주문은 '안내 발송') — 예전 기록(due 없음)은 안 보여요 */
 function rDueHTML(s){var x=s&&s.sale,d=x&&x.due;if(!d)return '';var rf=d.rf?d.rf.slice(5).replace('-','.').replace(/^0/,'').replace('.0','.'):'';
-  return '<div class="rdue"><span class="nw">교환·환불 '+(rf?'~'+esc(rf):'불가')+'</span> · <span class="nw">A/S '+esc((d.as||[]).join(', '))+'</span>'+(x.ok==='tel'?' · <span class="nw">안내 발송</span>':(x.ok?' · <span class="nw">손님 동의 '+esc(String(x.ok).slice(11))+'</span>':''))+'</div>';}
+  return '<div class="rdue"><span class="nw">교환·환불 '+(rf?'~'+esc(rf):'불가')+'</span> · <span class="nw">A/S '+esc((d.as||[]).join(', '))+'</span>'+(x.ok==='tel'?' · <span class="nw">안내 발송</span>':(x.ok?' · <span class="nw">고객 동의 '+esc(String(x.ok).slice(11))+'</span>':''))+'</div>';}
 function rTelBdg(s){var t=rTelTxt(s),x=s&&s.sale;return t?' <span class="rbdg tel">'+esc(t)+'</span>'+(x.ship!=='직접 수령'&&!x.inv?' <span class="rbdg noinv">송장 없음</span>':''):'';} /* v5.33.4 송장 없음 */
-function rInvBtn(t,s){var x=s&&s.sale;if(!x||!x.tel)return '';return '<button type="button" class="btn sub" data-ra="inv" data-t="'+esc(t)+'">'+(x.inv?'송장 수정':'송장 추가')+'</button>';} /* v5.33.4 */ /* v5.25.12 매장 방문 손님(v5.26.5 이름 바꿈, 예전 '맡김') */
+function rInvBtn(t,s){var x=s&&s.sale;if(!x||!x.tel)return '';return '<button type="button" class="btn sub" data-ra="inv" data-t="'+esc(t)+'">'+(x.inv?'송장 수정':'송장 추가')+'</button>';} /* v5.33.4 */ /* v5.25.12 매장 방문 고객(v5.26.5 이름 바꿈, 예전 '맡김') */
 function isPhoneUI(){try{return matchMedia('(max-width:600px)').matches||(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches);}catch(e){return false;}}
 var pTab='todo';try{pTab=sessionStorage.getItem('semophone_ptab')||'todo';}catch(e){}if(pTab==='trash')pTab='todo'; /* v5.31 폰엔 휴지통 탭 없음 */
 function pmodeApply(){var st=$('staff');if(!st)return;var on=!isRemoteUrl()&&!isTabletUrl()&&isPhoneUI();st.classList.toggle('pmode',on);st.setAttribute('data-pt',pTab);
@@ -3813,7 +3813,7 @@ function rFOk(o){var n=Object.keys(rSelF).length;if(!n)return true;return !!rSel
 function rKOk(o){var n=Object.keys(rSelK).length;if(!n)return true;return !!rSelK[kChip(rKindOf(o))];}
 function rNorm(t){return String(t==null?'':t).toLowerCase().replace(/\s+/g,'');}
 function rHay(o){if(o.__hk===o.r&&o.__hs)return o.__hs;var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},A=[];
-  A.push(s.name,s.n,x.pre&&x.pre.n,s.staff,s.phone,String(s.phone||'').replace(/\D/g,''),KN[rKindOf(o)],KCHIP[rKindOf(o)],rWork(rKindOf(o)),({mvno:'개통 알뜰폰 후불',prepaid:'개통 선불 선불폰 알뜰폰'})[rKindOf(o)]||({buy:'매입',sale:'판매',restore:'복원 데이터복원 데이터 복원'})[kCat(rKindOf(o))]||'',r.f==='face'?'매장 방문 매장방문 워크인 대면 대면작성':'비대면 택배 비대면작성'+(rVis(o)?' 매장 방문 매장방문 매장 방문 손님 매장방문손님 맡김':''),s.sale&&s.sale.tel?'전화 주문 전화주문 '+(s.sale.ship||'')+' '+(s.sale.inv||''):'');
+  A.push(s.name,s.n,x.pre&&x.pre.n,s.staff,s.phone,String(s.phone||'').replace(/\D/g,''),KN[rKindOf(o)],KCHIP[rKindOf(o)],rWork(rKindOf(o)),({mvno:'개통 알뜰폰 후불',prepaid:'개통 선불 선불폰 알뜰폰'})[rKindOf(o)]||({buy:'매입',sale:'판매',restore:'복원 데이터복원 데이터 복원'})[kCat(rKindOf(o))]||'',r.f==='face'?'매장 방문 매장방문 워크인 대면 대면작성':'비대면 택배 비대면작성'+(rVis(o)?' 매장 방문 매장방문 매장 방문 고객 매장방문고객 맡김':''),s.sale&&s.sale.tel?'전화 주문 전화주문 '+(s.sale.ship||'')+' '+(s.sale.inv||''):'');
   try{realP(v.p||[]).forEach(function(p){A.push(p[1],p[0],p[3],typeof shortModel==='function'?shortModel(p[1]||p[0]):'');});}catch(e){}
   if(s.mv){A.push(s.mv.mc,s.mv.mp);}if(v.mc)A.push(v.mc,v.mp);
   [r.dt||r.ts,s.date?Date.parse(s.date):0].forEach(function(ts){if(!ts||isNaN(ts))return;var d=new Date(ts),y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),yy=String(y).slice(2);
@@ -3827,7 +3827,7 @@ function rChips(base){var el=$('rFil');if(!el)return;
   [].forEach.call(el.querySelectorAll('[data-ck]'),function(b){var k=b.getAttribute('data-ck'),c=base.filter(function(o){return kChip(rKindOf(o))===k&&rFOk(o);}).length;
     b.classList.toggle('on',!!rSelK[k]);b.classList.toggle('zero',!c);b.querySelector('b').textContent=c;});
   $('rFReset').classList.toggle('hide',!(Object.keys(rSelF).length||Object.keys(rSelK).length));}
-/* v5.26.3: 묶음은 작성 방식만 — 대면 작성(매장 태블릿) / 비대면 작성(링크, 매장 방문 손님 포함). 줄에는 업무만 */
+/* v5.26.3: 묶음은 작성 방식만 — 대면 작성(매장 태블릿) / 비대면 작성(링크, 매장 방문 고객 포함). 줄에는 업무만 */
 function rGName(face){return face?'대면 작성':'비대면 작성';}
 function rGroups(rows){var G={'0':[],'1':[]};rows.forEach(function(o){G[o.r.f==='face'?'0':'1'].push(o);});
   return ['0','1'].filter(function(k){return G[k].length;}).map(function(k){return {face:k==='0',rows:G[k].sort(function(a,b){return ((b.r.dt||b.r.ts)||0)-((a.r.dt||a.r.ts)||0);})};});}
@@ -3837,7 +3837,7 @@ function asUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){va
   .map(function(o){var age=now-(o.r.dt||o.r.ts||now);return {o:o,age:age,left:Math.ceil((IMG_UNSAVED*864e5-age)/864e5)};}).sort(function(a,b){return b.age-a.age;});}
 function asWarnUpdate(){try{gcWarnUpdate();}catch(e){}var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN_SHARE_FILES;
   var off=pc&&L.length>0&&!AS.active(),soon=L.filter(function(x){return x.left<=3;}).length,old=L[0];
-  var nmOf=function(x){var s=(x.o.i&&x.o.i.s)||{};return cleanName(s.name||'손님')+'님';};
+  var nmOf=function(x){var s=(x.o.i&&x.o.i.s)||{};return cleanName(s.name||'고객')+'님';};
   b.classList.toggle('hide',!off);b.classList.toggle('urgent',off&&soon>0);
   if(off){b.innerHTML='<span class="awtx">⚠ 계약서·신분증 자동 저장이 꺼져 있어요 — 저장 안 된 서류 '+L.length+'건'+(soon?' · <u>곧 지워질 서류 '+soon+'건</u>':'')+'<small>저장하지 않으면 '+IMG_UNSAVED+'일 뒤 서버에서 이미지가 지워져요. 가장 오래된 건: '+esc(nmOf(old))+' (D-'+Math.max(0,old.left)+')</small></span><button type="button" id="asWarnBtn">지금 켜기</button>';
     $('asWarnBtn').onclick=function(){AS.turnOn();};}
@@ -3861,7 +3861,7 @@ function gcUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){va
 function gcWarnUpdate(){var bar=$('gcWarnP');if(!bar)return;var ph=!!CAN_SHARE_FILES,st=GC.state(),L=gcUnsaved();
   var off=ph&&L.length>0&&!(st.on&&st.valid),expired=st.on&&!st.valid;
   bar.classList.toggle('hide',!off);
-  if(off){bar.innerHTML='<span class="gwtx">⚠ 구글 연락처 자동 저장이 꺼져 있어요<br><span style="font-weight:500">저장 안 된 손님 '+L.length+'명</span></span><button type="button" id="gcWarnBtn">'+(st.on?'다시 연결':'연결하기')+'</button>';
+  if(off){bar.innerHTML='<span class="gwtx">⚠ 구글 연락처 자동 저장이 꺼져 있어요<br><span style="font-weight:500">저장 안 된 고객 '+L.length+'명</span></span><button type="button" id="gcWarnBtn">'+(st.on?'다시 연결':'연결하기')+'</button>';
     $('gcWarnBtn').onclick=function(){GC.connect();};}
   /* 만료 5분 전 연장 */
   var ext=$('gcExt');if(ext){var soon=ph&&st.on&&st.valid&&st.exp-Date.now()<5*60000&&!document.hidden;ext.classList.toggle('hide',!soon);
@@ -3871,10 +3871,10 @@ function gcWarnUpdate(){var bar=$('gcWarnP');if(!bar)return;var ph=!!CAN_SHARE_F
   if(!off){m.classList.add('hide');gcWarnLast=L.length;return;}
   var snz=0;try{snz=+sessionStorage.getItem('semophone_gcwarn_snz')||0;}catch(e){}
   if((gcWarnForce||gcWarnLast<0||L.length>gcWarnLast)&&Date.now()>snz&&!document.hidden){
-    $('gcWarnMTx').innerHTML=(expired?'구글 연결이 1시간마다 풀려요.<br><b>[다시 연결]</b>을 한 번 눌러 주세요.':'이 폰에서 <b>[연결하기]</b>를 한 번 눌러<br>자동 저장을 켜 주세요.')+'<br><br>저장 안 된 손님 <b style="color:#c62828">'+L.length+'명</b>';
+    $('gcWarnMTx').innerHTML=(expired?'구글 연결이 1시간마다 풀려요.<br><b>[다시 연결]</b>을 한 번 눌러 주세요.':'이 폰에서 <b>[연결하기]</b>를 한 번 눌러<br>자동 저장을 켜 주세요.')+'<br><br>저장 안 된 고객 <b style="color:#c62828">'+L.length+'명</b>';
     $('gcWarnOn').textContent=st.on?'다시 연결':'연결하기';m.classList.remove('hide');
-    try{aLog('warn','구글 연락처 꺼짐 (팝업)','구글 연락처 자동 저장이 '+(expired?'만료돼 풀렸어요':'꺼져 있어요')+' — 저장 안 된 손님 '+L.length+'명');}catch(e){}}
-  if(document.hidden){try{var lt=+localStorage.getItem('semophone_gcwarn_ntf')||0;if(Date.now()-lt>3600000){var gN=rNotify('⚠ 구글 연락처 저장 꺼짐','저장 안 된 손님 '+L.length+'명 — [다시 연결]을 눌러 주세요');localStorage.setItem('semophone_gcwarn_ntf',String(Date.now()));if(gN)aLog('warn','구글 연락처 꺼짐 (휴대폰 알림)','저장 안 된 손님 '+L.length+'명 — [다시 연결]을 눌러 주세요','',true);}}catch(e){}}
+    try{aLog('warn','구글 연락처 꺼짐 (팝업)','구글 연락처 자동 저장이 '+(expired?'만료돼 풀렸어요':'꺼져 있어요')+' — 저장 안 된 고객 '+L.length+'명');}catch(e){}}
+  if(document.hidden){try{var lt=+localStorage.getItem('semophone_gcwarn_ntf')||0;if(Date.now()-lt>3600000){var gN=rNotify('⚠ 구글 연락처 저장 꺼짐','저장 안 된 고객 '+L.length+'명 — [다시 연결]을 눌러 주세요');localStorage.setItem('semophone_gcwarn_ntf',String(Date.now()));if(gN)aLog('warn','구글 연락처 꺼짐 (휴대폰 알림)','저장 안 된 고객 '+L.length+'명 — [다시 연결]을 눌러 주세요','',true);}}catch(e){}}
   gcWarnForce=false;gcWarnLast=L.length;}
 function gcWarnInit(){var m=$('gcWarnM');if(!m)return;
   $('gcWarnLater').onclick=function(){try{sessionStorage.setItem('semophone_gcwarn_snz',String(Date.now()+30*60000));}catch(e){}m.classList.add('hide');};
@@ -3904,18 +3904,18 @@ function rRender(){var rows=rRows||[],ph=$('staff')&&$('staff').classList.contai
   rGroups(shown).forEach(function(g){H+='<tr class="rgh"><td colspan="7">'+rGName(g.face)+' ('+g.rows.length+')</td></tr>';H+=g.rows.map(rRowHTML).join('');});
   $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length?(rQ?'"'+esc(rQ)+'"에 맞는 서류가 없어요':'해당하는 서류가 없어요'):'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';}
 /* ---------- v5.30 휴지통 ----------
-   [삭제] = 휴지통으로: _remote/<토큰>에 del(넣은 시각)만 붙여요. 작성 기다리는 링크는 ex를 과거로 돌려 손님 링크가 바로 닫혀요
-   (Firebase 규칙상 st=open && ex>now 일 때만 손님이 읽고 쓸 수 있음). 되살리면 ex = 만든 시각 + 48시간 (이미 지났으면 '기한 만료'로).
+   [삭제] = 휴지통으로: _remote/<토큰>에 del(넣은 시각)만 붙여요. 작성 기다리는 링크는 ex를 과거로 돌려 고객 링크가 바로 닫혀요
+   (Firebase 규칙상 st=open && ex>now 일 때만 고객이 읽고 쓸 수 있음). 되살리면 ex = 만든 시각 + 48시간 (이미 지났으면 '기한 만료'로).
    복원 서류의 잠금 정보(_lock)는 휴지통에 넣는 즉시 지워요. 완전 삭제는 매장 비밀번호 확인 뒤 RT.del (계약서·신분증·열쇠·잠금 정보 모두). */
 function rCu(t,o){o=o||rRowAny(t)||{};var i=o.i||remoteInfo[t]||{},s=i.s||{},x=i.x||{},r=o.r||remoteRec[t]||{},nm=cleanName(s.name||(x.pre&&x.pre.n)||'');
-  return (nm?nm+'님':'손님')+(r.k?' · '+rWork(r.k):'');}
+  return (nm?nm+'님':'고객')+(r.k?' · '+rWork(r.k):'');}
 function rRowAny(t){var L=(rRows||[]).concat(rTrash||[]);for(var i=0;i<L.length;i++)if(L[i].t===t)return L[i];return null;}
 var STG_NM={todo:'처리할 서류',done:'처리 완료',exp:'기한 만료'};
 function rFromTxt(o){var r=o.r;if(r.st!=='done'){var ex2=(r.ts||0)+REMOTE_DAYS*864e5;return Date.now()>ex2?'기한 만료':'작성 기다리는 링크';}return STG_NM[rStage0(o)]||'';}
 function rTrLeft(r){return Math.max(0,Math.ceil(((+r.del||0)+TRASH_DAYS*864e5-Date.now())/864e5));}
 function rTrMeta(r,pc){var d=new Date(+r.del||0);return '<div class="rtrm"><span class="nw">'+esc(hm(d).slice(pc?5:0))+' 삭제</span>'+(pc?'<br>':' · ')+'<span class="nw dn">D-'+rTrLeft(r)+' 뒤 자동 삭제</span></div>';}
 function rTrBtns(t){return '<button type="button" class="btn sub" data-ra="tundo" data-t="'+esc(t)+'">되살리기</button><button type="button" class="btn danger" data-ra="tpurge" data-t="'+esc(t)+'">완전 삭제</button>';}
-function pTrashCard(o){var r=o.r,i=o.i||{},s=i.s||{},x=i.x||{},nm=cleanName(s.name||(x.pre&&x.pre.n)||'')||'손님',ph=s.phone||(x.pre&&x.pre.ph)||'',k=rKindOf(o),d=new Date(+r.del||0);
+function pTrashCard(o){var r=o.r,i=o.i||{},s=i.s||{},x=i.x||{},nm=cleanName(s.name||(x.pre&&x.pre.n)||'')||'고객',ph=s.phone||(x.pre&&x.pre.ph)||'',k=rKindOf(o),d=new Date(+r.del||0);
   var head='<div class="pch"><span class="pn">'+esc(nm)+'님'+(ph?' <span class="psl">/</span> <span class="nw" style="color:#777;font-weight:700">'+esc(ph)+'</span>':'')+'</span>'+(rIsT(o)?'<span class="rbdg tst">테스트</span>':'')+'</div>'
     +'<div class="pcw"><span class="nw">'+esc(rWork(k))+'</span> · <span class="nw">원래 자리: '+rFromTxt(o)+'</span></div>'
     +(o.err?'':'<div class="pcd">'+rDevTxt(o,true)+'</div>')
@@ -3924,7 +3924,7 @@ function pTrashCard(o){var r=o.r,i=o.i||{},s=i.s||{},x=i.x||{},nm=cleanName(s.na
 function rRulesErr(e){return /HTTP 40[013]|Permission denied|권한/.test(String(e&&e.message||e));}
 function rLocalPatch(t,o){var rec=remoteRec[t];if(rec)Object.keys(o).forEach(function(k){if(o[k]===null)delete rec[k];else rec[k]=o[k];});try{if(RS._all())RS.apply('/'+t,o,true);}catch(e){}}
 function rTrashIn(t){var r=remoteRec[t];if(!r)return;var cu=rCu(t),now=Date.now(),o={del:now};
-  if(r.st==='open')o.ex=Math.min(+r.ts||now,now)-864e5; /* 손님 링크 바로 닫기 (되살리면 ts+48시간으로) */
+  if(r.st==='open')o.ex=Math.min(+r.ts||now,now)-864e5; /* 고객 링크 바로 닫기 (되살리면 ts+48시간으로) */
   RT.patch(t,o).then(function(){rLocalPatch(t,o);delete rLockOpen[t];
       if(isRestore(r.k)||rLock[t])RT.delLock(t).then(function(){delete rLock[t];},function(){}); /* 휴지통엔 잠금 정보(비밀번호)를 남기지 않아요 */
       toast('휴지통으로 옮겼어요 — '+TRASH_DAYS+'일 안에 되살릴 수 있어요',3500,false);rRefresh();},
@@ -3987,7 +3987,7 @@ function pFlagsHTML(s){var f=s&&s.flags;if(!f||!f.length)return '';
   return '<div class="pflags">'+f.map(function(x){var m=String(x).split(' — '),hd=m[0],rest=m.slice(1).join(' — ');
     return '<div class="pflag"><b>'+nw('⚠ '+esc(hd))+'</b>'+(rest?' '+fTok(rest):'')+'</div>';}).join('')+'</div>';}
 function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rKindOf(o),sent=r.sent||{},noImg=r.img===0,ph=!!s.phone,ok=rProcOk(o),t=o.t;
-  var tel=digits(s.phone||''),head='<div class="pch"><span class="pn">'+esc(s.name||'손님')+'님'+(tel?' <span class="psl">/</span> <a class="ptel" href="tel:'+esc(tel)+'" onclick="event.stopPropagation()">'+esc(s.phone)+'</a>':'')+'</span>'+(rIsT(o)?'<span class="rbdg tst">테스트</span>':'')+'</div><div class="pcw">'+esc(rWork(k))+rTelBdg(s)+'</div>'+pChips8(fc,k)
+  var tel=digits(s.phone||''),head='<div class="pch"><span class="pn">'+esc(s.name||'고객')+'님'+(tel?' <span class="psl">/</span> <a class="ptel" href="tel:'+esc(tel)+'" onclick="event.stopPropagation()">'+esc(s.phone)+'</a>':'')+'</span>'+(rIsT(o)?'<span class="rbdg tst">테스트</span>':'')+'</div><div class="pcw">'+esc(rWork(k))+rTelBdg(s)+'</div>'+pChips8(fc,k)
     +'<div class="pcd">'+rDevTxt(o,true)+'</div>'
     +'<div class="pcm"><span>완료 '+esc(hm(new Date(r.dt||r.ts)).slice(5))+'</span>'+(s.staff?' · <span>담당 '+esc(s.staff)+'</span>':'')+'</div>'+(isSale(k)?rDueHTML(s):'')+rAcctHTML(t,s)+pFlagsHTML(s);
   var mv=isMv(k),dep=fc&&!mv&&s.dep==='sms'&&ph;
@@ -4017,7 +4017,7 @@ function pCardHTML(o,compact){var r=o.r,i=o.i||{},s=i.s||{},fc=r.f==='face',k=rK
   return '<div class="pcard">'+head+body+'</div>';}
 /* v5.26.3: 업무폰 — 번호 넣고 만든 링크: [① 연락처 저장] [② 카톡으로 링크] / [문자로 링크] [⋯ 더보기: 링크 복사·삭제] */
 function pOpenHTML(o){var t=o.t,x=(o.i&&o.i.x)||{},s=x.pre||{},sent=o.r.sent||{},ph=rLinkPh(o),tel=digits(ph),gr=GC.ready(),ps=realP((x.v&&x.v.p)||[]);
-  var head='<div class="pch"><span class="pn">'+esc(cleanName(s.n||'')||'손님')+'님 <span class="psl">/</span> <a class="ptel" href="tel:'+esc(tel)+'" onclick="event.stopPropagation()">'+esc(ph)+'</a></span>'+(x.v&&x.v.t?'<span class="rbdg tst">테스트</span>':'')+'</div>'
+  var head='<div class="pch"><span class="pn">'+esc(cleanName(s.n||'')||'고객')+'님 <span class="psl">/</span> <a class="ptel" href="tel:'+esc(tel)+'" onclick="event.stopPropagation()">'+esc(ph)+'</a></span>'+(x.v&&x.v.t?'<span class="rbdg tst">테스트</span>':'')+'</div>'
     +'<div class="pcw">비대면 링크 · '+esc(KN[o.r.k]||'')+(rVis(o)?' <span class="rbdg vis">매장 방문</span>':'')+' · <span class="nw">~'+esc(hm(new Date(o.r.ex)).slice(5))+'까지</span></div>'
     +(ps.length?'<div class="pcd">'+rDevTxt(o,true)+'</div>':'');
   var A=pBtn(t,'lvcf',sent.lsave?'구글 저장됨':(gr?'① 연락처 저장(구글)':'① 연락처 저장'),'',{lvcf:sent.lsave})+pBtn(t,'lkakao','② 카톡으로 링크','kakao',sent);
@@ -4026,7 +4026,7 @@ function pOpenHTML(o){var t=o.t,x=(o.i&&o.i.x)||{},s=x.pre||{},sent=o.r.sent||{}
 /* v5.26.3: 대면 작성 / 비대면 작성 두 묶음 — 작성 기다리는 링크는 비대면 작성 안에 (필터·검색 같이 적용) */
 function pOpenRow(o){var s=(o.i&&o.i.x&&o.i.x.pre)||{},exp=Date.now()>o.r.ex;
   if(CAN_SHARE_FILES&&!exp&&!o.err&&rLinkPh(o))return pOpenHTML(o);
-  return '<div class="popen"><span class="potx"><span class="nw">'+esc(s.n||'손님')+'</span> · <span class="nw">'+esc(KN[o.r.k]||'')+'</span>'+(rVis(o)?' <span class="rbdg vis">매장 방문</span>':'')+' <small class="nw" style="color:#999">'+(exp?'만료':'~'+esc(hm(new Date(o.r.ex)).slice(5)))+'</small></span>'+(exp||o.err?'':'<button type="button" class="btn sub" data-ra="link" data-t="'+esc(o.t)+'">링크 복사</button>')+'<button type="button" class="btn gray" data-ra="del" data-t="'+esc(o.t)+'">삭제</button></div>';}
+  return '<div class="popen"><span class="potx"><span class="nw">'+esc(s.n||'고객')+'</span> · <span class="nw">'+esc(KN[o.r.k]||'')+'</span>'+(rVis(o)?' <span class="rbdg vis">매장 방문</span>':'')+' <small class="nw" style="color:#999">'+(exp?'만료':'~'+esc(hm(new Date(o.r.ex)).slice(5)))+'</small></span>'+(exp||o.err?'':'<button type="button" class="btn sub" data-ra="link" data-t="'+esc(o.t)+'">링크 복사</button>')+'<button type="button" class="btn gray" data-ra="del" data-t="'+esc(o.t)+'">삭제</button></div>';}
 function pRender(all,shown){var H='';
   if(pTab==='send'){$('pList').innerHTML='';return;}
   if(pTab==='trash'){var qT=!!String(rQ||'').trim();
@@ -4043,7 +4043,7 @@ function pRender(all,shown){var H='';
     if(op.length)H+='<div class="pgh2">작성 기다리는 링크 ('+op.length+')</div>'+op.map(pOpenRow).join('');
     if(ox.length)H+='<div class="pgh2">기한 지난 링크 ('+ox.length+')</div>'+ox.map(pOpenRow).join('');});
   if(qOn&&!gs.length)H+='<div class="pempty">찾는 서류가 없어요</div>';
-  if(!H)H='<div class="pempty">'+(pTab==='todo'?'처리할 서류가 없어요 👍<br><small>손님이 서류를 다 쓰면 여기에 떠요</small>':(pTab==='exp'?'기한이 지난 링크가 없어요':'처리 완료된 서류가 아직 없어요'))+'</div>';
+  if(!H)H='<div class="pempty">'+(pTab==='todo'?'처리할 서류가 없어요 👍<br><small>고객이 서류를 다 쓰면 여기에 떠요</small>':(pTab==='exp'?'기한이 지난 링크가 없어요':'처리 완료된 서류가 아직 없어요'))+'</div>';
   $('pList').innerHTML=H;}
 function rDownload(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);}
 /* v5.10: 완료 서류 보내기 — 폰은 공유(카톡·MMS·연락처), PC는 복사·다운로드 */
@@ -4082,7 +4082,7 @@ function rPrefetch(list){if(rPreQ||!CAN_SHARE_FILES)return;var L=(list||[]).filt
 function rGreetFor(t,s){return greetFor(s.name,s.kind||(remoteRec[t]||{}).k,s.total||0);}
 function rPaidText(s){return greetFor(s.name,s.kind,s.total||0);}
 function rOpenSms(phone,body){var an=document.createElement('a');an.href='sms:'+String(phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(body);document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);}
-function rVcf(s){var n=new Date(),nm=cleanName(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))),tel=s.phone||'';
+function rVcf(s){var n=new Date(),nm=cleanName(s.vcf2||s.vcf||((s.name||'고객')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))),tel=s.phone||'';
   var v='BEGIN:VCARD\r\nVERSION:3.0\r\nN;CHARSET=UTF-8:;'+nm+';;;\r\nFN;CHARSET=UTF-8:'+nm+'\r\nTEL;TYPE=CELL:'+tel+'\r\nEND:VCARD\r\n';
   rDownload(new Blob([v],{type:'text/x-vcard;charset=utf-8'}),nm.replace(/[\\\/:*?"<>|]/g,'').replace(/\s+/g,'_')+'.vcf');
   toast(/Android/i.test(navigator.userAgent)?'아래에 뜨는 다운로드 알림에서 [열기]를 누르면 연락처에 저장돼요':'연락처 파일을 받았어요. 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',7000);}
@@ -4121,7 +4121,7 @@ var GC=(function(){
   function off(){ls(FK,null);ls(EK,null);email='';try{sessionStorage.removeItem(TK);}catch(e){}
     try{if(tok&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(tok,function(){});}catch(e){}
     tok=null;exp=0;ui();msg('');toast('구글 연락처 자동 저장을 껐어요',2500);}
-  function nameOf(s){var n=new Date();return cleanName((s.test?'테스트 ':'')+(s.vcf2||s.vcf||((s.name||'손님')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))));}
+  function nameOf(s){var n=new Date();return cleanName((s.test?'테스트 ':'')+(s.vcf2||s.vcf||((s.name||'고객')+'님 '+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate()))));}
   /* v5.13: 번호로 기존 연락처 찾기 → 있으면 이름 갱신 + 메모에 지난 거래 이력, 없으면 새로 만들기 */
   var PE='https://people.googleapis.com/v1/',warmed=false;
   function api(path,opt){opt=opt||{};var h={Authorization:'Bearer '+tok};if(opt.body)h['Content-Type']='application/json';
@@ -4177,7 +4177,7 @@ var GC=(function(){
   function resTxt(r){return r.act==='update'&&r.same?r.name+' (이름 갱신)':r.act==='update'?r.name+' (이름 갱신, 지난 거래는 메모에)':r.act==='memo'?r.name+' (기존 연락처 메모에 거래 추가)':r.act==='same'?r.name+' (이미 저장돼 있음)':r.act==='skip'?r.name+' (테스트 번호라 실제 저장은 안 했어요)':r.name;}
   function saveDoc(t,s,b){var rec=remoteRec[t];if(!rec||!s.phone){toast('번호가 없어 저장할 수 없어요',3000);return;}
     var go=function(){if(b)b.disabled=true;inflight[t]=1;return serial(function(){return saveP(s);}).then(function(r){delete inflight[t];if(b)b.disabled=false;done(t,rec,r);msg('');toast('연락처 저장: '+resTxt(r)+'\n카톡 → 친구 관리 → 친구 목록 새로고침(↻) 후 보내세요',6000);},
-      function(e){delete inflight[t];if(b)b.disabled=false;var m=errMsg(e);msg(m,true);toast(m,5000,(s.name||'손님')+'님');});};
+      function(e){delete inflight[t];if(b)b.disabled=false;var m=errMsg(e);msg(m,true);toast(m,5000,(s.name||'고객')+'님');});};
     if(inflight[t]&&!(b&&b.getAttribute('data-ra')==='vcfre')){toast('저장하는 중이에요',2000);return;}
     if(valid())return go();
     inflight[t]=1;
@@ -4215,12 +4215,12 @@ function rKakaoGo(t,s,b){var bl=rImgCache[t];if(!bl){toast('이미지 준비 중
   var sl=isSale(s.kind||(remoteRec[t]||{}).k),uf=sl?usimFile(s.staff):null;
   if(sl&&!uf&&!usimErr[usimKey(s.staff)]){toast('유심 이동 안내 준비 중… 잠시 후 다시 눌러 주세요',3500);usimBlob(s.staff).catch(function(){});return;}
   var txt=rGreetFor(t,s);if(uf)txt=usimGreet(txt);copyText(txt);
-  var nm=(s.file||('매매계약서_'+(s.name||'손님')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
+  var nm=(s.file||('매매계약서_'+(s.name||'고객')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
   var file=new File([bl],nm,{type:bl.type||'image/png'});
-  try{navigator.share({files:uf?[file,uf]:[file]}).then(function(){rMark(t,'kakao',b);toast('카톡 대화방에서 입력칸을 길게 눌러 [붙여넣기] → 인사말 전송\n(방금 저장한 손님이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
+  try{navigator.share({files:uf?[file,uf]:[file]}).then(function(){rMark(t,'kakao',b);toast('카톡 대화방에서 입력칸을 길게 눌러 [붙여넣기] → 인사말 전송\n(방금 저장한 고객이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
     function(e){if(e&&e.name==='AbortError')return;toast('공유창을 못 열었어요. 한 번 더 눌러 주세요 ('+(e&&e.name||e)+')',5000);});}
   catch(e){toast('공유창을 못 열었어요: '+(e&&e.message||e),5000);}}
-/* v5.17: 손님 계좌(은행·예금주·계좌번호) + UPM 서식 */
+/* v5.17: 고객 계좌(은행·예금주·계좌번호) + UPM 서식 */
 function rAcctOf(s){var d=s&&s.det;if(!d||!d.acct)return null;var hd=d.holder||{};return {bank:d.bank||'',acct:String(d.acct||''),holder:hd.name||s.name||'',diff:!!(hd.diff||hd.minor)};}
 function rAcctHTML(t,s){var a=rAcctOf(s);if(!a)return '';
   return '<div class="racct"><div class="rainfo"><div class="ra1"><span class="rab">'+esc(a.bank||'은행?')+'</span> · <span class="rah">'+esc(a.holder)+'</span>'+(a.diff?' <b class="rawarn">예금주 다름</b>':'')+'</div><div class="ran">'+esc(a.acct)+'</div></div><button type="button" class="btn sub racb" data-ra="acct" data-t="'+esc(t)+'">계좌번호 복사</button></div>';}
@@ -4232,12 +4232,12 @@ function rKakao(t,s,b){if(isSale(s.kind||(remoteRec[t]||{}).k))usimBlob(s.staff)
   if(!rImgCache[t]){toast('이미지 준비 중… 잠시 후 다시 눌러 주세요',3500);rImgBlob(t,s).catch(function(e){toast('계약서를 못 불러왔어요: '+(e&&e.message||e),5000);});return;}
   /* v5.18.1: 누르자마자 카톡부터 열기(친구 목록 새로고침용) → 돌아오면 [보내기] */
   kkAsk(function(){rKakaoGo(t,s,b);});}
-/* v5.26.3: 작성 기다리는 비대면 링크 — 링크 주소·문구·연락처 저장용 손님 정보 */
+/* v5.26.3: 작성 기다리는 비대면 링크 — 링크 주소·문구·연락처 저장용 고객 정보 */
 function rLinkUrl(t){var K=remoteKeys[t];if(!K)return '';return location.origin+location.pathname+'#r='+t+'.'+KC.u2url(K); /* v5.32.0: 지금 주소 기준 */}
 function rLinkMsg(t){var l=rLinkUrl(t);if(!l)return '';var m=TX.fill('link',{link:l});return rVis({i:remoteInfo[t]})?m.replace('보내주신 단말기','매장에서 확인한 단말기'):m;}
 function rLinkRow(t){var rec=remoteRec[t],i=remoteInfo[t];return rec&&i?{t:t,r:rec,i:i}:null;}
 function rLinkPh(o){var p=(o&&o.i&&o.i.x&&o.i.x.pre)||{};return vMobile(p.ph||'')?p.ph:'';}
-function rLinkS(o,when){var x=(o.i&&o.i.x)||{},pre=x.pre||{},v=x.v||{},ps=realP(v.p||[]),d=new Date(when||Date.now()),ymd=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate()),nm=cleanName(pre.n||'')||'손님';
+function rLinkS(o,when){var x=(o.i&&o.i.x)||{},pre=x.pre||{},v=x.v||{},ps=realP(v.p||[]),d=new Date(when||Date.now()),ymd=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate()),nm=cleanName(pre.n||'')||'고객';
   return {name:nm,phone:rLinkPh(o),test:v.t?1:0,link:1,vcf2:nm+'님 '+(ps.length?shortModel(ps[0][1]||ps[0][0])+(ps.length>1?'외':''):'')+'매입 '+ymd};}
 function kkAsk(go){var skip=false;try{skip=localStorage.getItem(kSkipKey())==='1';}catch(e){}
   if(skip){go();return;}
@@ -4248,14 +4248,14 @@ function kkAsk(go){var skip=false;try{skip=localStorage.getItem(kSkipKey())==='1
   openKakaoApp();}
 function rKakaoLink(t,b){var m=rLinkMsg(t);if(!m){toast('링크를 못 불러왔어요. 잠시 뒤 다시 눌러 주세요',4000);return;}
   kkAsk(function(){var msg=rLinkMsg(t);copyText(msg);
-    try{navigator.share({text:msg}).then(function(){rMark(t,'lkakao',b);toast('카톡에서 손님을 골라 보내 주세요. 문구가 빠졌으면 입력칸을 길게 눌러 [붙여넣기] (복사돼 있어요)\n(방금 저장한 손님이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
+    try{navigator.share({text:msg}).then(function(){rMark(t,'lkakao',b);toast('카톡에서 고객을 골라 보내 주세요. 문구가 빠졌으면 입력칸을 길게 눌러 [붙여넣기] (복사돼 있어요)\n(방금 저장한 고객이 안 보이면 카톡 친구 목록 새로고침 ↻)',8000);},
       function(e){if(e&&e.name==='AbortError')return;toast('공유창을 못 열었어요. 한 번 더 눌러 주세요 ('+(e&&e.name||e)+')',5000,rCu(t));});}
     catch(e){toast('공유창을 못 열었어요: '+(e&&e.message||e),5000,rCu(t));}});}
 function rShare(t,s,kind,b){var phone=String(s.phone||'').replace(/-/g,'');
   var sl=isSale(s.kind||(remoteRec[t]||{}).k),uk=usimKey(s.staff); /* v5.31.1 판매 서류 = 유심 이동 안내 같이 */
   var ready=!!rImgCache[t]&&(!sl||!!usimBl[uk]);b.disabled=true;
   return Promise.all([rImgBlob(t,s),sl?usimBlob(uk).catch(function(){return null;}):null]).then(function(rr){var bl=rr[0],uf=rr[1]?usimFile(uk):null;b.disabled=false;
-    var nm=(s.file||('매매계약서_'+(s.name||'손님')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
+    var nm=(s.file||('매매계약서_'+(s.name||'고객')+(bl.type==='image/jpeg'?'.jpg':'.png'))).replace(/[\\\/:*?"<>|\s]/g,'');
     var file=new File([bl],nm,{type:bl.type||'image/png'}),fs=uf?[file,uf]:[file],txt=uf?usimGreet(rGreetFor(t,s)):rGreetFor(t,s),data={files:fs,title:'세모폰 서류',text:txt};
     if(navigator.canShare&&!navigator.canShare(data))data={files:fs,title:'세모폰 서류'};
     return copyText(kind==='kakao'?txt:phone).then(function(ok){
@@ -4282,7 +4282,7 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
   /* v5.33 업무폰 판매 카드: 결제 계좌 안내 (⑥ 문구) — 문자(sms:) / 카톡(공유창, 글만) */
   if(a==='accts'||a==='acctk'){var am=TX.acctMsg(s.name,s.total);copyText(am);
     if(a==='accts'){if(!s.phone){toast('번호가 없어요. 계좌 안내만 복사했어요',4000);return;}rOpenSms(s.phone,am);rMark(t,a,b);toast('문자 앱에 계좌 안내가 채워져요. 안 채워졌으면 붙여넣기 하세요 (복사돼 있어요)',6000);return;}
-    try{navigator.share({text:am}).then(function(){rMark(t,a,b);toast('카톡에서 손님을 골라 보내 주세요. 문구가 빠졌으면 붙여넣기 하세요 (복사돼 있어요)',6000);},
+    try{navigator.share({text:am}).then(function(){rMark(t,a,b);toast('카톡에서 고객을 골라 보내 주세요. 문구가 빠졌으면 붙여넣기 하세요 (복사돼 있어요)',6000);},
       function(e){if(e&&e.name==='AbortError')return;toast('공유창을 못 열었어요. 계좌 안내는 복사돼 있어요 ('+(e&&e.name||e)+')',5000);});}
     catch(e){toast('공유창을 못 열었어요. 계좌 안내는 복사돼 있어요',5000);}return;}
   if(a==='upm'){copyText(rUpmText(t,s)).then(function(ok){toast(ok?'UPM 서식을 복사했어요 (2줄)':'복사 실패',3000);if(ok)rMark(t,'upm',b);});return;}
@@ -4298,7 +4298,7 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
     var an=document.createElement('a');an.href=href;document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);},500);
     toast('문자 앱이 열리면 계약서 이미지는 직접 첨부해 주세요 (PC는 휴대폰과 연결 앱이 있을 때만 열려요)',6000);return;}
   /* v5.30: [삭제] = 휴지통으로 (30일 안에 되살리기 가능) */
-  if(a==='del'){var rr0=remoteRec[t]||{};var sm='<div style="font-size:15px;font-weight:500;color:#666;margin-top:8px;line-height:1.5;word-break:keep-all">'+(rr0.st==='open'?'<span class="nw">손님 링크는 바로 닫혀요.</span><br>':'')+'<span class="nw">'+TRASH_DAYS+'일 안에 되살릴 수 있어요.</span></div>';
+  if(a==='del'){var rr0=remoteRec[t]||{};var sm='<div style="font-size:15px;font-weight:500;color:#666;margin-top:8px;line-height:1.5;word-break:keep-all">'+(rr0.st==='open'?'<span class="nw">고객 링크는 바로 닫혀요.</span><br>':'')+'<span class="nw">'+TRASH_DAYS+'일 안에 되살릴 수 있어요.</span></div>';
     confirmBox('<span class="nw">'+(rr0.st==='open'?'이 링크를':'이 서류를')+'</span> <span class="nw">휴지통으로 옮길까요?</span>'+sm,function(){rTrashIn(t);},'휴지통으로',true);return;}
   if(a==='tundo'){rTrashOut(t);return;}
   if(a==='tpurge'){rTrashPurge(t);return;}
@@ -4318,18 +4318,18 @@ function rAct(e){var b=e.target.closest('[data-ra]');if(!b)return;var t=b.getAtt
           b.setAttribute('data-step','2');b.textContent='인사말 복사';clearTimeout(b.__t);b.__t=setTimeout(function(){b.removeAttribute('data-step');b.textContent='✓ 카톡으로 보내기';},30000);
           toast('PC 카톡 대화방에 Ctrl+V 하세요. 그다음 [인사말 복사] → Ctrl+V',6000);}
         else{rMark(t,'cimg',b);toast('계약서 이미지를 복사했어요. 카톡 채팅방에서 Ctrl+V 하세요',4000);}}
-      else{return rFile(t,'img').then(function(buf){rDownload(new Blob([buf],{type:s.mime||'image/png'}),'매매계약서_'+String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,'')+(s.mime==='image/jpeg'?'.jpg':'.png'));
+      else{return rFile(t,'img').then(function(buf){rDownload(new Blob([buf],{type:s.mime||'image/png'}),'매매계약서_'+String(s.name||'고객').replace(/[\\\/:*?"<>|\s]/g,'')+(s.mime==='image/jpeg'?'.jpg':'.png'));
         toast('이 브라우저는 이미지 복사를 지원하지 않아 다운로드했어요. 카톡에 끌어다 놓아 주세요',5000);});}})
     .catch(function(e){toast('복사 실패: '+(e&&e.message||e));}).then(function(){b.disabled=false;});return;}
   var K2=remoteKeys[t];if(!K2)return;b.disabled=true;
   RT.getFile(t,a).then(function(str){if(!str)throw new Error('파일이 없어요');return KC.decB(K2,str,t+'/'+a);})
-  .then(function(buf){var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),f=s.file||'';
+  .then(function(buf){var nm=String(s.name||'고객').replace(/[\\\/:*?"<>|\s]/g,''),f=s.file||'';
     if(a==='img'){var ext=s.mime==='image/jpeg'?'.jpg':'.png';rDownload(new Blob([buf],{type:s.mime||'image/png'}),(f?f.replace(/\.(png|jpg)$/,''):'매매계약서_'+nm)+ext);}
     else rDownload(new Blob([buf],{type:'image/jpeg'}),'신분증_'+nm+'_'+(f.match(/_(\d{8}_\d{4})/)||['',''])[1]+'.jpg');
     toast('다운로드 폴더에 저장했어요');})
   .catch(function(e){toast('받기 실패: '+(e&&e.message||e));}).then(function(){b.disabled=false;});}
 /* v5.17: 계약서·신분증 이미지 보기 (폰 더보기) */
-function rView(t,s,a){var M=$('vwM'),L=$('vwImg'),vk=s.kind||(remoteRec[t]||{}).k;$('vwT').textContent=(a==='img'?(isSale(vk)?'판매 계약서':(isRestore(vk)?'신청서':'계약서')):'신분증')+' — '+(s.name||'손님')+'님';
+function rView(t,s,a){var M=$('vwM'),L=$('vwImg'),vk=s.kind||(remoteRec[t]||{}).k;$('vwT').textContent=(a==='img'?(isSale(vk)?'판매 계약서':(isRestore(vk)?'신청서':'계약서')):'신분증')+' — '+(s.name||'고객')+'님';
   L.innerHTML='<div class="cmpNo">불러오는 중…</div>';M.classList.remove('hide');
   rFile(t,a).then(function(buf){var u=URL.createObjectURL(new Blob([buf],{type:a==='img'?(s.mime||'image/png'):'image/jpeg'}));
     L.innerHTML='<img src="'+u+'" alt="'+(a==='img'?'계약서':'신분증')+'">';})
@@ -4374,7 +4374,7 @@ var AS=(function(){
     /* v5.21.1: 예전에 이 PC에만 저장 기록이 있던 건은 서버에도 '저장됨'을 남겨 폰 경고가 사라지게 */
     if(saved()[t]&&r&&!(r.sent&&r.sent.save)&&!busy[t]){var now0=Date.now();r.sent=r.sent||{};r.sent.save=now0;RT.mark(t,{save:now0}).catch(function(){});try{asWarnUpdate();}catch(e){}return;}
     if(!ok||!dir||perm!=='granted'||busy[t]||saved()[t])return;if(!resaveAll&&r&&r.sent&&r.sent.save)return;busy[t]=1;
-    var nm=String(s.name||'손님').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'년 '+pad(d0.getMonth()+1)+'월';
+    var nm=String(s.name||'고객').replace(/[\\\/:*?"<>|\s]/g,''),d0=new Date(r.dt||r.ts||Date.now()),mon=d0.getFullYear()+'년 '+pad(d0.getMonth()+1)+'월';
     var v2=String(s.vcf2||s.vcf||(nm+'님 '+String(d0.getFullYear()).slice(2)+pad(d0.getMonth()+1)+pad(d0.getDate())));
     var base0=v2.replace(/[\\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_'),ext=(s.mime==='image/jpeg'?'.jpg':'.png'),md,base,sfx=isSale(s.kind||(r&&r.k))?'_판매계약서':(isRestore(s.kind||(r&&r.k))?'_신청서':'_계약서'); /* v5.28: 복원은 '홍길동님_S24U복원_261210_신청서.png' */ /* v5.26: 판매는 '홍길동님_플립6판매_261210_판매계약서.png' */
     dir.getDirectoryHandle(mon,{create:true}).then(function(h){md=h;return freeBase(md,base0,ext,sfx);}).then(function(b){base=b;return rFile(t,'img');})
@@ -4444,7 +4444,7 @@ function rCompare(t){var i=remoteInfo[t]||{},s=i.s||{},x=i.x||{},v=x.v||{},d=s.d
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',btns);else setTimeout(btns,0);
 })();
 function isTabletUrl(){return /^#tablet/.test(location.hash)||/[?&]mode=tablet/.test(location.search);}
-/* ---------- 손님 화면 ---------- */
+/* ---------- 고객 화면 ---------- */
 var D=null,C=null,previewOnly=false,outBlob=null,outUrl=null,outName='',step=0,curId=null,isTablet=false,custReady=false;
 var NSTEP=5;
 /* v5.27: 첫 화면 상태 — st: why(온 이유) · hold(서류 기다림), want: sell·buy·open
@@ -4517,7 +4517,7 @@ var FLD={
   icpw:{s:'lock',vis:rsIphone,chk:function(){return LOCK.pw?'':TP('e_icpw');}},
   agR1:{s:'ragree',chk:function(){return C.agR1?'':TP('e_agree');}},
   agR2:{s:'preview',vis:function(){return isRestore(KIND);},chk:function(){return C.agR2?'':TP('e_agree');}},
-  /* v5.31 구매 내역서 손님 확인 */
+  /* v5.31 구매 내역서 고객 확인 */
   agS1:{s:'sagree',chk:function(){return C.agS1?'':TP('e_ack');}},
   agS2:{s:'sagree',chk:function(){return C.agS2?'':TP('e_ack');}},
   agS3:{s:'sagree',chk:function(){return C.agS3?'':TP('e_ack');}},
@@ -4534,7 +4534,7 @@ function lkKindUi(){var el=$('lKind');if(!el)return;var ip=rsIphone(),sig=ip?'ip
     chips(el,L.map(function(x){return x[1];}),function(v){var m=LK_KIND.filter(function(x){return x[1]===v;})[0];LOCK.k=m?m[0]:'';onAny(['lkind','lpat','lpin']);});}
   setChip(el,(L.filter(function(x){return x[0]===LOCK.k;})[0]||[])[1]||'');}
 function lockClear(){LOCK={k:'',pat:'',pin:'',id:'',pw:''};try{LP.set('');['lPatT','lPin','lIcId','lIcPw'].forEach(function(i){var e=$(i);if(e)e.value='';});var lk=$('lKind');if(lk)setChip(lk,'');lkKindUi();}catch(e){}}
-/* v5.28.1 신청 내용(복구 항목·복원 매체·기존 단말)은 손님이 골라요 — 처음엔 직원이 보낸 값(D.rs), 손님이 고치면 손님 값(C.rs) */
+/* v5.28.1 신청 내용(복구 항목·복원 매체·기존 단말)은 고객이 골라요 — 처음엔 직원이 보낸 값(D.rs), 고객이 고치면 고객 값(C.rs) */
 function rsC(){if(!C.rs){var r=(D&&D.rs)||{};C.rs={it:(r.it||[]).slice(),med:r.med||'',old:r.old||''};C.rsPre=!!((r.it&&r.it.length)||r.med||r.old);}return C.rs;}
 function rsView(D,c){var r={},s=(D&&D.rs)||{};for(var k in s)r[k]=s[k];var x=c&&c.rs;if(x){delete r.it;delete r.med;delete r.old;if(x.it&&x.it.length)r.it=x.it.slice();if(x.med)r.med=x.med;if(x.old)r.old=x.old;}if(r.it)r.it=r.it.map(function(v){return v==='보안폴더(2만 추가)'?'보안폴더(비용 추가)':v;});return r;} /* v5.33.5 옛 값 */
 function rsChipLbl(x){var m=/^(.+?)(\(.+\))$/.exec(x);return m?esc(m[1])+'<small>'+esc(m[2])+'</small>':esc(x);}
@@ -4730,7 +4730,7 @@ function renderMvInfo(){var el=$('mvInfo');if(!el)return;if(!isMv(KIND)){el.inne
   el.innerHTML='<div class="mvbox"><div><b>통신사</b>'+esc(D.mc)+'</div><div><b>요금제</b>'+esc(i.fee)+'</div><div><b>기본 제공량</b>'+esc(i.quota||'-')+'</div>'+(i.pay?'<div><b>개통 시 결제</b><span style="white-space:nowrap">'+won(i.pay)+'원</span></div>':'')+(feeLine(D)?'<div><b>가입비·유심비</b><span>'+feeLine(D).split(' · ').map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(' · ')+'</span></div>':'')+'<div class="r"><b>해지·하향 가능일</b><span>'+esc(i.cancel).replace(/\s*(\([^)]*\))$/,' <span style="white-space:nowrap">$1</span>')+'</span></div><div class="sm">※ 약정·위약금은 없어요. 위 날짜까지만 유지해 주세요.</div></div>';}
 /* v3.0: 서류 종류 바꾸기 (확인사항·제목·안내 문구) */
 function setKind(k){KIND=KSTEPS[k]?k:'used';
-  try{var hx=hwIdx(KIND);[0,1,2].forEach(function(i){var f=$('f_hw'+(i+1));if(!f)return;var on=hx.indexOf(i)>=0;f.classList.toggle('hide',!on);var n=f.querySelector('.hwq .n');if(n&&on)n.textContent=hx.indexOf(i)+1;});}catch(e){}NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&(isEvent(n)||n.nr))&&!(isVisit&&n.t===EV_REMOTE);}); /* v5.25.12: 매장 방문 손님 — 택배 혜택 안내 뺌 */
+  try{var hx=hwIdx(KIND);[0,1,2].forEach(function(i){var f=$('f_hw'+(i+1));if(!f)return;var on=hx.indexOf(i)>=0;f.classList.toggle('hide',!on);var n=f.querySelector('.hwq .n');if(n&&on)n.textContent=hx.indexOf(i)+1;});}catch(e){}NOTICE=NOTICES[KIND].filter(function(n){return !(isRemote&&(isEvent(n)||n.nr))&&!(isVisit&&n.t===EV_REMOTE);}); /* v5.25.12: 매장 방문 고객 — 택배 혜택 안내 뺌 */
   /* v4.2: 회색(일반) 항목이 1개만 남으면 외롭지 않게 빨간 확인 카드로 */
   if(NOTICE.filter(function(n){return !n.r;}).length===1)NOTICE=NOTICE.map(function(n){return n.r?n:{r:1,t:n.t};});calcRed();noticeFLD();NSTEP=KSTEPS[KIND].length;
   if(custReady||$('ckList'))buildNotice();
@@ -4774,7 +4774,7 @@ function custInit(){
   var tgLast=0;document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-tghost]');if(!g||g.style.visibility==='hidden')return;{e.preventDefault();if(isRemote&&!(D&&D.t))return;
     var now=Date.now();if(now-tgLast>1200){tgLast=now;return;}tgLast=0; /* v5.16: 두 번 연속 눌러야 */
     if(secOf(step)==='preview'){if((!D||D._ex)&&!isRemote&&TEST.cust()){var a=(D&&D._ex===499000)?500000:499000;D=null;tEnsureD(a);toast(a===499000?'🧪 예시 기기 49만9천원 (신분증 없음 경우) — 다시 두 번 누르면 50만원':'🧪 예시 기기 50만원 (신분증 필요 경우) — 다시 두 번 누르면 49만9천원',4000);}return;} /* v5.22.6: ③ 대기 화면에서 두 번 = PC 없이 예시 기기 · v5.24.11: 49만↔50만원 번갈아 */
-    if(!TEST.cust()&&C&&(String(C.name||'').trim()||String(C.phone||'').trim())){toast('손님이 이미 입력 중이라 테스트로 바꾸지 않았어요',3000);return;}window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
+    if(!TEST.cust()&&C&&(String(C.name||'').trim()||String(C.phone||'').trim())){toast('고객이 이미 입력 중이라 테스트로 바꾸지 않았어요',3000);return;}window.__tOnce=true;if(D)D.t=1;TEST.ui();tFill();if(D)D.t=1;refreshDyn();renderPreview();TEST.ui();toast('🧪 테스트로 채웠어요 (이 서류만)',2500);}});
   $('cForm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tfill],[data-tauto],[data-tsig]');if(!b)return;e.preventDefault();
     if(b.hasAttribute('data-tauto'))tAuto();else if(b.hasAttribute('data-tsig')){if(!SIG.has())tDraw($('sig'));}else{tFill();toast('🧪 ①·②·④를 채웠어요. 신분증·서명은 직접 해 주세요');}});
@@ -4929,7 +4929,7 @@ function tEnsureD(amt){if(D||!TEST.cust())return;amt=amt||500000;var now=Date.no
   D=mkD(v);D.t=1;if(!isMv(KIND))D._ex=amt;curId=null;if(C&&!C.rsT){delete C.rs;try{rsChipsSync();}catch(e){}}refreshDyn();renderPreview();if(isMv(KIND))renderMvInfo();TEST.ui();if(step>=1&&step<=NSTEP)showStep(step);if(!arguments.length)toast('🧪 예시 기기 정보로 채웠어요');}
 function tAgree(){['agT','ag2','agID','agU','agH','hok','idok','agR1','agR2','agS1','agS2','agS3','agS4'].forEach(function(id){var e=$(id),f=$('f_'+id);if(e&&f&&!f.classList.contains('hide')&&!e.checked)e.click();});}
 /* ② 화면에서 ①·②·④ 필수를 채움 (신분증·서명은 직접) */
-/* v5.22.6: 태블릿 매장 테스트는 손님 정보만 채우고 기기 정보는 PC에서 오길 기다려요 (③ 대기 화면도 시험 가능) */
+/* v5.22.6: 태블릿 매장 테스트는 고객 정보만 채우고 기기 정보는 PC에서 오길 기다려요 (③ 대기 화면도 시험 가능) */
 function tFill(){if(isRemote)tEnsureD();var a=$('ckAll');if(a&&!a.classList.contains('on'))a.click();
   if(isRestore(KIND)){tSet('rName','홍길동');tSet('rPhone','01000000000');if(secOf(step)==='rinfo'&&!rsC().it.length)tChip('cRsIt','전체');
     if(secOf(step)==='lock'){if(!LOCK.k)tChip('lKind',rsIphone()?'비밀번호':'패턴');if(LOCK.k==='pat'&&!LOCK.pat){$('lPatT').value='1-2-3-6-9';$('lPatT').dispatchEvent(new Event('input',{bubbles:true}));}tSet('lPin','0000');tSet('lIcId','test@icloud.com');tSet('lIcPw','test-pass');}
@@ -5390,7 +5390,7 @@ var IdEd=(function(){
     $('idRetake').onclick=function(){close();Cam.open();};
     ['idFile','idFileG'].forEach(function(id){$(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(f)Crop.open(f);});}); /* v5.25.0: 카메라·사진첩 사진은 먼저 테두리 자르기 */
     $('bIdCam').onclick=function(){
-      if(!C.agID){setBad('agID',isRemote?'먼저 위의 신분증 사본 수집·이용 동의에 체크해 주세요':'먼저 손님이 신분증 사본 수집·이용에 동의(체크)해야 촬영할 수 있어요');fw('agID').scrollIntoView({block:'center',behavior:'smooth'});toast('손님 동의 체크 후 촬영해 주세요');return;}
+      if(!C.agID){setBad('agID',isRemote?'먼저 위의 신분증 사본 수집·이용 동의에 체크해 주세요':'먼저 고객이 신분증 사본 수집·이용에 동의(체크)해야 촬영할 수 있어요');fw('agID').scrollIntoView({block:'center',behavior:'smooth'});toast('고객 동의 체크 후 촬영해 주세요');return;}
       Cam.open();};
     window.addEventListener('resize',function(){if(img&&!$('idm').classList.contains('hide')&&!$('idEd').classList.contains('hide'))layout();});}
   function reset(){close();kind='';boxes=[];rot=0;}
@@ -5435,7 +5435,7 @@ function telSaleImg(Dv,c,stamp){var cap=$('cap');cap.innerHTML=contractHTML(Dv,c
    직원 계정은 _remote·_rfile에 쓸 수 있어서 Firebase 규칙은 그대로예요 */
 function invOpen(t){var i=remoteInfo[t],s=i&&i.s,x=s&&s.sale;if(!x||!x.tel)return;
   if(FA.on&&!isStaffAcct()){toast('직원 계정으로 로그인해야 송장을 넣을 수 있어요',4000);return;}
-  $('ivH').textContent=x.inv?'송장 수정':'송장 추가';$('ivT').textContent=(s.name||'손님')+' 님 · 전화 주문 판매 계약서 — 저장하면 계약서 이미지의 주문 방식 줄이 바뀌어요';
+  $('ivH').textContent=x.inv?'송장 수정':'송장 추가';$('ivT').textContent=(s.name||'고객')+' 님 · 전화 주문 판매 계약서 — 저장하면 계약서 이미지의 주문 방식 줄이 바뀌어요';
   [].forEach.call($('ivShip').children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===(x.ship||'택배'));});
   $('ivShip').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});};
   $('ivInv').value=x.inv||'';$('ivErr').textContent='';$('ivY').disabled=false;$('ivY').textContent='저장';$('ivM').classList.remove('hide');setTimeout(function(){try{$('ivInv').focus();}catch(e){}},50);
@@ -5444,8 +5444,8 @@ function invOpen(t){var i=remoteInfo[t],s=i&&i.s,x=s&&s.sale;if(!x||!x.tel)retur
   $('ivY').onclick=function(){var b=$('ivY');if(b.disabled)return;var sb=$('ivShip').querySelector('.on'),so=soClean({tel:1,ship:sb?sb.getAttribute('data-v'):'택배',inv:$('ivInv').value});
     b.disabled=true;b.textContent='저장하는 중…';
     invSave(t,so).then(function(){$('ivM').classList.add('hide');var rec=remoteRec[t]||{},sn=rec.sent||{},was=Object.keys(sn).some(function(k){return k!=='man'&&sn[k];});
-        toast(was?'송장을 추가했어요. 손님에게 다시 보내 주세요.':'송장을 저장했어요 · 계약서 이미지도 바꿨어요',was?7000:4000);
-        try{aLog('inv','송장 추가',(s.name||'손님')+' 님 · '+soTxt(so));}catch(e){}},
+        toast(was?'송장을 추가했어요. 고객에게 다시 보내 주세요.':'송장을 저장했어요 · 계약서 이미지도 바꿨어요',was?7000:4000);
+        try{aLog('inv','송장 추가',(s.name||'고객')+' 님 · '+soTxt(so));}catch(e){}},
       function(e){b.disabled=false;b.textContent='저장';$('ivErr').textContent='저장 실패: '+(e&&e.message||e)+' — 인터넷·직원 로그인을 확인해 주세요';});};}
 function invSave(t,so){var rec=remoteRec[t],i=remoteInfo[t];if(!rec||!i||!i.s)return Promise.reject(new Error('서류 정보 없음'));
   var x=i.x||{},v=JSON.parse(JSON.stringify(x.v||{})),pre=x.pre||{},K,sum=JSON.parse(JSON.stringify(i.s)),mime;delete sum.vcf2;delete sum.lnm; /* 목록에서 붙인 값은 빼고 */
@@ -5532,11 +5532,11 @@ function faceUpload(blob){
   var lk=null;if(rsK){sum.rs={cost:(D.rs&&D.rs.cost)||''};
     if(LOCK.k||LOCK.id||LOCK.pw){lk={k:LOCK.k};if(LOCK.k==='pat'&&LOCK.pat)lk.pat=LOCK.pat;if(LOCK.k==='pin'&&LOCK.pin)lk.pin=LOCK.pin;if(LOCK.id)lk.id=LOCK.id;if(LOCK.pw)lk.pw=LOCK.pw;if(lk.k==='none'&&!lk.id&&!lk.pw)lk=null;}}
   if(isMv(KIND))sum.mv={mc:D.mc||'',mp:D.mp||''};
-  if(sl)sum.sale={pay:(D.pay||[]).slice(),due:saleDueSum(D),ok:C.agSAt||''}; /* v5.26 판매: 결제 방법 (UPM 서식) · v5.31 기한·손님 확인 시각 */
-  var v={p:D.p,d:D.d,m:D.m,r:D.r,k:KIND};if(D.mc){v.mc=D.mc;v.mp=D.mp;}if(sl){v.pay=(D.pay||[]).slice();if(D.as)v.as=D.as.slice();}if(rsK){var rsv=rsClean(rsView(D,C));if(rsv)v.rs=rsv;} /* v5.28.1: 손님이 고른 신청 내용 */if(D.t)v.t=1;
+  if(sl)sum.sale={pay:(D.pay||[]).slice(),due:saleDueSum(D),ok:C.agSAt||''}; /* v5.26 판매: 결제 방법 (UPM 서식) · v5.31 기한·고객 확인 시각 */
+  var v={p:D.p,d:D.d,m:D.m,r:D.r,k:KIND};if(D.mc){v.mc=D.mc;v.mp=D.mp;}if(sl){v.pay=(D.pay||[]).slice();if(D.as)v.as=D.as.slice();}if(rsK){var rsv=rsClean(rsView(D,C));if(rsv)v.rs=rsv;} /* v5.28.1: 고객이 고른 신청 내용 */if(D.t)v.t=1;
   msg('서류를 매장에 전달하는 중이에요…');
   var lockP=!rsK?Promise.resolve():(!lk?Promise.resolve('none'):Crypt.enc(lk,'lock|'+tok).then(function(e){return RT.putLock(tok,e);}).then(function(){lockClear();return 'ok';},function(e){var em=String(e&&e.message||e);return /HTTP 40[013]/.test(em)?'rules':'fail';}));
-  var enc=lockP.then(function(lr){if(rsK){sum.lock=lr;if(lr==='rules')sum.flags.push('진입 비밀번호를 못 올렸어요 — Firebase 규칙 v5.28을 게시해 주세요 (손님께 다시 확인)');else if(lr==='fail')sum.flags.push('진입 비밀번호를 못 올렸어요 — 손님께 다시 확인');}
+  var enc=lockP.then(function(lr){if(rsK){sum.lock=lr;if(lr==='rules')sum.flags.push('진입 비밀번호를 못 올렸어요 — Firebase 규칙 v5.28을 게시해 주세요 (고객님께 다시 확인)');else if(lr==='fail')sum.flags.push('진입 비밀번호를 못 올렸어요 — 고객님께 다시 확인');}
     return jpegIfBig(blob);}).then(function(bl){sum.mime=bl.type||'image/png';if(sum.mime==='image/jpeg')sum.file=fname.replace(/\.png$/,'.jpg');
     return Promise.all([blobBytes(bl).then(function(b){return KC.encB(K,b,tok+'/img');}),idb?blobBytes(idb).then(function(b){return KC.encB(K,b,tok+'/id');}):null,
       KC.encJ(K,sum,tok),KC.encJ(K,{v:v,pre:{}},tok),Crypt.enc({k:KC.u2url(K)},tok)]);});
@@ -5554,7 +5554,7 @@ function copyText(t){
   return Promise.resolve(legacy());}
 /* 카톡·MMS 인사말 (v2.2) */
 var INTRO_TEXT='Since2011 중고폰 거래소 세모폰\n📞 010-4837-5447\n\n📍 인천 부평구 체육관로 18, 대경프라자 403호\n\n🕘 평일 09:00~21:00\n/ 주말·공휴일 12:00~21:00\n\n📱 중고폰 사고·팔고·\n데이터 복원·알뜰폰·선불폰 개통\n\n정확한 위치·리뷰·사진 보기\n🔗 https://naver.me/FRLk6x6Y';
-/* v5.17: 인사말·비대면 링크 문구 — 직원이 직접 고침 (손님 정보 없음)
+/* v5.17: 인사말·비대면 링크 문구 — 직원이 직접 고침 (고객 정보 없음)
    v5.24: 모든 기기 공통 — Firebase pending/…_tx = {buy,sale,open,link,intro, ts} (직원만 쓰기, 직원·태블릿 읽기).
    받은 값은 이 기기에 캐시(semophone_tx_v2). 서버에 못 올리면(규칙 미게시·오프라인) 이 기기에만 두고 다음에 다시 올려요.
    예전 기기별 문구(semophone_tx_v1)는 버려요 — 새 기본 문구를 덮지 않게. */
@@ -5640,7 +5640,7 @@ var TX=(function(){var LS='semophone_tx_v2';try{localStorage.removeItem('semopho
 })();
 function greetText(){return greetFor(C&&C.name,KIND,D?total(D.p):0);}
 function greetFor(name,k,amt){var c=k?kCat(k):'buy';return TX.fill(c,{name:name,amt:won(+amt||0)});} /* v5.23.16: 매입·판매·개통 인사말 따로 */
-/* v4.3: 입금 완료 문자 (손님이 '아니요, 문자 주세요'를 고른 경우) */
+/* v4.3: 입금 완료 문자 (고객이 '아니요, 문자 주세요'를 고른 경우) */
 function paidText(){return greetText();}
 function paidHref(){return 'sms:'+String(C&&C.phone||'').replace(/\D/g,'')+'?body='+encodeURIComponent(paidText());}
 function paidRefresh(){var on=!isRemote&&!isMv(KIND)&&C&&C.dep==='sms';$('paidBox').classList.toggle('hide',!on);if(on)$('bPaid').setAttribute('href',paidHref());}
@@ -5728,7 +5728,7 @@ function showWait(){timerStop();resetForm();D=null;curId=null;try{TXT.load();}ca
   showStep(0);
   try{history.replaceState({ef:0,id:null},'');}catch(e){}
   if(isTablet)Transport.get().then(onPending,function(){});}
-/* 손님이 직접 고르면 PC에서 보내기 전에도 앞 단계를 먼저 진행 — 정보는 도착하면 붙음 */
+/* 고객이 직접 고르면 PC에서 보내기 전에도 앞 단계를 먼저 진행 — 정보는 도착하면 붙음 */
 function startBlank(k){timerStop();setKind(k);resetForm();D=null;curId=null;sess=Date.now();
   $('cust').classList.remove('hide');$('staff').classList.add('hide');pwRefresh();
   try{history.pushState({ef:1,id:sess},'');}catch(e){}
@@ -5737,8 +5737,8 @@ function startBlank(k){timerStop();setKind(k);resetForm();D=null;curId=null;sess
 function banner(t){var b=$('pwBanner');b.textContent=t;b.classList.toggle('hide',!t);}
 function loadPre(v){
   if(!v||!v.x)return Promise.resolve({pre:null,msg:''});
-  if(!Crypt.pw())return Promise.resolve({pre:null,msg:'[직원] 이 태블릿에 매장 비밀번호가 설정되지 않아 PC에서 보낸 손님 정보를 열 수 없어요. 서류 고르는 화면의 [설정]에서 PC와 같은 비밀번호를 넣어 주세요.'});
-  return Crypt.dec(v.x,v.id).then(function(o){return {pre:o,msg:''};},function(){return {pre:null,msg:'[직원] 매장 비밀번호가 PC와 달라요 — PC에서 보낸 손님 정보를 열 수 없어요. 서류 고르는 화면에서 비밀번호를 PC와 같게 맞춰 주세요.'};});}
+  if(!Crypt.pw())return Promise.resolve({pre:null,msg:'[직원] 이 태블릿에 매장 비밀번호가 설정되지 않아 PC에서 보낸 고객 정보를 열 수 없어요. 서류 고르는 화면의 [설정]에서 PC와 같은 비밀번호를 넣어 주세요.'});
+  return Crypt.dec(v.x,v.id).then(function(o){return {pre:o,msg:''};},function(){return {pre:null,msg:'[직원] 매장 비밀번호가 PC와 달라요 — PC에서 보낸 고객 정보를 열 수 없어요. 서류 고르는 화면에서 비밀번호를 PC와 같게 맞춰 주세요.'};});}
 function mkD(v){var o={id:v.id,ts:v.ts,k:v.k||'used',d:v.d,m:v.m,r:v.r,p:realP(v.p)};['sd','sa','mc','mp','mj','mu','fj','fu','fua','pay','rs','as'].forEach(function(k){if(v[k]!==undefined)o[k]=v[k];});if(o.sd!==undefined)o.sd=String(o.sd||'').replace(/\D/g,'').slice(0,8);if(v.t||(isTablet&&!isRemote&&TEST.on()))o.t=1;return o;}
 function openCustomer(data,pre,msg,keep){
   preSell=false;document.body.classList.remove('presell');
@@ -5751,7 +5751,7 @@ function openCustomer(data,pre,msg,keep){
   try{if(history.state&&history.state.ef===0)history.replaceState({ef:1,id:sess},'');else history.pushState({ef:1,id:sess},'');}catch(e){}
   showStep(1);
 }
-/* v5.27: 손님이 첫 화면에서 미리 적은 것 — PC가 보낸 값이 있으면 PC 값, 비어 있으면 손님 값 */
+/* v5.27: 고객이 첫 화면에서 미리 적은 것 — PC가 보낸 값이 있으면 PC 값, 비어 있으면 고객 값 */
 function keepSnap(){if(isRemote||!C)return null;var k;try{k=JSON.parse(JSON.stringify(C));}catch(e){return null;}
   k._sell=W.want==='sell'||preSell;k._done=!!W.info&&!preSell;return k;}
 function mergeKeep(K){if(!K)return;
@@ -5789,7 +5789,7 @@ function infoFocus(){setTimeout(function(){var first=null;
   Object.keys(FLD).forEach(function(k){var f=FLD[k];if(f.s!=='info'||!vis(k)||!f.chk())return;var w=fw(k);if(!w||w.offsetParent===null)return;
     if(!first||(first.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_PRECEDING))first=w;});
   if(first)first.scrollIntoView({block:'center',behavior:'smooth'});},80);}
-/* 다른 종류로 보내면 PC가 이겨요: 종류를 바꾸고, 겹치는 손님 정보는 두고, ①부터 다시 */
+/* 다른 종류로 보내면 PC가 이겨요: 종류를 바꾸고, 겹치는 고객 정보는 두고, ①부터 다시 */
 function switchKind(k){var keep=C;setKind(k);C=blankC();
   ['name','birth','phone','carrier','bank','bankEtc','acct','dep','us','u','hd','h','g','relAuto','addr','buy'].forEach(function(x){if(keep[x]!==undefined)C[x]=keep[x];});
   clearMarks();SIG.clear();WHYP.clear();HW.forEach(function(p){p.clear();});syncUI();
@@ -5906,7 +5906,7 @@ function wmCheck(){var d=TXT_DEF[WM.k];if(!d)return true;var v=wmVal(),bad=[],bl
   $('wmCnt').textContent=n+'자'+(d.max?' / '+d.max+'자':'');$('wmCnt').classList.toggle('over',!!(d.max&&n>d.max));
   $('wmWarn').innerHTML=bad.concat(WM_WARN).map(function(x){return '<div>⚠ '+esc(x)+'</div>';}).join('');
   $('wmSave').disabled=block;return !block;}
-/* 미리보기 — 실제 손님 화면 CSS 그대로 iframe(폭 360·402·800·1280)에 그 칸만 옮겨 그려요 */
+/* 미리보기 — 실제 고객 화면 CSS 그대로 iframe(폭 360·402·800·1280)에 그 칸만 옮겨 그려요 */
 function wmCtx(k){var d=TXT_DEF[k];if(d.sel==='@toast')return null;var el=d.sel?document.querySelector(d.sel):document.querySelector('[data-t="'+k+'"]');if(!el)return null;
   var ctx=el;if(/^(SPAN|SMALL)$/.test(el.tagName)&&el.parentNode&&el.parentNode.closest&&el.parentNode.closest('.q,.h3,h2,button,label,.btn'))ctx=el.parentNode;
   return {el:el,ctx:ctx};}
@@ -5963,7 +5963,7 @@ function wmSave(){var k=WM.k,d=TXT_DEF[k];if(!d||!wmCheck())return;var v=wmVal()
   if(v===d.t){if(TXT.get(k))wmReset();else toast('기본 문구와 같아요');return;}
   var o=TXT.get(k);if(o&&o.t===v){toast('바뀐 게 없어요');return;}
   $('wmSave').disabled=true;
-  TXT.save(k,v).then(function(){toast('저장했어요 — 태블릿·손님 화면에 바로 반영돼요');wmMeta();wmList();$('wmSave').disabled=false;if(!$('wmHistL').classList.contains('hide'))wmHistLoad();},
+  TXT.save(k,v).then(function(){toast('저장했어요 — 태블릿·고객 화면에 바로 반영돼요');wmMeta();wmList();$('wmSave').disabled=false;if(!$('wmHistL').classList.contains('hide'))wmHistLoad();},
     function(e){$('wmSave').disabled=false;toast('저장하지 못했어요: '+(e&&e.message||e),6000);});}
 function wmReset(){var k=WM.k;if(!TXT.get(k)){toast('이미 기본 문구예요');return;}
   TXT.reset(k).then(function(){toast('원래 문구로 돌렸어요');$('wmTa').value=wmToEd(T(k));wmMeta();wmList();wmCheck();wmPvUpd();if(!$('wmHistL').classList.contains('hide'))wmHistLoad();},
@@ -5995,7 +5995,7 @@ function authUI(){
     if(u&&nm){if(![].some.call(sel.options,function(o){return o.value===nm;})){var op=document.createElement('option');op.textContent=nm;sel.appendChild(op);}sel.value=nm;sel.disabled=true;sel.title='로그인한 직원 이름이 자동으로 들어가요';}
     else{sel.disabled=false;sel.title='';}
     if(!u)loginOpen(false);
-    else if(!isStaffAcct()){toast('직원 계정이 아니에요. 손님 화면으로 바꿀게요',3000);try{history.replaceState(null,'','#tablet');}catch(e){location.hash='#tablet';}setTimeout(function(){location.reload();},800);}}
+    else if(!isStaffAcct()){toast('직원 계정이 아니에요. 고객 화면으로 바꿀게요',3000);try{history.replaceState(null,'','#tablet');}catch(e){location.hash='#tablet';}setTimeout(function(){location.reload();},800);}}
   if(isTablet){$('tAuthWrap').classList.remove('hide');$('tAuthSt').textContent=u?(FA.email()||'됨'):'안 됨';$('tAuthSt').className=u?'on':'off';
     $('bLoginT').textContent=u?'[직원] 다시 로그인':'[직원] 로그인';$('authWarnT').classList.toggle('hide',!!u);}
 }
