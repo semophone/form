@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.7</title>
+<title>세모폰 전자서류 v5.34.8</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -4573,6 +4573,7 @@ function updSum(s){var el=stepEl(s);if(!el)return;var sum=el.querySelector('.esu
   var bad=[].filter.call(el.querySelectorAll('.fld.bad'),function(w){return w.offsetParent!==null||!w.closest('.hide');});
   if(!bad.length){sum.textContent='';return;}
   var empty=bad.every(function(w){var k=w.id.slice(2);var m=FLD[k]&&FLD[k].chk();return m&&m.charAt(0)!=='!';});
+  if(el.getAttribute('data-sec')==='notice'){sum.textContent='고객 필수 안내사항에 모두 동의해 주세요.';return;} /* v5.34.8 1단계는 개수 대신 */
   sum.textContent=TP(empty?'esum_empty':'esum_bad').replace('{n}',bad.length);}
 function validateStep(s,silent){
   var bad=[],sec=secOf(s);
