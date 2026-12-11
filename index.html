@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.35.1</title>
+<title>세모폰 전자서류 v5.35.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2286,7 +2286,6 @@ NOTICES.used=[
   {r:1,t:EV_REMOTE}];
 var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해요. 개인정보 보호에 앞장서겠습니다.'},
   N_NOCANCEL={r:1,t:'판매 후 취소는 절대 불가해요. 신중한 결정 부탁드려요.'},
-  N_LOSS={r:1,t:'판매 후 정지, 분실 등으로 기기를 사용할 수 없게 되면 거래액과 추가 발생 비용(배송비, 배상금 등)을 부담하셔야 해요.'},
   N_INS={r:1,t:'판매 후 휴대폰 보험(통신사, 삼성케어플러스, 애플케어플러스\u00a0등)은\n직접\u00a0해지해 주세요.'},
   N_UNBOX={r:1,t:'미개봉 제품은 개봉 시 가치가 떨어져 검수가 불가해요. 외관과 일련번호만 확인하고 매입해요.'},
   N_RET={r:1,t:'거래 취소로 기기를 돌려드릴 때는, 그동안 기기 상태가 달라졌을 수 있는 점 양해해 주세요.'},
@@ -2294,7 +2293,7 @@ var N_WIPE={r:1,t:'개인정보는 복원할 수 없도록 완전 초기화해�
   /* v5.2 미해지·가개통 핵심 특약 3개 (맨 위) */
   N_K1={r:1,t:'«판매 후 언제라도» «분실·정지·미납으로 인해»\n«기기를 사용할 수 없게 되면» «매입이 취소돼요.»'},
   N_K2={r:1,t:'«매입이 취소되면» «판매 금액을 돌려주시고,»\n«운송비·수수료·배상금 등» «모든 비용도 부담하셔야 해요.»'},
-  N_K3={r:1,t:'«이때 기기는 이미» «다른 분께 판매되어» «사용 중일 수 있어요.»\n«그래서 흠집·파손 등» «사용된 상태 그대로 돌려드려요.»'};
+  N_K3={r:1,t:'«이때 취소된 기기는» «다른 분께서 사용 중이므로»\n\r«흠집·파손 등» «사용된 상태 그대로 돌려드려요.»'}; /* v5.35.2 문구 변경 — \n\r = 폰·태블릿 모두 두 줄 (\n만 쓰면 폰(700px 이하)에선 줄바꿈이 숨겨져 이어 붙음) */
 /* v4.0: 자급제 미개봉(초기화 ✕·미개봉 검수 불가 ○·침수 환불 ✕), 가개통(초기화 ✕·미개봉 ○·침수 ○), 미해지폰(초기화 ○·미개봉 ✕·침수 ○) */
 NOTICES.unopened=[N_NOCANCEL,N_INS,N_UNBOX,{r:1,t:EV_USED},{r:1,t:EV_REMOTE}];
 NOTICES.preact=[N_K1,N_K2,N_K3,N_NOCANCEL,N_INS,N_UNBOX,{r:1,t:EV_USED},{r:1,t:EV_REMOTE}];
