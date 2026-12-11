@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.13</title>
+<title>세모폰 전자서류 v5.34.14</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -433,6 +433,12 @@ input,select,textarea{font:inherit;color:inherit}
 .hwc .sigw.hw .sigph:after{content:'';position:absolute;left:9%;right:9%;bottom:27%;border-bottom:2px dashed #ead9cd}
 .hwc .sigw.hw .sigph.inked{display:none!important}
 .hwc .hwclr{flex:0 0 auto;min-height:48px;font-size:16px;padding:0 16px}
+/* v5.34.14 자필 기재: 항목마다 눌러서 동의 + 맨 아래 자필 '확인' 한 번 */
+.hwag{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;border:2px solid var(--o);border-radius:12px;padding:12px 16px;min-height:60px;font:inherit;font-size:19px;font-weight:800;color:var(--o);background:#fff7f1;cursor:pointer;user-select:none;text-align:left}
+.hwag.on{background:var(--o);color:#fff}.hwag.on>.ckm{background:#fff;border-color:#fff;color:var(--o)}
+.hwc.bad .hwag{border-color:var(--bad);background:var(--badbg)}
+.hwsign .hwl{margin-top:0!important;font-size:19px!important;line-height:1.5;color:#222!important}
+@media (max-width:520px){.hwag{font-size:17px;min-height:54px;padding:10px 12px}.hwag .ckm{width:32px;height:32px;font-size:22px}.hwsign .hwl{font-size:17px!important}}
 .fld.bad .hwrow>.sigw{border-color:var(--bad)!important;background:var(--badbg)}
 @media (max-width:520px){.hwc{padding:14px 14px 14px;margin-top:14px}.hwc .hwq{font-size:17.5px;line-height:1.6}.hwc .hwq .t{font-size:19px}.hwc .hwl{font-size:16px;margin-top:12px}
   .hwc .hwrow{gap:8px}.hwc .sigw.hw{height:170px}}
@@ -470,6 +476,7 @@ input,select,textarea{font:inherit;color:inherit}
 .ht td.hc{height:54px;text-align:center;padding:1px}
 .ht td.hc img{max-height:50px;max-width:110px}
 .ht td.hl{background:#e6edf5;color:#555;font-size:10px;text-align:center;width:38px}
+.ht td.hag{text-align:center;font-weight:700;font-size:12px;color:#222;white-space:nowrap}.ht td.hall{text-align:right;font-weight:800;font-size:12.5px;padding-right:12px} /* v5.34.14 */
 .nets{display:grid;grid-template-columns:120px 110px 110px 1fr;gap:0 6px;font-size:11.5px;margin-top:1px}
 /* ===== v3.1: 비대면 링크 · 휴대폰 화면 ===== */
 .rbox{border:2px solid var(--blue);border-radius:12px;padding:12px 14px;margin-top:12px;background:#f4f8ff}
@@ -1739,7 +1746,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <section class="stp hide" data-sec="hand"><div class="f">
       <h2 class="sh"><span class="no"></span><span data-t="h_h"> 자필 기재</span></h2>
       <div id="mvInfo"></div>
-      <p class="lead hwlead" data-t="h_lead">각 항목을 읽고 아래 칸에 <b>'확인'</b>이라고 직접 써 주세요.</p>
+      <p class="lead hwlead" data-t="h_lead">각 항목을 읽고 <b>동의</b>를 눌러 주세요.<br>맨 아래 칸에 <b>'확인'</b>이라고 한 번만 직접 작성해 주세요.</p>
       <div id="hwList"></div>
       <div id="mvStaff" class="staffbox hide">
         <div class="sth">[직원] 손님 이름·번호 <span style="white-space:nowrap">(PC에서 오지 않았어요)</span></div>
@@ -2172,7 +2179,7 @@ var TXT_DEF=(function(){var D={};
     ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
     ['e_idph_r','신분증 안 올림(손님 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
     ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
-    ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 써 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
+    ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 작성해 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
     ['e_lpat','패턴 없음','패턴을 그리거나 번호로 작성해 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 작성해 주세요',ER],
     ['e_icid','iCloud ID 비었음','ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 체크 안 함','확인했으면 체크해 주세요',ER],
     ['esum_empty','아래 빨간 줄 — 빈 칸','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
@@ -2773,8 +2780,12 @@ function contractMvno(D,c,sig,stamp){
    '<tr><td class="k">본인인증 방법</td><td class="v2">① 본인인증 화면에서 \'알뜰폰\' 선택 &nbsp;→&nbsp; ② 아래 ● 표시된 통신망 선택'+mvNets(D.mc,i.net)+'</td></tr>'+
    '</table></div></div>';
   H+='<div class="sec"><div class="lb">자필<br>기재<br>사항</div><div class="bd"><table class="ht"><colgroup><col style="width:30px"><col style="width:96px"><col><col style="width:38px"><col style="width:120px"></colgroup>'+
+   (c.hw1?( /* v5.34.14 항목마다 동의 + 자필 '확인' 한 번 */
+   '<tr><td colspan="5" style="font-size:11px;color:#555;height:20px">각 항목을 읽고 동의했으며, 아래 칸에 \'확인\'이라고 직접 작성했습니다.</td></tr>'+
+   hwIdx(D.k||KIND).map(function(k,n){var it=HW_ITEMS[k],on=!!(c.hwa&&c.hwa[k]);return '<tr><td class="no">'+(n+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td colspan="2" class="hag">'+(on?'☑ 동의':'☐ 미동의')+'</td></tr>';}).join('')+
+   '<tr><td colspan="3" class="hall">위 항목을 모두 읽고 동의합니다.</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[0]?'<img src="'+hw[0]+'" alt="">':'')+'</td></tr>'):(
    '<tr><td colspan="5" style="font-size:11px;color:#555;height:20px">각 항목을 읽고 오른쪽 칸에 \'확인\'이라고 직접 작성해 주세요.</td></tr>'+
-   hwIdx(D.k||KIND).map(function(k,n){var it=HW_ITEMS[k];return '<tr><td class="no">'+(n+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[k]?'<img src="'+hw[k]+'" alt="">':'')+'</td></tr>';}).join('')+
+   hwIdx(D.k||KIND).map(function(k,n){var it=HW_ITEMS[k];return '<tr><td class="no">'+(n+1)+'</td><td class="tl">'+esc(it.t)+'</td><td>'+it.x+'</td><td class="hl">자필<br>확인</td><td class="hc">'+(hw[k]?'<img src="'+hw[k]+'" alt="">':'')+'</td></tr>';}).join('')))+
    '</table></div></div>';
   H+='<div class="signrow"><div class="dt"><div class="k">작성일</div><div class="v">'+d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일</div></div>'+
     '<div class="sbox"><span class="l">가입자&nbsp; 성명</span><span class="nm">'+esc(c.name||'')+'</span>'+
@@ -4489,9 +4500,10 @@ var FLD={
   buy:{s:'info',vis:isOwnK,chk:function(){return C.buy?'':TP('e_buy');}},
   agT:{s:'agree',vis:isSK,chk:function(){return C.agT?'':TP('e_agree');}},
   /* v3.0 알뜰폰 */
-  hw1:{s:'hand',chk:function(){return HW[0]&&HW[0].has()?'':TP('e_hw');}},
-  hw2:{s:'hand',vis:function(){return KIND!=='prepaid';},chk:function(){return KIND==='prepaid'||(HW[1]&&HW[1].has())?'':TP('e_hw');}},
-  hw3:{s:'hand',chk:function(){return HW[2]&&HW[2].has()?'':TP('e_hw');}},
+  hw1:{s:'hand',chk:function(){return C.hwa&&C.hwa[0]?'':'이 항목에 동의해 주세요';}},
+  hw2:{s:'hand',vis:function(){return KIND!=='prepaid';},chk:function(){return KIND==='prepaid'||(C.hwa&&C.hwa[1])?'':'이 항목에 동의해 주세요';}},
+  hw3:{s:'hand',chk:function(){return C.hwa&&C.hwa[2]?'':'이 항목에 동의해 주세요';}},
+  hwsig:{s:'hand',chk:function(){return HW[0]&&HW[0].has()?'':TP('e_hw');}},
   mname:{s:'hand',vis:mvNeedOn,chk:function(){return C.name?'':'[직원] 손님 이름을 작성해 주세요';}},
   mphone:{s:'hand',vis:mvNeedOn,chk:function(){return !C.phone?TP('e_phone'):(vMobile(C.phone)?'':'!'+TP('e_phone_fmt'));}},
   /* v5.28 복원 신청서 */
@@ -4708,7 +4720,7 @@ function renderSum(){var el=$('pvSum');if(!el)return;
   el.innerHTML=H;}
 function onAny(keys){refreshDyn();recheck(keys||[]);renderPreview();}
 function cWithHw(){var o={};for(var k in C)o[k]=C[k];
-  if(isMv(KIND))o.hw=HW.map(function(p,i){return (hwIdx(KIND).indexOf(i)>=0&&p.has())?p.data():null;});
+  if(isMv(KIND)){o.hw=[HW[0]&&HW[0].has()?HW[0].data():null];o.hwa=[0,1,2].map(function(i){return !!(C.hwa&&C.hwa[i]);});o.hw1=1;} /* v5.34.14 자필 한 번 */
   if(isSK())o.whyImg=WHYP.has()?WHYP.data():null;
   if(isRestore(KIND))o.lockSet=((LOCK.k&&LOCK.k!=='none')||LOCK.id||LOCK.pw)?'set':(LOCK.k==='none'?'none':''); /* v5.33.1: 잠금 없음이어도 Apple ID를 적었으면 'set' */ /* v5.28: 서류엔 '직원 화면에서 확인'만 — 값은 절대 안 넘김 */
   return o;}
@@ -4923,7 +4935,7 @@ function tFill(){if(isRemote)tEnsureD();var a=$('ckAll');if(a&&!a.classList.cont
     if(secOf(step)==='lock'){if(!LOCK.k)tChip('lKind',rsIphone()?'비밀번호':'패턴');if(LOCK.k==='pat'&&!LOCK.pat){$('lPatT').value='1-2-3-6-9';$('lPatT').dispatchEvent(new Event('input',{bubbles:true}));}tSet('lPin','0000');tSet('lIcId','test@icloud.com');tSet('lIcPw','test-pass');}
     onAny([]);tAgree();return;}
   if(secOf(step)==='hand'){tSet('mvNameT','홍길동');tSet('mvPhoneT','01000000000');
-    HW.forEach(function(p,i){var f=$('f_hw'+(i+1));if(f&&f.offsetParent!==null&&!p.has())tDraw(f.querySelector('canvas'),true);});return;}
+    C.hwa=[true,true,true];hwSync();if(!HW[0].has())tDraw($('hwc1'),true);onAny(['hw1','hw2','hw3','hwsig']);return;}
   tSet('cName','홍길동');tSet('cBirth','900101');tSet('cPhone','01000000000');tChip('cCar','SKT');tSet('cAddr','인천 부평구 테스트로 1');
   tChip('cBuy');tChip('usSel','모두 같아요');tChip('cBank','국민');tSet('cAcct','1002123456789');tChip('cDep','기다릴게요');
   if(tVis('whyc')&&!WHYP.has())tDraw($('whyc'));
@@ -5017,11 +5029,14 @@ function sigInit(){WHYP=Pad($('whyc'),$('whyc').nextElementSibling,function(){on
   $('bWhyClr').onclick=function(){WHYP.clear();onAny(['why']);};SIG=Pad($('sig'),$('sigph'),function(){onAny(['sig']);});SIG.size();
   $('bSigClr').onclick=function(){SIG.clear();onAny(['sig']);};
   $('hwList').innerHTML=HW_ITEMS.map(function(it,i){return '<div class="fld hwc" id="f_hw'+(i+1)+'"><div class="hwq"><div class="hwh"><span class="n">'+(i+1)+'</span><span class="t">'+esc(it.t)+'</span></div><div class="hwx">'+it.x+'</div></div>'+
-    '<div class="hwl"><span class="req">*</span> 칸 안에 <b style="color:var(--o)">\'확인\'</b>이라고 작성해 주세요</div>'+
-    '<div class="hwrow"><div class="sigw hw"><canvas id="hwc'+(i+1)+'"></canvas><div class="sigph"></div></div>'+
-    '<button class="btn gray hwclr" type="button" data-hwclr="'+i+'">다시 쓰기</button></div><div class="err"></div></div>';}).join('');
-  HW=HW_ITEMS.map(function(it,i){var c=$('hwc'+(i+1));return Pad(c,c.nextElementSibling,function(){onAny(['hw'+(i+1)]);});});
-  $('hwList').addEventListener('click',function(e){var b=e.target.closest('[data-hwclr]');if(!b)return;var i=+b.getAttribute('data-hwclr');HW[i].clear();onAny(['hw'+(i+1)]);});}
+    '<button type="button" class="hwag" data-hwag="'+i+'"><span class="ckm"></span>동의합니다</button><div class="err"></div></div>';}).join('')+
+    '<div class="fld hwc hwsign" id="f_hwsig"><div class="hwl"><span class="req">*</span> 위 항목을 모두 읽고 동의합니다.<br>칸 안에 <b style="color:var(--o)">\'확인\'</b>이라고 작성해 주세요</div>'+
+    '<div class="hwrow"><div class="sigw hw"><canvas id="hwc1"></canvas><div class="sigph"></div></div>'+
+    '<button class="btn gray hwclr" type="button" data-hwclr="0">다시 쓰기</button></div><div class="err"></div></div>';
+  HW=[(function(){var c=$('hwc1');return Pad(c,c.nextElementSibling,function(){onAny(['hwsig']);});})()];
+  $('hwList').addEventListener('click',function(e){var b=e.target.closest('[data-hwclr]');if(b){HW[0].clear();onAny(['hwsig']);return;}
+    var a=e.target.closest('[data-hwag]');if(!a)return;var i=+a.getAttribute('data-hwag');if(!C.hwa)C.hwa=[];C.hwa[i]=!C.hwa[i];hwSync();onAny(['hw'+(i+1)]);});}
+function hwSync(){[].forEach.call(document.querySelectorAll('#hwList [data-hwag]'),function(a){var on=!!(C.hwa&&C.hwa[+a.getAttribute('data-hwag')]);a.classList.toggle('on',on);a.setAttribute('aria-pressed',on?'true':'false');});}
 
 /* ---------- 신분증 촬영 · 가림 편집 (v2.1) ----------
    사진은 이 기기 안에서만 다뤄요: 원본은 편집 중에만 메모리에 두고, 저장(가림 합성 JPG 다운로드)·취소 즉시 해제.
@@ -5660,7 +5675,7 @@ function saveVcf(){
   setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
   toast('연락처 파일을 받았어요. 알림(또는 다운로드)에서 열면 "'+nm+'"(으)로 저장하는 화면이 떠요.',6000);}
 /* C → 화면 */
-function syncUI(){
+function syncUI(){try{hwSync();}catch(e){}
   var m={cName:C.name,cBirth:C.birth,cPhone:C.phone,cBankEtc:C.bankEtc,cAcct:C.acct,uName:C.u.name,uBirth:C.u.birth,uPhone:C.u.phone,uRelEtc:C.u.relEtc,
     hName:C.h.name,hRelEtc:C.h.relEtc,hWhyEtc:C.h.whyEtc,gRelEtc:C.g.relEtc,gName:C.g.name,gPhone:C.g.phone,gStaffEtc:C.g.staffEtc,
     cAddr:C.addr,mvNameT:C.name,mvPhoneT:C.phone,rName:C.name,rPhone:C.phone,lPin:LOCK.pin,lIcId:LOCK.id,lIcPw:LOCK.pw,lPatT:LOCK.pat};
