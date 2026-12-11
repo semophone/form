@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.2</title>
+<title>세모폰 전자서류 v5.34.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1576,7 +1576,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <p class="lead" id="ckLead">거래 전에 꼭 읽어 주세요.
 다 읽으셨으면 맨 아래에서 한 번에 확인할 수 있어요.</p>
       <div id="ckList"></div>
-      <div class="ckall" id="ckAll" role="checkbox" aria-checked="false" tabindex="0" style="margin-top:14px"><span class="ckm"></span><span class="cka">위 내용을 모두 확인했어요</span></div>
+      <div class="ckall" id="ckAll" role="checkbox" aria-checked="false" tabindex="0" style="margin-top:14px"><span class="ckm"></span><span class="cka">모두 동의</span></div>
       <div class="esum"></div>
       <div class="nav"><button class="btn gray" data-prev disabled data-t="btn_prev">◀ 이전</button><button class="btn" data-next data-t="btn_next">다음 ▶</button></div>
       <div style="text-align:center;margin-top:22px"><button class="btn gray" id="bKind" type="button" style="min-height:40px;font-size:15px;padding:6px 16px" data-t="b_kind">다른 서류로 바꾸기</button></div>
@@ -2130,7 +2130,7 @@ var TXT_DEF=(function(){var D={};
     ['secm_preview','알뜰폰 서류 확인','서류 확인',ST],['secr_notice','복원 1단계','필수 안내사항',ST],['secr_preview','복원 신청 내용 확인','신청 내용 확인',ST],['sec_presell','팔러 왔어요 — 판매자 정보','판매자 정보',ST]]);
   var CK={r:'n',sel:'#ckLead',pv:function(k){return ckLeadH(k==='ck_lead_mv'?'mv':k==='ck_lead_rs'?'rs':'buy');}};
   a('notice',[['ck_lead_buy','안내 머리말 — 매입','거래 전에 꼭 읽어 주세요.',CK],['ck_lead_mv','안내 머리말 — 개통','개통 전에 꼭 읽어 주세요.',CK],['ck_lead_rs','안내 머리말 — 복원','복원 신청 전에 꼭 읽어 주세요.',CK],
-    ['ck_lead2','안내 머리말 — 둘째 줄','다 읽으셨으면 «맨 아래에서» «한 번에 확인할 수 있어요.»',CK]]);
+    ['ck_lead2','안내 머리말 — 둘째 줄','다 읽으셨으면 «맨 아래에서» «한 번에 확인할 수 있어요.»',m(CK,{empty:1})]]);
   var CQ={sel:'#carQ',pv:function(k){return carQH(k==='car_q_s_own');}};
   a('info',[['i_h','제목'],['i_pre','앞에서 적은 내용 안내'],['i_name','성함 칸'],['i_birth','생년월일 칸'],['i_birth_s','생년월일 — 보조설명'],['i_phone','연락처 칸'],
     ['car_q','통신사 칸','통신사',CQ],['car_q_s','통신사 — 보조설명(중고폰)','선택',CQ],['car_q_s_own','통신사 — 보조설명(미해지·가개통)','지금 개통 중인 통신사',CQ],
@@ -2183,12 +2183,13 @@ var TXT_DEF=(function(){var D={};
     ['t_photodel','사진 삭제','사진을 삭제했어요',TS],['t_newdoc','새 서류 도착 ({종류}=서류 종류)','새 서류가 도착했어요 ({종류})',TS]]);
   return D;})();
 var TXT_PV=null; /* 편집기 미리보기 중인 값 {k,v} — 미리보기 그릴 때만 잠깐 */
-function T(k){if(TXT_PV&&TXT_PV.k===k)return TXT_PV.v;var o=TXT.get(k);if(o)return o.t;var d=TXT_DEF[k];return d&&d.t!=null?d.t:'';}
+var TXT_EMPTY='\u2205'; /* v5.34.3 '비워 두기' 저장값(규칙상 빈 글자는 저장 불가) — 화면엔 빈칸 */
+function T(k){if(TXT_PV&&TXT_PV.k===k)return TXT_PV.v;var o=TXT.get(k);if(o)return o.t===TXT_EMPTY?'':o.t;var d=TXT_DEF[k];return d&&d.t!=null?d.t:'';}
 function txH(s,nl){var h=nwc(esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>'));return nl===false?h:h.replace(/\n/g,'<br>');}
 function TH(k){return txH(T(k));}            /* HTML (\n → <br>) */
 function TN(k){return txH(T(k),false);}      /* HTML, 줄바꿈은 그대로 (white-space:pre-line 칸) */
 function TP(k){return T(k).replace(/[«»]/g,'').replace(/\*([^*\n]+)\*/g,'$1');} /* 글자만 */
-function ckLeadH(v){return TN(v==='mv'?'ck_lead_mv':v==='rs'?'ck_lead_rs':'ck_lead_buy')+'\n'+TN('ck_lead2');}
+function ckLeadH(v){var l2=TN('ck_lead2');return TN(v==='mv'?'ck_lead_mv':v==='rs'?'ck_lead_rs':'ck_lead_buy')+(l2?'\n'+l2:'');} /* v5.34.3 둘째 줄을 비우면 안 보임 */
 function carQH(ow){return (ow?'<span class="req">*</span> ':'')+TH('car_q')+' <small>'+TH(ow?'car_q_s_own':'car_q_s')+'</small>';}
 /* HTML 칸 → 문구 형식 (nw·nowrap 묶음 → «», <b> → *, <br> → \n) */
 function txFromDom(el){var o='';[].forEach.call(el.childNodes,function(n){if(n.nodeType===3)o+=n.nodeValue.replace(/\s*\n\s*/g,' ');else if(n.nodeType===1){
@@ -2636,7 +2637,7 @@ function noticeHTML(c,lab,stamp){var cf=c.cf||[];
   return '<div class="sec"><div class="lb">'+lab+'</div><div class="bd bul">'+NOTICE.map(function(n,i){
       var okv=n.r?!!cf[i]:!!c.cfr;
       var o=exSplit(String(n.pt||n.t)); /* v5.28: pt = 이미지(넓은 종이)용 묶음이 따로 있을 때 */
-      return '<div'+(n.r?' class="r"':'')+'><i>●</i><span>'+nwc(esc(o.a.replace(/[\n\r\v]/g,' '))).replace('{D14}',' <span class="nw">('+d14()+'까지)</span>')+(o.x?'<br>'+exLine(esc(o.x)):'')+'</span><em>'+(stamp||okv?(okv?'☑ 확인':'☐ 미확인'):'')+'</em></div>';}).join('')+'</div></div>';}
+      return '<div'+(n.r?' class="r"':'')+'><i>●</i><span>'+nwc(esc(o.a.replace(/[\n\r\v]/g,' '))).replace('{D14}',' <span class="nw">('+d14()+'까지)</span>')+(o.x?'<br>'+exLine(esc(o.x)):'')+'</span><em>'+(stamp||okv?(okv?'☑ 동의':'☐ 미동의'):'')+'</em></div>';}).join('')+(stamp?'<div style="text-align:right;font-weight:700;margin-top:4px">'+(noticeAll(c)?'☑':'☐')+' 모두 동의 (위 안내사항을 모두 읽고 동의함)</div>':'')+'</div></div>';} /* v5.34.3 동의 문구를 서류 이미지에 남김 */
 function footHTML(lab,m,k){return '<div class="ft"><span>폰바이폰(세모폰) &nbsp;|&nbsp; 인천 부평구 체육관로 18, 대경프라자 403호 &nbsp;|&nbsp; T. 010-4837-5447 &nbsp;|&nbsp; 사업자 499-51-00124</span><span><b>'+lab+' '+esc(m||'______')+'</b>&nbsp;&nbsp; '+VERS[k]+'</span></div>';}
 /* v5.23: '사용자·예금주'처럼 가운뎃점으로 이은 말은 줄바꿈으로 쪼개지 않음 (글자 사이에서만, 태그 속성은 건드리지 않음) */
 function nwDotT(t){return esc(t).replace(/[가-힣A-Za-z0-9+]+(?:·[가-힣A-Za-z0-9+]+)+/g,'<span class="nw">$&</span>');}
@@ -4558,7 +4559,7 @@ function mvNeedOn(){return isMv(KIND)&&!!C.mvNeed;}
 function noticeFLD(){Object.keys(FLD).forEach(function(k){if(/^cf\d+$/.test(k))delete FLD[k];});
   RED_IDX.forEach(function(i){FLD['cf'+i]={s:'notice',chk:function(){return C.cf[i]?'':'눌러서 확인해 주세요';}};});}
 noticeFLD();
-FLD.cfr={s:'notice',chk:function(){return (C.cfr||!hasGray())?'':'맨 아래 [위 내용을 모두 확인했어요]를 눌러 주세요';}};
+FLD.cfr={s:'notice',chk:function(){return (C.cfr||!hasGray())?'':'맨 아래 [모두 동의]를 눌러 주세요';}};
 function guardOn(){return isMinorC(C)&&!!C.g.on;}
 function fw(k){return $('f_'+k);}
 function fErr(w){for(var i=0;i<w.children.length;i++)if(w.children[i].classList.contains('err'))return w.children[i];return null;}
@@ -4733,7 +4734,7 @@ function buildNotice(){NT_CHIP=isRestore(KIND)?rsNtChip():null;
   var H='';
   RED_IDX.forEach(function(i){H+='<div class="fld" id="f_cf'+i+'"><div class="ckc r" data-ck="'+i+'" role="checkbox" tabindex="0"><span class="ckm"></span><span class="tx">'+d14fill(sbr(NOTICE[i].t))+'</span><span class="st">눌러서 확인</span></div><div class="err"></div></div>';});
   if(hasGray())H+='<div class="fld" id="f_cfr"><div class="ckgrp">'+NOTICE.map(function(n,i){return n.r?'':'<div class="it"><i>●</i><span>'+sbr(n.t)+'</span></div>';}).join('')+
-     '<div class="ckc hide" data-ck="r" role="checkbox" tabindex="0"><span class="ckm"></span><span class="tx">위 내용을 모두 확인했습니다</span><span class="st">눌러서 확인</span></div></div><div class="err"></div></div>';
+     '<div class="ckc hide" data-ck="r" role="checkbox" tabindex="0"><span class="ckm"></span><span class="tx">모두 동의</span><span class="st">눌러서 확인</span></div></div><div class="err"></div></div>';
   $('ckList').innerHTML=nwDot(H);
   // 원래 순서(입금 안내가 맨 위)를 살리려고, 빨간 카드보다 먼저 일반 안내 묶음? → 중요 항목 먼저 크게, 일반 항목은 묶음으로
   function tog(k){if(k==='r')C.cfr=!C.cfr;else C.cf[+k]=!C.cf[+k];onAny([k==='r'?'cfr':'cf'+k]);}
@@ -5879,7 +5880,7 @@ function wmPick(k){if(!TXT_DEF[k])return;WM.k=k;var d=TXT_DEF[k];
 function wmVal(){return wmFromEd($('wmTa').value).replace(/^\s+|\s+$/g,'');}
 var WM_WARN=[];
 function wmCheck(){var d=TXT_DEF[WM.k];if(!d)return true;var v=wmVal(),bad=[],block=false,n=wmLen(v);
-  if(!v){bad.push('비워 둘 수 없어요 — 기본 문구로 돌리려면 [원래대로]를 눌러 주세요');block=true;}
+  if(!v){if(d.empty)bad.push('비워 두면 화면에 이 줄이 표시되지 않아요');else{bad.push('비워 둘 수 없어요 — 기본 문구로 돌리려면 [원래대로]를 눌러 주세요');block=true;}}
   if(d.max&&n>d.max){bad.push('글자 수 '+n+'/'+d.max+' — 이 칸은 '+d.max+'자까지예요 (저장 안 돼요)');block=true;}
   if(!wmBrOk(v)){bad.push('대괄호 [ ]의 짝이 안 맞아요 (한 줄 안에서 [ 로 열고 ] 로 닫아 주세요)');block=true;}
   if(v.length>500){bad.push('500자를 넘었어요');block=true;}
@@ -5939,7 +5940,7 @@ function wmLines(fr){var t=fr.t,doc=fr.doc,L=[],cur=null,over=false;var tr=t.get
       cur.s+=n.data[i];}}
   if(t.scrollWidth>t.clientWidth+1&&t.clientWidth>0)over=true;if(doc.documentElement.scrollWidth>vw+1)over=true;
   return {lines:L.map(function(x){return x.s.trim();}).filter(function(x){return x;}),over:over};}
-function wmSave(){var k=WM.k,d=TXT_DEF[k];if(!d||!wmCheck())return;var v=wmVal();
+function wmSave(){var k=WM.k,d=TXT_DEF[k];if(!d||!wmCheck())return;var v=wmVal();if(!v&&d.empty)v=TXT_EMPTY;
   if(v===d.t){if(TXT.get(k))wmReset();else toast('기본 문구와 같아요');return;}
   var o=TXT.get(k);if(o&&o.t===v){toast('바뀐 게 없어요');return;}
   $('wmSave').disabled=true;
