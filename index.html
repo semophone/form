@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.20</title>
+<title>세모폰 전자서류 v5.34.21</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2172,11 +2172,11 @@ var TXT_DEF=(function(){var D={};
     ['id_g2','저장 미리보기 안내'],['id_back','다시 고치기 버튼',null,{max:10}],['id_ok_r','이대로 올리기 버튼(고객 폰)','이대로 올리기',m(P,{max:10,sel:'#idOk'})],
     ['id_btn_r','신분증 올리기 버튼(고객 폰)','신분증 사진 올리기',m(P,{max:12,sel:'#bIdCam'})],['id_btn_r2','다시 올리기 버튼(고객 폰)','다시 올리기',m(P,{max:12,sel:'#bIdCam'})]]);
   a('err',[['e_name','성함 비었음','성함을 작성해 주세요',ER],['e_birth','생년월일 비었음','생년월일을 작성해 주세요',ER],['e_birth_fmt','생년월일 잘못','6자리(예: 900101) 또는 8자리로 바르게 작성해 주세요',ER],
-    ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','연락처 비었음','연락처를 작성해 주세요',ER],['e_phone_fmt','연락처 덜 적음','연락처를 끝까지 작성해 주세요',ER],
+    ['e_minor','만 19세 미만','만 19세 미만 — 보호자 동의가 있어야 진행할 수 있어요',ER],['e_phone','연락처 비었음','연락처를 작성해 주세요',ER],['e_phone_fmt','연락처 잘못','연락처를 다시 확인해 주세요',ER],
     ['e_us','사용자 같나요 안 고름','둘 중 하나를 선택해 주세요',ER],['e_uany','사용자 다른 항목 없음','다른 항목을 하나 이상 작성해 주세요 (모두 같으면 위에서 [모두 같아요])',ER],
-    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 6자리 또는 8자리로 작성해 주세요',ER],['e_uphone','사용자 연락처 덜 적음','사용자 연락처를 끝까지 작성해 주세요',ER],
+    ['e_ubirth','사용자 생년월일 잘못','사용자 생년월일을 6자리 또는 8자리로 작성해 주세요',ER],['e_uphone','사용자 연락처 잘못','사용자 연락처를 다시 확인해 주세요',ER],
     ['e_urel','사용자 관계 안 고름','판매자와의 관계를 선택해 주세요',ER],['e_bank','은행 안 고름','은행을 선택해 주세요',ER],['e_dep','입금 확인 안 고름','입금 확인하고 가실지 선택해 주세요',ER],
-    ['e_acct','계좌번호 비었음','계좌번호를 작성해 주세요',ER],['e_acct_fmt','계좌번호 덜 적음','계좌번호를 끝까지 작성해 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 작성해 주세요',ER],
+    ['e_acct','계좌번호 비었음','계좌번호를 작성해 주세요',ER],['e_acct_fmt','계좌번호 잘못','계좌번호를 다시 확인해 주세요',ER],['e_hname','예금주 이름 비었음','예금주 이름을 작성해 주세요',ER],
     ['e_rel','관계 안 고름(예금주·보호자)','관계를 선택해 주세요',ER],['e_hwhy','예금주 사유 안 고름','사유를 선택해 주세요',ER],['e_agree','동의 안 함','동의에 체크해 주세요',ER],
     ['e_idph_r','신분증 안 올림(고객 폰)','신분증 사진을 올리고 주민번호 뒷자리를 가려 주세요',ER],['e_sig','서명 안 함','서명해 주세요',ER],['e_car','통신사 안 고름','통신사를 선택해 주세요',ER],
     ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
@@ -4470,7 +4470,7 @@ var FLD={
   birth:{s:'info',chk:function(){if(!C.birth)return TP('e_birth');if(!vBirth(C.birth,tradeDate()))return '!'+TP('e_birth_fmt');if(isMinorC(C)&&!C.g.on)return '!'+TP('e_minor');return '';}},
   grel:{s:'info',vis:guardOn,chk:function(){return C.g.rel&&(C.g.rel!==ETC||C.g.relEtc)?'':TP('e_rel');}},
   gname:{s:'info',vis:guardOn,chk:function(){return C.g.name?'':'법정대리인 성함을 작성해 주세요';}},
-  gphone:{s:'info',vis:guardOn,chk:function(){return !C.g.phone?'연락처를 작성해 주세요':(vTel(C.g.phone)?'':'!연락처를 끝까지 작성해 주세요');}},
+  gphone:{s:'info',vis:guardOn,chk:function(){return !C.g.phone?'연락처를 작성해 주세요':(vTel(C.g.phone)?'':'!연락처를 다시 확인해 주세요');}},
   ghow:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.how?'':'확인 방법을 선택해 주세요';}},
   gstaff:{s:'info',vis:function(){return guardOn()&&!isRemote;},chk:function(){return C.g.staff&&(C.g.staff!==ETC2||C.g.staffEtc)?'':'확인 직원을 선택해 주세요';}},
   phone:{s:'info',chk:function(){return !C.phone?TP('e_phone'):(vMobile(C.phone)?'':'!'+TP('e_phone_fmt'));}},
