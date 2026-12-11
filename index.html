@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.23</title>
+<title>세모폰 전자서류 v5.34.24</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -3011,8 +3011,9 @@ function modelFromText(t){var m=/SM[-\s]?([A-Z])(\d{3})([A-Z0-9]{0,3})/i.exec(St
   var base=(m[1]+m[2]).toUpperCase(),code='SM-'+base+(m[3]||'').toUpperCase();return {code:code,name:SAMSUNG_MODELS[base]||''};}
 var MODEL_KEY='semophone_models';
 function rememberModel(n){if(!n)return;try{var a=JSON.parse(localStorage.getItem(MODEL_KEY)||'[]');a=[n].concat(a.filter(function(x){return x!==n;})).slice(0,60);localStorage.setItem(MODEL_KEY,JSON.stringify(a));}catch(e){}}
+var IPHONE_MODELS=['아이폰 18 Pro Max','아이폰 18 Pro','아이폰 17 Pro Max','아이폰 17 Pro','아이폰 Air','아이폰 17','아이폰 16 Pro Max','아이폰 16 Pro','아이폰 16 Plus','아이폰 16','아이폰 16e','아이폰 15 Pro Max','아이폰 15 Pro','아이폰 15 Plus','아이폰 15','아이폰 14 Pro Max','아이폰 14 Pro','아이폰 14 Plus','아이폰 14','아이폰 13 Pro Max','아이폰 13 Pro','아이폰 13','아이폰 13 mini','아이폰 12 Pro Max','아이폰 12 Pro','아이폰 12','아이폰 12 mini','아이폰 11 Pro Max','아이폰 11 Pro','아이폰 11','아이폰 SE (3세대)','아이폰 SE (2세대)','아이폰 XS Max','아이폰 XS','아이폰 XR','아이폰 X','아이폰 8 Plus','아이폰 8','아이폰 7 Plus','아이폰 7','아이폰 6s Plus','아이폰 6s']; /* v5.34.24 모델명 목록 — 아이폰 (최신순) */
 function fillModelList(){var a=[];try{a=JSON.parse(localStorage.getItem(MODEL_KEY)||'[]');}catch(e){}
-  var seen={},H='';a.concat(Object.keys(SAMSUNG_MODELS).map(function(k){return SAMSUNG_MODELS[k];})).forEach(function(n){if(!seen[n]){seen[n]=1;H+='<option value="'+esc(n)+'">';}});
+  var seen={},H='';a.concat(IPHONE_MODELS,Object.keys(SAMSUNG_MODELS).map(function(k){return SAMSUNG_MODELS[k];})).forEach(function(n){if(!seen[n]){seen[n]=1;H+='<option value="'+esc(n)+'">';}});
   $('dlModel').innerHTML=H;}
 /* 스캔 결과 해석 — *#248659# QR 형식을 아직 몰라서 여러 형식을 넓게 받아요 */
 function parseScan(texts){texts=[].concat(texts||[]).map(String);var all=texts.join('\n'),r={imeis:[],code:'',name:'',serial:'',cap:'',color:'',raw:all};
