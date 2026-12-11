@@ -10,7 +10,7 @@
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.34.22</title>
+<title>세모폰 전자서류 v5.34.23</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -672,6 +672,16 @@ body.tst .tidb{display:inline-flex!important;flex-basis:100%;justify-content:cen
 .pgh2{font-size:13px;font-weight:700;color:#9a7a64;margin:12px 2px 6px;word-break:keep-all}
 .popen .potx{flex:1 1 auto;min-width:0;word-break:keep-all}.popen .nw{white-space:nowrap}
 #rList td.rtm{white-space:nowrap}
+/* v5.34.23 PC 체크박스 일괄 처리 (폰 화면엔 없음) */
+.rsck{display:inline-flex;align-items:center;vertical-align:middle;margin:-4px 6px -4px -2px;padding:4px;cursor:pointer}
+.rsck input{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--o)}
+#rList tr.rsel td{background:#fff4ec}
+.rselbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding:8px 12px;border:1.5px solid #f3c9ad;border-radius:10px;background:#fff7f1;position:sticky;top:0;z-index:5}
+.rselbar.hide{display:none}
+.rselbar .rsn{font-weight:800;color:#7a4a2c;font-size:15px;margin-right:4px;white-space:nowrap}
+.rselbar .btn{min-height:36px;padding:4px 14px;font-size:14px;margin:0;white-space:nowrap}
+.rselbar .rsclr{margin-left:auto}
+#staff.pmode #rSelBar,#staff.pmode .rsck{display:none!important}
 #rList td:nth-child(3){min-width:11em;word-break:keep-all}#rList td .nw{white-space:nowrap}
 .pcard{background:#fff;border:1.5px solid #eadfd7;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .pcard .pch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -1553,7 +1563,8 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
       <div class="rfil" id="rFilP"><span class="rfl">처리</span><button type="button" class="on" data-p="">전체<b>0</b></button><button type="button" data-p="todo">처리할 서류<b>0</b></button><button type="button" data-p="done">처리 완료<b>0</b></button><button type="button" data-p="exp">기한 만료<b>0</b></button><button type="button" data-p="trash" class="ptr">🗑 휴지통<b>0</b></button></div>
       <div class="pwline" id="asBar" style="flex-wrap:wrap;gap:8px"><span>자동 저장: <b id="asStat">꺼짐</b></span><button class="btn sub" id="bAsPick" type="button" style="min-height:36px;padding:4px 12px;font-size:14px">저장 폴더 지정</button><button class="btn" id="bAsPerm" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">저장 폴더 다시 허용</button><button class="btn gray" id="bAsOff" type="button" style="min-height:36px;padding:4px 12px;font-size:14px;display:none">끄기</button><button type="button" class="gclink" id="gcLink">구글 연락처 연결</button><small style="color:#888" id="asHint">작성 완료된 서류의 계약서·신분증을 지정한 폴더에 자동으로 저장해요 (이 페이지가 열려 있을 때)</small></div>
       <div class="msg" id="rMsgL"></div>
-      <table id="rList"><thead><tr><th>시각</th><th>서류</th><th>기기 · 금액</th><th>고객</th><th>상태</th><th>처리</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="7" style="color:#999">불러오는 중…</td></tr></tbody></table>
+      <div class="rselbar hide" id="rSelBar"></div>
+      <table id="rList"><thead><tr><th><label class="rsck rsall" title="보이는 서류 전체 선택"><input type="checkbox" id="rSelAll" aria-label="전체 선택"></label>시각</th><th>서류</th><th>기기 · 금액</th><th>고객</th><th>상태</th><th>처리</th><th></th></tr></thead><tbody id="rBody"><tr><td colspan="7" style="color:#999">불러오는 중…</td></tr></tbody></table>
       <div id="pList"></div>
     </div>
     <div class="card" id="txBox">
@@ -1786,7 +1797,7 @@ body.remote #idHd,body.remote #crHd{color:var(--o)}
     <!-- v5.31.2 판매 ② 안내·동의 — 구입 안내를 묶음별 체크 카드로 (안내 글이 카드 안에), 넷 다 체크해야 완료 -->
     <section class="stp hide" data-sec="sagree"><div class="f">
       <h2 class="sh"><span class="no"></span> <span class="tl">안내·동의</span></h2>
-      <p class="lead" data-t="sa_lead">안내를 읽어 보시고 칸마다 체크해 주세요.</p>
+      <p class="lead" data-t="sa_lead">안내를 읽어 보시고 항목마다 동의해 주세요.</p>
       <div class="rcag" id="rcAg">
         <div class="fld" id="f_agS1"><label class="agr"><input type="checkbox" id="agS1"><span class="agb"><b class="agh" id="agS1H"></b><span class="sgc" id="agS1T"></span></span></label><div class="err"></div></div>
         <div class="fld" id="f_agS2"><label class="agr"><input type="checkbox" id="agS2"><span class="agb"><b class="agh" id="agS2H"></b><span class="sgc" id="agS2T"></span></span></label><div class="err"></div></div>
@@ -2182,7 +2193,7 @@ var TXT_DEF=(function(){var D={};
     ['e_addr','주소 비었음','주소를 작성해 주세요',ER],['e_why','매도 사유 안 씀','판매하시는 이유를 직접 작성해 주세요',ER],['e_buy','구매처 안 고름','구매처를 선택해 주세요',ER],
     ['e_hw','자필 확인 안 씀',"'확인'이라고 직접 작성해 주세요",ER],['e_rit','복구 항목 안 고름','복구 항목을 하나 이상 선택해 주세요',ER],['e_lkind','잠금 방식 안 고름','휴대폰 잠금 방식을 선택해 주세요',ER],
     ['e_lpat','패턴 없음','패턴을 그리거나 번호로 작성해 주세요',ER],['e_lpat_n','패턴 짧음','점 4개 이상 이어 주세요',ER],['e_lpin','진입 비밀번호 비었음','휴대폰 진입 비밀번호를 작성해 주세요',ER],
-    ['e_icid','iCloud ID 비었음','iCloud ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','iCloud 비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 체크 안 함','확인하셨으면 체크해 주세요',ER],
+    ['e_icid','iCloud ID 비었음','iCloud ID를 작성해 주세요',ER],['e_icpw','iCloud 비밀번호 비었음','iCloud 비밀번호를 작성해 주세요',ER],['e_ack','판매 안내 동의 안 함','이 항목에 동의해 주세요',ER],
     ['esum_empty','아래 빨간 줄 — 빈 칸','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})],['esum_bad','아래 빨간 줄 — 잘못 입력','빨간색으로 표시된 항목을 확인해 주세요.',m(ER,{sel:'.stp[data-sec="info"] .esum'})]]);
   a('toast',[['t_first','첫 단계에서 이전','첫 단계예요',TS],['t_missing','빈 항목 남음','입력하지 않은 항목이 있어요',TS],['t_timeout','시간 초과로 지움','시간이 지나 입력한 내용을 모두 지웠어요',TS],
     ['t_ext','작성 시간 늘림','작성 시간을 10분 늘렸어요',TS],['t_notimg','사진 아님','사진 파일이 아니에요',TS],['t_imgerr','사진 못 엶','사진을 열 수 없어요. 다시 찍어 주세요',TS],['t_shotfail','촬영 실패','촬영하지 못했어요. 다시 찍어 주세요',TS],
@@ -3513,7 +3524,7 @@ function staffInit(){
   $('rCopyMsg').onclick=function(){copyText($('rMsg').value).then(function(ok){toast(ok?'카톡 문구를 복사했어요':'복사 실패 — 직접 선택해서 복사해 주세요');});};
   $('rCopyLink').onclick=function(){copyText($('rLink').textContent).then(function(ok){toast(ok?'링크를 복사했어요':'복사 실패');});};
   $('rOutX').onclick=function(){$('rOut').classList.add('hide');};
-  $('rBody').onclick=rAct;
+  $('rBody').onclick=rAct;rSelInit();
   $('bTestDel').onclick=function(e){e.stopPropagation();var L=rTestToks.slice();if(!L.length)return;
     confirmBox('테스트 서류 '+L.length+'건을 모두 삭제할까요?',function(){Promise.all(L.map(function(t){return RT.del(t).catch(function(){});})).then(function(){L.forEach(function(t){delete remoteInfo[t];});toast('테스트 서류를 지웠어요');rRefresh();});});};
   $('rNew').onclick=function(){rNewN=0;this.classList.add('hide');if($('staff').classList.contains('pmode')){pSetTab('todo');return;}try{$('rCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
@@ -3522,7 +3533,7 @@ function staffInit(){
   $('rFReset').onclick=function(){rSelF={};rSelK={};rRender();};
   (function(){var tq=0;$('rQ').oninput=function(){var v=this.value;$('rQx').classList.toggle('hide',!v);clearTimeout(tq);tq=setTimeout(function(){rQ=v;rRender();},150);};
     $('rQx').onclick=function(){$('rQ').value='';rQ='';this.classList.add('hide');rRender();try{$('rQ').focus();}catch(e){}};})();
-  $('rFilP').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;rProc=b.getAttribute('data-p')||'';[].forEach.call(this.querySelectorAll('[data-p]'),function(x){x.classList.toggle('on',x===b);});rRender();};
+  $('rFilP').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;if(rProc!==(b.getAttribute('data-p')||''))rSel={};rProc=b.getAttribute('data-p')||'';[].forEach.call(this.querySelectorAll('[data-p]'),function(x){x.classList.toggle('on',x===b);});rRender();};
   $('pList').onclick=rAct;
   try{aLogInit();}catch(e){}
   $('pTabs').onclick=function(e){var b=e.target.closest('[data-pt]');if(b)pSetTab(b.getAttribute('data-pt'));};
@@ -3898,12 +3909,13 @@ function rRender(){var rows=rRows||[],ph=$('staff')&&$('staff').classList.contai
   try{GC.ui();}catch(e){}
   var base=rFilterRows(rows,ph).filter(rQOk);rChips(base);
   var shown=base.filter(function(o){return rFOk(o)&&rKOk(o);});
-  if(ph){pRender(rows,shown);if(!trv)try{rPrefetch(shown);}catch(e){}return;}
+  if(ph){rSel={};rSelShown=[];rSelUi();pRender(rows,shown);if(!trv)try{rPrefetch(shown);}catch(e){}return;}
   var H='';
+  rSelPrune(shown);
   if(trv){if(shown.length)H='<tr class="rgh"><td colspan="7">🗑 휴지통 ('+shown.length+') — <span class="nw">'+TRASH_DAYS+'일 뒤 자동으로 완전 삭제돼요.</span> <span class="nw">[되살리기]를 누르면 원래 자리로 돌아가요.</span></td></tr>'+shown.slice().sort(function(a,b){return (b.r.del||0)-(a.r.del||0);}).map(rRowHTML).join('');
-    $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length&&rQ?'휴지통에 "'+esc(rQ)+'"에 맞는 서류가 없어요':'휴지통이 비어 있어요 — 지운 서류는 '+TRASH_DAYS+'일 동안 여기 있다가 자동으로 지워져요')+'</td></tr>';return;}
+    $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length&&rQ?'휴지통에 "'+esc(rQ)+'"에 맞는 서류가 없어요':'휴지통이 비어 있어요 — 지운 서류는 '+TRASH_DAYS+'일 동안 여기 있다가 자동으로 지워져요')+'</td></tr>';rSelUi();return;}
   rGroups(shown).forEach(function(g){H+='<tr class="rgh"><td colspan="7">'+rGName(g.face)+' ('+g.rows.length+')</td></tr>';H+=g.rows.map(rRowHTML).join('');});
-  $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length?(rQ?'"'+esc(rQ)+'"에 맞는 서류가 없어요':'해당하는 서류가 없어요'):'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';}
+  $('rBody').innerHTML=H||'<tr><td colspan="7" style="color:#999">'+(rows.length?(rQ?'"'+esc(rQ)+'"에 맞는 서류가 없어요':'해당하는 서류가 없어요'):'아직 작성 완료된 서류나 비대면 링크가 없어요')+'</td></tr>';rSelUi();}
 /* ---------- v5.30 휴지통 ----------
    [삭제] = 휴지통으로: _remote/<토큰>에 del(넣은 시각)만 붙여요. 작성 기다리는 링크는 ex를 과거로 돌려 고객 링크가 바로 닫혀요
    (Firebase 규칙상 st=open && ex>now 일 때만 고객이 읽고 쓸 수 있음). 되살리면 ex = 만든 시각 + 48시간 (이미 지났으면 '기한 만료'로).
@@ -3924,29 +3936,59 @@ function pTrashCard(o){var r=o.r,i=o.i||{},s=i.s||{},x=i.x||{},nm=cleanName(s.na
   return '<div class="pcard ptr">'+head+'<div class="pacts">'+rTrBtns(o.t)+'</div></div>';}
 function rRulesErr(e){return /HTTP 40[013]|Permission denied|권한/.test(String(e&&e.message||e));}
 function rLocalPatch(t,o){var rec=remoteRec[t];if(rec)Object.keys(o).forEach(function(k){if(o[k]===null)delete rec[k];else rec[k]=o[k];});try{if(RS._all())RS.apply('/'+t,o,true);}catch(e){}}
-function rTrashIn(t){var r=remoteRec[t];if(!r)return;var cu=rCu(t),now=Date.now(),o={del:now};
+function rTrashIn(t,q){var r=remoteRec[t];if(!r)return q?Promise.resolve('없는 서류'):undefined;var cu=rCu(t),now=Date.now(),o={del:now};
   if(r.st==='open')o.ex=Math.min(+r.ts||now,now)-864e5; /* 고객 링크 바로 닫기 (되살리면 ts+48시간으로) */
-  RT.patch(t,o).then(function(){rLocalPatch(t,o);delete rLockOpen[t];
+  return RT.patch(t,o).then(function(){rLocalPatch(t,o);delete rLockOpen[t];
       if(isRestore(r.k)||rLock[t])RT.delLock(t).then(function(){delete rLock[t];},function(){}); /* 휴지통엔 잠금 정보(비밀번호)를 남기지 않아요 */
-      toast('휴지통으로 옮겼어요 — '+TRASH_DAYS+'일 안에 되살릴 수 있어요',3500,false);rRefresh();},
-    function(e){if(rRulesErr(e)){toast('Firebase 규칙 v5.30을 게시해 주세요 — 휴지통 칸이 없어 지우지 않았어요',6000,cu);}else toast('삭제 실패: '+(e&&e.message||e)+' (지우지 않았어요)',5000,cu);});}
-function rTrashOut(t){var r=remoteRec[t];if(!r)return;var cu=rCu(t),o={del:null};
+      if(q)return '';toast('휴지통으로 옮겼어요 — '+TRASH_DAYS+'일 안에 되살릴 수 있어요',3500,false);rRefresh();},
+    function(e){if(q)return rRulesErr(e)?'rules':String(e&&e.message||e);if(rRulesErr(e)){toast('Firebase 규칙 v5.30을 게시해 주세요 — 휴지통 칸이 없어 지우지 않았어요',6000,cu);}else toast('삭제 실패: '+(e&&e.message||e)+' (지우지 않았어요)',5000,cu);});}
+function rTrashOut(t,q){var r=remoteRec[t];if(!r)return q?Promise.resolve('없는 서류'):undefined;var cu=rCu(t),o={del:null};
   if(r.st==='open')o.ex=(+r.ts||0)+REMOTE_DAYS*864e5;
-  RT.patch(t,o).then(function(){rLocalPatch(t,o);var o2=rRowAny(t),where=o2?(r.st==='open'?(Date.now()>o.ex?'기한 만료':'처리할 서류 (작성 기다리는 링크)'):STG_NM[rStage0(o2)]):'';
+  return RT.patch(t,o).then(function(){rLocalPatch(t,o);if(q)return '';var o2=rRowAny(t),where=o2?(r.st==='open'?(Date.now()>o.ex?'기한 만료':'처리할 서류 (작성 기다리는 링크)'):STG_NM[rStage0(o2)]):'';
       toast('되살렸어요'+(where?' — 「'+where+'」에 있어요':''),3500,false);rRefresh();},
-    function(e){toast(rRulesErr(e)?'Firebase 규칙 v5.30을 게시해 주세요 — 되살리지 못했어요':'되살리기 실패: '+(e&&e.message||e),5000,cu);});}
-function rTrashPurge(t){var cu=rCu(t);
-  $('tpT').innerHTML='<b>'+esc(cu)+'</b><br><span class="nw">완전히 지우면 되살릴 수 없어요.</span><br><span class="nw">매장 비밀번호를 넣어 주세요.</span>';
+    function(e){if(q)return rRulesErr(e)?'rules':String(e&&e.message||e);toast(rRulesErr(e)?'Firebase 규칙 v5.30을 게시해 주세요 — 되살리지 못했어요':'되살리기 실패: '+(e&&e.message||e),5000,cu);});}
+function rPurgeDo(t){return RT.del(t).then(function(){delete remoteInfo[t];delete remoteRec[t];delete rLock[t];try{if(RS._all())RS.apply('/'+t,null,false);}catch(e){}
+  rTrash=(rTrash||[]).filter(function(o){return o.t!==t;});return '';},function(e){return String(e&&e.message||e)||'오류';});}
+function rTrashPurge(t,many){var cu=rCu(t),L=many||null;
+  $('tpT').innerHTML=L?'<b>선택한 서류 '+L.length+'건</b><br>':'<b>'+esc(cu)+'</b><br><span class="nw">완전히 지우면 되살릴 수 없어요.</span><br><span class="nw">매장 비밀번호를 넣어 주세요.</span>';
   $('tpPw').value='';$('tpErr').textContent='';$('tpM').classList.remove('hide');setTimeout(function(){try{$('tpPw').focus();}catch(e){}},50);
   $('tpN').onclick=function(){$('tpM').classList.add('hide');};
   $('tpY').onclick=function(){var v=$('tpPw').value,pw=Crypt.pw();
     if(!pw){$('tpErr').textContent='이 기기에 매장 비밀번호가 없어요. [매장 비밀번호 설정]을 먼저 해 주세요';return;}
     if(v!==pw){$('tpErr').textContent='비밀번호가 맞지 않아요';$('tpPw').value='';return;}
     $('tpM').classList.add('hide');
+    if(L){rBulkRun(L,rPurgeDo,'완전히 삭제했어요');return;}
     RT.del(t).then(function(){delete remoteInfo[t];delete remoteRec[t];delete rLock[t];try{if(RS._all())RS.apply('/'+t,null,false);}catch(e){}
         rTrash=(rTrash||[]).filter(function(o){return o.t!==t;});toast('완전히 삭제했어요',3000,false);rRender();rRefresh();},
       function(e){toast('완전 삭제 실패: '+(e&&e.message||e),5000,cu);});};
   $('tpPw').onkeydown=function(e){if(e.key==='Enter')$('tpY').click();};}
+/* v5.34.23 PC 목록 체크박스 — 여러 건 한 번에 휴지통으로·되살리기·완전 삭제 (폰·업무폰 화면엔 없음)
+   rSel = 고른 토큰 (목록을 다시 그려도 유지, 화면에 없는 건 빠짐) · 처리 단계 탭을 바꾸면 비움 */
+var rSel={},rSelShown=[];
+function rSelCk(t){return '<label class="rsck"><input type="checkbox" class="rselc" data-st="'+esc(t)+'"'+(rSel[t]?' checked':'')+' aria-label="선택"></label>';}
+function rSelPrune(shown){rSelShown=shown.map(function(o){return o.t;});var k={};rSelShown.forEach(function(t){if(rSel[t])k[t]=1;});rSel=k;}
+function rSelList(){return rSelShown.filter(function(t){return rSel[t];});}
+function rSelUi(){var bar=$('rSelBar'),all=$('rSelAll'),n=rSelList().length,ph=$('staff')&&$('staff').classList.contains('pmode'),trv=rTrashView();
+  if(all){all.checked=!!rSelShown.length&&n===rSelShown.length;all.indeterminate=n>0&&n<rSelShown.length;all.disabled=!rSelShown.length;}
+  if(!bar)return;bar.classList.toggle('hide',ph||!n);if(ph||!n){bar.innerHTML='';return;}
+  bar.innerHTML='<span class="rsn">선택한 서류 '+n+'건</span>'+(trv?'<button type="button" class="btn sub" data-rb="out">되살리기</button><button type="button" class="btn danger" data-rb="purge">완전 삭제</button>':'<button type="button" class="btn gray" data-rb="in">휴지통으로</button>')+'<button type="button" class="btn gray rsclr" data-rb="clr">선택 해제</button>';}
+function rSelSync(){[].forEach.call(document.querySelectorAll('#rBody .rselc'),function(c){var on=!!rSel[c.getAttribute('data-st')];c.checked=on;var tr=c.closest('tr');if(tr)tr.classList.toggle('rsel',on);});rSelUi();}
+/* 하나씩 처리하는 함수(rTrashIn·rTrashOut·rPurgeDo)를 조용히 불러 모은 뒤 알림 한 번 · 목록 새로 고침 한 번 */
+function rBulkRun(L,fn,done){var b=$('rSelBar');if(b)[].forEach.call(b.querySelectorAll('button'),function(x){x.disabled=true;});
+  Promise.all(L.map(function(t){return Promise.resolve(fn(t,true)).then(function(r){return r||'';},function(e){return String(e&&e.message||e)||'오류';});})).then(function(R){
+    var bad=R.filter(function(x){return x;}),ok=L.length-bad.length;L.forEach(function(t,i){if(!R[i])delete rSel[t];});
+    if(!bad.length)toast(ok+'건을 '+done,3500,false);
+    else toast((ok?ok+'건을 '+done.replace(/ — .*$/,'')+' · ':'')+bad.length+'건은 처리하지 못했어요'+(bad.indexOf('rules')>=0?' — Firebase 규칙 v5.30을 게시해 주세요':' ('+bad.filter(function(x){return x!=='rules';})[0]+')'),6000,false);
+    rSelUi();if(fn===rPurgeDo)rRender();rRefresh();});}
+function rBulkAct(a){var L=rSelList();if(a==='clr'){rSel={};rSelSync();return;}if(!L.length)return;
+  if(a==='in'){var op=L.filter(function(t){return (remoteRec[t]||{}).st==='open';}).length;
+    confirmBox('<span class="nw">선택한 서류 '+L.length+'건을</span> <span class="nw">휴지통으로 옮길까요?</span><div style="font-size:15px;font-weight:500;color:#666;margin-top:8px;line-height:1.5;word-break:keep-all">'+(op?'<span class="nw">작성 전 링크 '+op+'건은 바로 닫혀요.</span><br>':'')+'<span class="nw">'+TRASH_DAYS+'일 안에 되살릴 수 있어요.</span></div>',function(){rBulkRun(L,rTrashIn,'휴지통으로 옮겼어요 — '+TRASH_DAYS+'일 안에 되살릴 수 있어요');},'휴지통으로',true);return;}
+  if(a==='out'){rBulkRun(L,rTrashOut,'되살렸어요');return;}
+  if(a==='purge'){rTrashPurge(L[0],L);return;}}
+function rSelInit(){var all=$('rSelAll'),bar=$('rSelBar'),bd=$('rBody');if(!all||!bar||!bd)return;
+  all.onchange=function(){var on=all.checked;rSelShown.forEach(function(t){if(on)rSel[t]=1;else delete rSel[t];});rSelSync();};
+  bd.addEventListener('change',function(e){var c=e.target;if(!c.classList||!c.classList.contains('rselc'))return;var t=c.getAttribute('data-st');if(c.checked)rSel[t]=1;else delete rSel[t];rSelSync();});
+  bar.onclick=function(e){var b=e.target.closest('[data-rb]');if(b&&!b.disabled)rBulkAct(b.getAttribute('data-rb'));};}
 /* v5.26.3: 마지막 낱말이 혼자 줄에 남지 않게 (끝 두 낱말 붙임) */
 function rNoOrph(t){var e=esc(t),i=e.lastIndexOf(' ');return (i>0&&e.indexOf(' ')<i)?e.slice(0,i)+'&nbsp;'+e.slice(i+1):e;}
 function rRowHTML(o){var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(v.p||[]),fc=r.f==='face',exp=!fc&&r.st==='open'&&Date.now()>r.ex,tt=rIsT(o);
@@ -3961,14 +4003,14 @@ function rRowHTML(o){var r=o.r,i=o.i||{},x=i.x||{},v=x.v||{},s=i.s||{},ps=realP(
   if(!o.err&&!ps.length&&s.mv&&s.mv.mc)dev=esc(s.mv.mc)+(s.mv.mp?'<br>'+rNoOrph(s.mv.mp):'')+(s.mv.fee?'<br><small style="color:#777">'+esc(s.mv.fee)+'</small>':'');
   var acts='',noImg=r.img===0;
   if(r.del){if(isRestore(r.k)&&ps.length&&!o.err)dev=rDevTxt(o,true).replace(' <span class="nw" style="margin-left:.35em">','<br><span class="nw">');
-    return '<tr class="rtr"><td class="rtm">'+(tt?'<span class="rbdg tst">테스트</span><br>':'')+esc(hm(new Date(r.ts)).slice(5))+'</td><td class="rwk">'+esc(rWork(r.k||'used'))+'</td><td>'+dev+'</td><td>'+who+'</td><td><span class="rst trash">휴지통</span>'+rTrMeta(r,true)+'</td><td><span style="font-size:12.5px;color:#888;white-space:nowrap">원래 자리</span><br><b style="font-size:13.5px;white-space:nowrap">'+rFromTxt(o)+'</b></td><td><div class="rtrb">'+rTrBtns(o.t)+'</div></td></tr>';}
+    return '<tr class="rtr'+(rSel[o.t]?' rsel':'')+'"><td class="rtm">'+rSelCk(o.t)+(tt?'<span class="rbdg tst">테스트</span><br>':'')+esc(hm(new Date(r.ts)).slice(5))+'</td><td class="rwk">'+esc(rWork(r.k||'used'))+'</td><td>'+dev+'</td><td>'+who+'</td><td><span class="rst trash">휴지통</span>'+rTrMeta(r,true)+'</td><td><span style="font-size:12.5px;color:#888;white-space:nowrap">원래 자리</span><br><b style="font-size:13.5px;white-space:nowrap">'+rFromTxt(o)+'</b></td><td><div class="rtrb">'+rTrBtns(o.t)+'</div></td></tr>';}
   if(r.st==='done'&&!o.err)acts+=rActsHTML(o.t,r,s,fc,noImg);
   if(r.st==='open'&&!exp&&!o.err)acts+='<button class="btn sub" data-ra="link" data-t="'+esc(o.t)+'">링크 복사</button>';
   if(!(r.st==='done'&&!o.err))acts+='<button class="btn gray" data-ra="del" data-t="'+esc(o.t)+'">삭제</button>';
   var pc='-';if(r.st==='done'){var ok=rProcOk(o),sn=r.sent||{},SL2={vcf:'연락처',kakao:'카톡',cimg:'카톡',mms:'MMS',gshare:'인사말',upm:'UPM'},seen={},mk=[],lt=0;
     Object.keys(SL2).forEach(function(k){if(sn[k]&&!seen[SL2[k]]){seen[SL2[k]]=1;mk.push(SL2[k]);lt=Math.max(lt,sn[k]);}});
     pc='<span class="rpst '+(ok?'ok">처리 완료':'todo">처리할 서류')+'</span>'+(mk.length?'<div class="rsent2">✓ '+mk.join(' · ')+' '+esc(hm(new Date(lt)).slice(11))+'</div>':'');}
-  return '<tr><td class="rtm">'+(tt?'<span class="rbdg tst">테스트</span><br>':'')+esc(hm(new Date(r.ts)).slice(5))+'</td><td class="rwk">'+esc(rWork(r.k||'used'))+(o.err?'':rTelBdg(s))+'</td><td>'+dev+'</td><td>'+who+'</td><td>'+st+'</td><td>'+pc+'</td><td>'+acts+'</td></tr>';}
+  return '<tr'+(rSel[o.t]?' class="rsel"':'')+'><td class="rtm">'+rSelCk(o.t)+(tt?'<span class="rbdg tst">테스트</span><br>':'')+esc(hm(new Date(r.ts)).slice(5))+'</td><td class="rwk">'+esc(rWork(r.k||'used'))+(o.err?'':rTelBdg(s))+'</td><td>'+dev+'</td><td>'+who+'</td><td>'+st+'</td><td>'+pc+'</td><td>'+acts+'</td></tr>';}
 var MORE_OPEN={};
 function mTog(t,full){var on=!!MORE_OPEN[t];return '<button type="button" class="btn sub pmtog'+(full?' full':'')+(on?' on':'')+'" data-mt="'+esc(t)+'">'+(on?'▴ 접기':'⋯ 더보기')+'</button>';}
 function mPanel(t,inner){return '<div class="pmpanel'+(MORE_OPEN[t]?' on':'')+'" data-mp="'+esc(t)+'">'+inner+'</div>';}
@@ -4759,7 +4801,7 @@ function buildNotice(){NT_CHIP=isRestore(KIND)?rsNtChip():null;
   $('ckList').onkeydown=function(e){if(e.key===' '||e.key==='Enter'){var el=e.target.closest('[data-ck]');if(el){e.preventDefault();tog(el.getAttribute('data-ck'));}}};
   function all(){var on=!noticeAll(C);RED_IDX.forEach(function(i){C.cf[i]=on;});C.cfr=on;onAny(RED_IDX.map(function(i){return 'cf'+i;}).concat(['cfr']));}
   $('ckAll').onclick=all;$('ckAll').onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();all();}};
-  /* v5.31 구매 내역서 '모두 확인했어요' — 셋 다 켜기 (다 켜져 있으면 끄기) */
+  /* v5.31 구매 내역서 '모두 동의합니다' — 셋 다 켜기 (다 켜져 있으면 끄기) */
   function sAll(){var on=!SAG.every(function(a){return !!C[a[0]];});SAG.forEach(function(a){var e=$(a[0]);if(e&&e.checked!==on)e.click();});}
   $('agSAll').onclick=sAll;$('agSAll').onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();sAll();}};
 }
