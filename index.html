@@ -6,12 +6,11 @@
 /* v5.24.13: 화면에 버전 표시 */
 .verTag{font-weight:600;font-size:11px;opacity:.75;letter-spacing:0;white-space:nowrap}.wfoot .verTag{color:#8a7f76;margin-right:8px}
 
-#cov.dn .covh[data-t]{display:none}#cov:not(.dn) .covd{display:none}
 </style>
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.38.3</title>
+<title>세모폰 전자서류 v5.38.4</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -1483,6 +1482,15 @@ a.tel .ic{width:20px;height:20px;margin-right:0}
 .fxpg{padding-top:0!important;padding-bottom:14px!important}
 .fxpg .fxst{font-size:11px;color:#333;padding:4px 8px;border-bottom:1px solid var(--line);background:#fff}.fxpg .fxst b{color:var(--o);font-size:12.5px}
 .fxpg .fxt td{height:auto;padding:3px 6px;word-break:break-all}.fxpg .fxt .fxo{color:#6b6b6b}
+/* v5.38.2 완료 화면 가림 문구 · v5.38.4 매장 태블릿 [전화 문의] 없음, 첫 화면 날짜·시계 */
+#cov.dn .covh[data-t]{display:none}#cov:not(.dn) .covd{display:none}
+body.tstore .ttel{display:none!important}
+#wClock{display:none;text-align:center;margin:44px auto 0;color:#222;font-family:"SemoSans",sans-serif;user-select:none}
+body.tstore #wClock{display:block}
+#wClock .cd{font-size:24px;font-weight:600;color:#666;letter-spacing:-.01em}
+#wClock .ct{font-size:84px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+#wClock .ct small{font-size:.36em;font-weight:700;color:#888;margin-right:10px;vertical-align:.9em}
+@media (max-height:900px){#wClock{margin-top:24px}#wClock .ct{font-size:60px}#wClock .cd{font-size:19px}}
 </style>
 </head>
 <body>
@@ -2005,6 +2013,7 @@ a.tel .ic{width:20px;height:20px;margin-right:0}
         <p id="wHoldP" data-t="w_hold_p"><span class="nw">잠시만 기다려 주세요.</span><br><span class="nw">준비가 끝나면</span> <span class="nw">이 화면에 바로 표시돼요.</span></p></div>
       <button class="btn gray wback" id="wBack2" type="button">◀ 이전으로</button>
     </div>
+    <div id="wClock" aria-hidden="true"><div class="cd" id="wClockD"></div><div class="ct" id="wClockT"></div></div>
     <div class="mode hide" id="cMode" style="margin-top:8px"></div>
     <div class="authwarn hide" id="authWarnT">[직원] 이 태블릿이 로그인되어 있지 않아요. 아래 [직원] 로그인을 눌러 주세요.</div>
     <div class="pwline wfoot"><small class="verTag"></small><span class="hide" id="tAuthWrap">로그인: <b id="tAuthSt"></b><button class="btn sub" id="bLoginT" type="button" style="min-height:32px;padding:4px 12px;font-size:14px">[직원] 로그인</button> · </span>매장 비밀번호: <b id="pwStatT"></b><button class="btn sub" id="bPwT" type="button" style="min-height:32px;padding:4px 12px;font-size:14px">[직원] 설정</button></div></div>
@@ -2221,6 +2230,7 @@ function IC(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/>
 /* v5.37.1 버전 기록 (직원 화면 [버전 기록]) — 최신이 맨 위, d=날짜(모르면 '')
    배포할 때마다 맨 위에 한 줄 추가 */
 var VERLOG=[
+  {v:'5.38.4',d:'2026-12-12',t:'매장 태블릿 첫 화면 아래에 날짜·시계, 위쪽 [전화 문의] 버튼 없앰(비대면 링크 화면엔 그대로), 완료 화면 가림 문구가 두 줄 다 보이던 문제 고침'},
   {v:'5.38.3',d:'2026-12-12',t:'완료 화면에서 꺼졌던 태블릿 화면을 켜자마자 눌러도 1분이 늘지 않고 바로 첫 화면으로(계약서가 다시 보이지 않게)'},
   {v:'5.38.2',d:'2026-12-12',t:'매장 태블릿 완료 화면 1분 손대지 않으면 첫 화면으로(매장 전달 실패·진행 중이면 가림만), PC 자동 저장 꺼짐 경고가 윈도우 크롬에서 안 뜨던 문제 고침, 태블릿 첫 화면에서 화면이 안 꺼지던 문제 고침(화면 켜짐 잠금이 두 개 생겨 하나가 안 풀림)'},
   {v:'5.38.1',d:'2026-12-12',t:'매장 태블릿의 [직원] 실물 신분증 확인 체크 없앰(고객이 눌러도 되니 의미 없음, 완료 후 PC에서 계약서 이미지와 신분증 대조) — 신분증 촬영(가림 처리)·사본 동의는 그대로 / 구글 연락처가 같은 번호로 두 개 생기던 문제 고침: 방금 저장한 연락처를 구글 검색이 늦게 찾아도 이 기기 기억·최근 연락처로 찾아 메모에 거래 추가, 정보 수정으로 번호가 바뀌면 예전 번호 연락처를 새 번호로 옮김(새로 안 만듦), 같은 번호 연락처가 여럿이면 알림 + 연락처 이름 정리에서 미리보기 후 합치기'},
@@ -5652,7 +5662,13 @@ function clnCheck(){if(clnWriting())return;var d=clnDue();if(d&&Date.now()>=d)cl
 function clnDo(){CLN.snz=0;clnSet(SRV.now());try{TEST.check();}catch(e){}
   if(tInt){timeoutReset();return;}
   if(step!==0||D||preSell){resetForm();D=null;showWait();}}
-setInterval(clnCheck,15000);window.addEventListener('load',function(){setTimeout(clnCheck,2500);});
+setInterval(clnCheck,15000);
+/* v5.38.4 매장 태블릿 첫 화면 날짜·시계 (서버 시각 기준 한국 시간) */
+(function(){var last='';function upd(){if(!isTablet||document.hidden)return;var c=$('wClockT');if(!c||!c.offsetParent)return;
+  var d=new Date(SRV.now()+9*3600000),h=d.getUTCHours(),m=d.getUTCMinutes(),k=d.getUTCMonth()+'/'+d.getUTCDate()+'/'+h+':'+m;if(k===last)return;last=k;
+  $('wClockD').textContent=(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+'일월화수목금토'.charAt(d.getUTCDay())+'요일';
+  c.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m; /* 24시간제 */}
+  setInterval(upd,1000);document.addEventListener('visibilitychange',upd);})();window.addEventListener('load',function(){setTimeout(clnCheck,2500);});
 
 /* 서명 패드 — 필압·부드러운 곡선·두 번째 손가락(손바닥) 무시. v3.0: 자필 칸에도 같은 패드를 써요 */
 function Pad(cv,ph,onChange){
@@ -6732,7 +6748,7 @@ function route(){
   if(isRemoteUrl()){routeRemote();return;}
   if(!isTabletUrl()&&FA.on&&FA.user()&&!isStaffAcct()){try{history.replaceState(null,'','#tablet');}catch(e){location.hash='#tablet';}} /* v5.16: 태블릿 계정은 직원 화면 못 엶 */
   isTablet=isTabletUrl();
-  if(isTablet){if(!custReady){custInit();custReady=true;}C=blankC();syncUI();showWait();try{history.pushState({ef:0,id:null},'');}catch(e){}Transport.listen(onPending);
+  if(isTablet){document.body.classList.add('tstore'); /* v5.38.4 매장 태블릿엔 [전화 문의] 없음 (고객이 이미 매장에 있음, 비대면 링크엔 그대로) */if(!custReady){custInit();custReady=true;}C=blankC();syncUI();showWait();try{history.pushState({ef:0,id:null},'');}catch(e){}Transport.listen(onPending);
     setInterval(function(){if(isTablet&&!previewOnly)pushStatus(true);},60000);return;}
   $('cust').classList.add('hide');$('staff').classList.remove('hide');
 }
