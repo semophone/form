@@ -6,11 +6,12 @@
 /* v5.24.13: 화면에 버전 표시 */
 .verTag{font-weight:600;font-size:11px;opacity:.75;letter-spacing:0;white-space:nowrap}.wfoot .verTag{color:#8a7f76;margin-right:8px}
 
+#cov.dn .covh[data-t]{display:none}#cov:not(.dn) .covd{display:none}
 </style>
 <script>if(self===top){var __a=document.getElementById('antiClickjack');__a.parentNode.removeChild(__a);}else{top.location=self.location.href;}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>세모폰 전자서류 v5.38.1</title>
+<title>세모폰 전자서류 v5.38.2</title>
 <style>
 /* VOICE: 매장 카운터의 차분한 종이서류 그대로
    IDEA: 주황 테두리 매매계약서가 화면 속 종이로
@@ -2133,7 +2134,8 @@ a.tel .ic{width:20px;height:20px;margin-right:0}
 </div></div>
 <div class="hide" id="cov" role="button" tabindex="0"><div class="covb"><div class="covi" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
   <div class="covh" data-t="cov_h"><span class="nw">계속 작성하시려면</span> <span class="nw">화면을 눌러 주세요</span></div>
-  <div class="covs" data-t="cov_s"><span class="nw">개인정보 보호를 위해</span> <span class="nw">화면을 가렸어요</span></div></div></div>
+  <div class="covs" data-t="cov_s"><span class="nw">개인정보 보호를 위해</span> <span class="nw">화면을 가렸어요</span></div>
+  <div class="covh covd"><span class="nw">화면을 누르면</span> <span class="nw">다시 보여 드려요</span></div></div></div>
 <div class="modal hide" id="tmo"><div class="box" style="max-width:480px">
   <div style="font-size:24px;font-weight:700;color:var(--red);margin:6px 0 8px;word-break:keep-all" data-t="tmo_h"><span class="nw">작성을 계속하시나요?</span></div>
   <div style="font-size:18px;color:#444;margin-bottom:16px;word-break:keep-all"><span class="hide" id="tmoC" style="display:block"><span data-t="cln_s"><span class="nw">정리 시간이에요.</span></span></span><span data-t="tmo_b"><span class="nw">1분 뒤</span> <span class="nw">작성하신 내용이 지워져요.</span></span><span style="display:block;margin-top:4px;font-size:22px;font-weight:700;color:var(--red)"><b id="tmoS">60</b>초</span></div>
@@ -2219,6 +2221,7 @@ function IC(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/>
 /* v5.37.1 버전 기록 (직원 화면 [버전 기록]) — 최신이 맨 위, d=날짜(모르면 '')
    배포할 때마다 맨 위에 한 줄 추가 */
 var VERLOG=[
+  {v:'5.38.2',d:'2026-12-12',t:'매장 태블릿 완료 화면 1분 손대지 않으면 첫 화면으로(매장 전달 실패·진행 중이면 가림만), PC 자동 저장 꺼짐 경고가 윈도우 크롬에서 안 뜨던 문제 고침, 태블릿 첫 화면에서 화면이 안 꺼지던 문제 고침(화면 켜짐 잠금이 두 개 생겨 하나가 안 풀림)'},
   {v:'5.38.1',d:'2026-12-12',t:'매장 태블릿의 [직원] 실물 신분증 확인 체크 없앰(고객이 눌러도 되니 의미 없음, 완료 후 PC에서 계약서 이미지와 신분증 대조) — 신분증 촬영(가림 처리)·사본 동의는 그대로 / 구글 연락처가 같은 번호로 두 개 생기던 문제 고침: 방금 저장한 연락처를 구글 검색이 늦게 찾아도 이 기기 기억·최근 연락처로 찾아 메모에 거래 추가, 정보 수정으로 번호가 바뀌면 예전 번호 연락처를 새 번호로 옮김(새로 안 만듦), 같은 번호 연락처가 여럿이면 알림 + 연락처 이름 정리에서 미리보기 후 합치기'},
   {v:'5.38.0',d:'2026-12-12',t:'작성 완료 서류 정보 수정 — 이름·생년월일·연락처·통신사·주소·사용자·계좌·기기·금액을 직원이 정정(다시 서명 없음, 정정 사유 필수), 계약서 이미지 아래 정정 기록 붙임·원본 보관, 목록에 정정됨 표시·정정 기록, PC 자동 저장은 _정정 파일 추가'},
   {v:'5.37.2',d:'2026-12-12',t:'통신사 칸 이름을 서류별로(연락처 통신사·판매하실 휴대폰의 통신사), PC에서 구글 연락처 연결 안내 안 뜨게, 작성 완료 서류에 금액 복사·PC 저장 상태 표시(금액은 계좌 칸으로), 매장 비밀번호를 머리 줄 버튼으로·설정하면 바로 목록에 보이게, 연락처 이름에서 용량 빼기(개통은 알뜰폰·선불폰)·연락처 이름 정리 도구'},
@@ -2377,7 +2380,7 @@ function isMv(k){return k==='mvno'||k==='prepaid';}
 /* v5.36.0 자동 정리 기준 — 여기 한 곳에서 바꿔요
    idle: 손 놓은 뒤 지우기 · cover: 손 놓은 뒤 화면 가리기 · docMax: 서류 도착 뒤 작성 중이어도 정리 · testMax: 테스트 모드 자동 끄기
    v5.36.1 cleanH: 한국시간 이 시각마다 한 번 정리(태블릿 서류·테스트 모드) · askMs: 작성 중이면 묻고 기다리는 시간 · snoozeMs: [계속 작성] 뒤 다시 묻기까지 */
-var LIM={idle:20*60000,cover:3*60000,docMax:60*60000,testMax:60*60000,cleanH:[9,21],askMs:60000,snoozeMs:10*60000};
+var LIM={idle:20*60000,cover:3*60000,done:60000,docMax:60*60000,testMax:60*60000,cleanH:[9,21],askMs:60000,snoozeMs:10*60000};
 /* 서버 시간 — 태블릿 시계가 틀려도 서류 나이를 맞게 재요(태블릿 상태를 올릴 때 Firebase 서버 시각을 받아 차이를 기억). 모르면 기기 시계 */
 var SRV={off:0,ok:false,now:function(){return Date.now()+SRV.off;},
   learn:function(v,t0,t1){if(typeof v==='number'&&isFinite(v)&&v>1e12&&t1-t0<10000){SRV.off=v-Math.round((t0+t1)/2);SRV.ok=true;}}};
@@ -4234,14 +4237,14 @@ function rGroups(rows){var G={'0':[],'1':[]};rows.forEach(function(o){G[o.r.f===
 var asWarnLast=-1;
 function asUnsaved(){var now=Date.now();return (rRows||[]).filter(function(o){var r=o.r;return r&&r.st==='done'&&!o.err&&!rIsT(o)&&r.img!==0&&(!AS.isSaved(o.t,r)||AS.fixPending(o.t,r));})
   .map(function(o){var age=now-(rBaseT(o.r)||now);return {o:o,age:age,left:Math.ceil((IMG_UNSAVED*864e5-age)/864e5)};}).sort(function(a,b){return b.age-a.age;});}
-function asWarnUpdate(){try{gcWarnUpdate();}catch(e){}try{asSumUpd();}catch(e){}var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!CAN_SHARE_FILES;
+function asWarnUpdate(){try{gcWarnUpdate();}catch(e){}try{asSumUpd();}catch(e){}var b=$('asWarn');if(!b)return;var L=asUnsaved(),pc=!GC_MOB; /* v5.38.2 윈도우 크롬도 파일 공유가 돼서 PC 경고가 안 떴어요 → 진짜 휴대폰인지로 */
   var off=pc&&L.length>0&&!AS.active(),soon=L.filter(function(x){return x.left<=3;}).length,old=L[0];
   var nmOf=function(x){var s=(x.o.i&&x.o.i.s)||{};return cleanName(s.name||'고객')+'님';};
   b.classList.toggle('hide',!off);b.classList.toggle('urgent',off&&soon>0);
   if(off){b.innerHTML='<span class="awtx">⚠ 계약서·신분증 자동 저장이 꺼져 있어요 — 저장 안 된 서류 '+L.length+'건'+(soon?' · <u>곧 지워질 서류 '+soon+'건</u>':'')+'<small>저장하지 않으면 '+IMG_UNSAVED+'일 뒤 서버에서 이미지가 지워져요. 가장 오래된 건: '+esc(nmOf(old))+' (D-'+Math.max(0,old.left)+')</small></span><button type="button" id="asWarnBtn">지금 켜기</button>';
     $('asWarnBtn').onclick=function(){AS.turnOn();};}
   /* 폰: 10분 넘게 저장 안 된 건만 (PC가 저장할 시간) */
-  var pw=$('asWarnP');if(pw){var LP=L.filter(function(x){return x.age>10*60000;});pw.classList.toggle('hide',!(CAN_SHARE_FILES&&LP.length));
+  var pw=$('asWarnP');if(pw){var LP=L.filter(function(x){return x.age>10*60000;});pw.classList.toggle('hide',!(CAN_SHARE_FILES&&GC_MOB&&LP.length));
     if(LP.length)pw.innerHTML='⚠ PC 자동 저장이 안 된 서류 '+LP.length+'건<br><span style="font-weight:500">매장 PC에서 직원 페이지를 열어 주세요</span>';}
   /* 팝업: 처음 · 건수가 늘 때 (나중에 = 30분) */
   var m=$('asWarnM');if(!m)return;
@@ -5602,14 +5605,28 @@ function askKeep(){var n=Date.now(),why=tExpired();if(why){tGone(why);return;}
 function coverOK(){return isTablet&&!isRemote&&!previewOnly&&(preSell||(step>=1&&step<=NSTEP));}
 function coverOn(){var c=$('cov');return !!c&&!c.classList.contains('hide');}
 function coverShow(){var c=$('cov');if(!c)return;c.classList.remove('hide');try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(e){}}
-function coverHide(){var c=$('cov');if(c)c.classList.add('hide');}
+function coverHide(){var c=$('cov');if(c){c.classList.add('hide');c.classList.remove('dn');}}
+/* v5.38.2 완료 화면 — 매장 태블릿에서 1분 손대지 않으면 첫 화면으로(계약서가 계속 보이지 않게).
+   매장 전달이 안 끝났거나 실패했으면 첫 화면으로 넘기지 않고 가림만(직원이 [이미지 저장]할 수 있게) */
+var dnInt=null,dnLast=0;
+function dnOK(){return isTablet&&!isRemote&&!previewOnly&&step===DONE;}
+function dnStart(){if(!isTablet||isRemote||previewOnly)return;dnLast=Date.now();clearInterval(dnInt);dnInt=setInterval(dnTick,1000);}
+function dnTick(){if(!dnOK()){clearInterval(dnInt);dnInt=null;return;}if(Date.now()-dnLast<LIM.done)return;
+  var f=$('faceUp');if(f&&/(^|\s)ok(\s|$)/.test(f.className)){clearInterval(dnInt);dnInt=null;coverHide();newDoc();return;}
+  if(!coverOn()){coverShow();$('cov').classList.add('dn');}}
+['pointerdown','keydown','touchstart','wheel'].forEach(function(ev){document.addEventListener(ev,function(e){if(!dnInt||(e&&!e.isTrusted))return;dnLast=Date.now();if(coverOn()){coverHide();tSwallow=Date.now()+600;}},{capture:true,passive:true});});
 /* 화면 꺼짐 방지 — 매장 태블릿에서 서류를 쓰는 동안만. 지원 안 하면 조용히 넘어가요 */
-var Wake=(function(){var s=null,want=false;
-  function req(){if(!want||s||document.hidden)return;try{if(!navigator.wakeLock||!navigator.wakeLock.request)return;
-    navigator.wakeLock.request('screen').then(function(x){if(!want){try{x.release();}catch(e){}return;}s=x;try{x.addEventListener('release',function(){if(s===x)s=null;});}catch(e){}},function(){});}catch(e){}}
+var Wake=(function(){var L=[],pend=false,want=false;
+  /* v5.38.2 요청이 끝나기 전에 또 요청하면(깨울 때 focus·pageshow·visibilitychange가 한꺼번에) 잠금이 두 개 생기고 하나만 풀려서
+     첫 화면에서도 화면이 안 꺼졌어요 → 요청 중이면 다시 안 하고, 받은 잠금은 모두 기억했다가 모두 풀어요 */
+  function rel(){var a=L;L=[];a.forEach(function(x){try{x.release();}catch(e){}});}
+  function req(){if(!want||L.length||pend||document.hidden)return;try{if(!navigator.wakeLock||!navigator.wakeLock.request)return;pend=true;
+    navigator.wakeLock.request('screen').then(function(x){pend=false;L.push(x);try{x.addEventListener('release',function(){L=L.filter(function(y){return y!==x;});});}catch(e){}if(!want)rel();},function(){pend=false;});}catch(e){pend=false;}}
   return {on:function(){if(!isTablet||isRemote||previewOnly)return;want=true;req();},
-    off:function(){want=false;var x=s;s=null;if(x){try{x.release();}catch(e){}}},
-    again:req,state:function(){return {want:want,held:!!s};}};})();
+    off:function(){want=false;rel();},
+    again:req,state:function(){return {want:want,held:L.length>0,n:L.length};}};})();
+/* 혹시 남은 잠금이 있으면 — 작성 중이 아닐 때(첫 화면·완료 화면) 5초마다 풀어요 */
+setInterval(function(){if(!tInt){var w=Wake.state();if(w.want||w.held)Wake.off();}},5000);
 function timeoutReset(){
   timerStop();var id=curId;if(id)doneIds[id]=1;
   if(!previewOnly&&id)Transport.mark(id,'timeout');
@@ -6281,7 +6298,7 @@ function finish(){
     $('cDone').classList.toggle('facedone',!isRemote);$('bSaveFb').classList.add('hide');
     $('cDone').classList.toggle('saledone',!isRemote&&sl);$('sDoneMsg').classList.toggle('hide',!(!isRemote&&sl)); /* v5.33 */
     if(!isRemote){$('bNew').classList.remove('hide');$('bNew').textContent=TP('done_new');$('bNew').className='btn';} /* v5.25.10: 매장 태블릿 완료 화면 — 처음 화면으로 */
-    timerStop();if(curId)doneIds[curId]=1;go(DONE);
+    timerStop();if(curId)doneIds[curId]=1;go(DONE);dnStart();
     if(!previewOnly&&curId&&!isRemote)Transport.mark(curId,'done');
     faceUpload(blob);})
   .catch(function(e){b.disabled=false;b.textContent=bT;stepEl(NSTEP).querySelector('.esum').textContent='이미지 만들기 실패: '+(e&&e.message||e);});
